@@ -12,6 +12,7 @@ Based on information obtained from [Canon Europe's product support site][canon-e
 * LBP5050
 * LBP5050N
 * LBP5100
+* LBP5200
 * LBP5300
 * LBP6000
 * LBP6000B
