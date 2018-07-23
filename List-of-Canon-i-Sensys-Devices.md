@@ -1,6 +1,8 @@
 # About
 This is a list of devices assumed to be still supported by Canon
-at time of writing. Assumptions are based on the availability of
+at time of writing. All of these devices are sold under the
+i-SENSYS brand in Europe, they may be marketed with a different
+name in other regions. Assumptions are based on the availability of
 drivers for the latest major release of Windows, which was 
 Windows 10.
 
