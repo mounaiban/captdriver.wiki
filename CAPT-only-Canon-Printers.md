@@ -1,4 +1,4 @@
-Based on information obtained from [Canon Europe's product support site][canon-eu], the following printers are believed to be CAPT-only. Device support will be limited to these printers. 
+Based on information obtained from [Canon Europe's product support site][canon-eu], it is believed that the following Canon laser printers support CAPT only. This makes them impossible to use with stock CUPS backends. Device support will be limited to printers on this list. 
 
 * LBP2900
 * LBP2900B
