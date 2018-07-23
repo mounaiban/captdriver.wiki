@@ -10,7 +10,12 @@ Not all devices on this list will be supported by captdriver.
 The scope of this project is limited to **supporting devices that only 
 support CAPT streams**. It is believed that support for PCL-capable
 printers is a job best left to the mainline CUPS, as it already
-has stable and comprehensive support for PCL. 
+has stable and comprehensive support for PCL.
+
+Support for the other proprietary Canon formats are expected to require
+further extensive reverse engineering and may be best supported by 
+separate, dedicated projects. There are no plans to support these formats
+under this project in the foreseeable future.
 
 ## Mini-glossary
 * CAPT: Canon Advanced Printing Technology, proprietary Canon format
