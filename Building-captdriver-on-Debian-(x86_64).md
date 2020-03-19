@@ -1,6 +1,10 @@
+This guide was verified to work with Debian 10.3 "buster",
+Ubuntu Desktop 19.10, and Xubuntu 18.04.1.
+
 # About
 This guide describes the procedure currently followed to
-compile captdriver on desktop Ubuntu systems.
+compile captdriver on Debian systems. These procedures were
+found to also work on Ubuntu.
 
 # Prerequisites
 The following packages were installed using `apt` to enable
