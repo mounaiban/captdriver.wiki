@@ -45,15 +45,26 @@ To build captdriver from source and install it on your system,
 determine your operating system (a GNU/Linux distribution counts
 as a distinct operating system in this wiki) and your desktop
 environment (the software that supports your graphical user 
-interface) if you are using one, the follow the the instructions
-in the guides in this order:
+interface) if you are using one. Select the right guides for your
+operating system, then follow the the instructions in the guides
+in this order:
 
 1. Build Guide
 2. Installation Guide
 3. Configuration Guide
 
-Guides for building and installation are kept separate due to
-the insurmountable number of possible configurations between:
+Here are some examples on choosing guides for some major operating
+systems:
+
+* Debian 10.3 with XFCE: Building on Debian, Installing on GNU/Linux,
+  Configuring on XFCE
+* Fedora Workstation 31: Building on Fedora, Installing on GNU/Linux,
+  Configuring on GNOME
+* Ubuntu Desktop 19.10: Building on Ubuntu, Installing on GNU/Linux,
+  Configuring on GNOME
+
+Guides for building and installation are kept on separate pages
+due to the insurmountable number of possible configurations between:
 
 * Package managers used to download and install dependencies,
 * Package names used by repositories to identify the same 
