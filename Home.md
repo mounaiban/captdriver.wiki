@@ -19,12 +19,19 @@ of this project, as it is believed that these devices are
 better supported through existing stable and mature CUPS
 backends.
 
-## Status
 This driver is an onging work in progress, based on the works
 of Rildo Pragana, Nicholas Boichat, Alexey Galakhov, Benoit Bolsee
 as well as Vitaliy Tomin.
 
-This software is currently in an early alpha stage and is largely
+## Status
+[Alexey Galakhov](https://github.com/agalakhov) has pretty much nailed it with the CAPT data stream 
+format and control routines, but more work is needed before 
+captdriver can match the experience in macOS and Windows. At 
+this stage contributions from the wider community is pretty
+much necessary to make any further progress with captdriver's
+compatibility.
+
+Captdriver is currently pre-alpha quality and is largely
 untested. The driver has only been confirmed to work with a fraction
 of the [[targeted printers|CAPT only Canon Printers]]. Help with
 expanding the list of supported printers, and with improving 
@@ -32,6 +39,16 @@ reliability is wanted, and would be greatly appreciated
 
 End users willing to build and manually install the drivers are
 also welcome to try these drivers, but _only at their own risk_.
+
+### Successful Cases
+The driver has been recently tested at time of writing to work with
+a Canon Laser Shot LBP 3000 from Xubuntu 18.04.1 (with CUPS 2.2.7).
+However, some annoyances remain, such as the need to restart the printer
+after **every** job to continue with the next, and generally inferior 
+performance to that experienced on macOS and Windows.
+
+Success with the LBP 2900 has also been reported. Reports on more 
+devices are wanted and welcome.
 
 ## A Note About This Fork
 This repository is merely a curated version of [Alexey Galakhov's 
