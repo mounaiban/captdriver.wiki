@@ -19,12 +19,46 @@ of this project, as it is believed that these devices are
 better supported through existing stable and mature CUPS
 backends.
 
+## Status
+This driver is an onging work in progress, based on the works
+of Rildo Pragana, Nicholas Boichat, Alexey Galakhov, Benoit Bolsee
+as well as Vitaliy Tomin.
+
+This software is currently in an early alpha stage and is largely
+untested. The driver has only been confirmed to work with a fraction
+of the [[targeted printers|CAPT only Canon Printers]]. Help with
+expanding the list of supported printers, and with improving 
+reliability is wanted, and would be greatly appreciated
+
+End users willing to build and manually install the drivers are
+also welcome to try these drivers, but _only at their own risk_.
+
 ## A Note About This Fork
 This repository is merely a curated version of [Alexey Galakhov's 
 repository](https://github.com/agalakhov/captdriver).
 The codebase will be kept identical for the time 
 being; the only changes that will be made for now would be
 limited to the the addition of documentation and helper scripts.
+
+# Building and Installing Captdriver
+To build captdriver from source and install it on your system,
+determine your operating system (a GNU/Linux distribution counts
+as a distinct operating system in this wiki) and your desktop
+environment (the software that supports your graphical user 
+interface) if you are using one, the follow the the instructions
+in the guides in this order:
+
+1. Build Guide
+2. Installation Guide
+3. Configuration Guide
+
+Guides for building and installation are kept separate due to
+the insurmountable number of possible configurations between:
+
+* Package managers used to download and install dependencies,
+* Package names used by repositories to identify the same 
+  dependencies
+* Desktop environments
 
 # Motivations
 At time of writing, the only supported way to use CAPT-only
@@ -45,20 +79,6 @@ operating systems.
 > and is assumed to be the only operating system to date that has 
 > consistently provided reliable support for CAPT-only printers
 > via CUPS using the proprietary drivers.
-
-# Status
-This driver is an onging work in progress, based on the works
-of Rildo Pragana, Nicholas Boichat, Alexey Galakhov, Benoit Bolsee
-as well as Vitaliy Tomin.
-
-This software is currently in an early alpha stage and is largely
-untested. The driver has only been confirmed to work with a fraction
-of the [[targeted printers|CAPT only Canon Printers]]. Help with
-expanding the list of supported printers, and with improving 
-reliability is wanted, and would be greatly appreciated
-
-End users willing to build and manually install the drivers are
-also welcome to try these drivers, but _only at their own risk_.
 
 # Further Reading
 Details of the CAPT format, including printer control
