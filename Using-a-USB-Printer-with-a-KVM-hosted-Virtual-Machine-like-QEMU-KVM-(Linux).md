@@ -1,5 +1,16 @@
-# Background
-USB printers can be used with virtual machines (VMs) hosted by KVM in Linux,
+This guide has been verified with QEMU 4.1.1 on Linux 5.5.8 on 2020-03-20.
+
+# Rationale
+There are benefits to using Virtual Machines (VMs) during the development
+cycle of captdriver, where time-critical debugging and analysis operations
+are not involved. For example, preliminary testing can be performed quickly
+over multiple operating systems or new releases of CUPS to verify that the
+drivers are likely to work on the host. VMs support quick and safe operation
+of snapshots to quickly and completely undo the effects of changes to a
+virtualised operating system.
+
+# Write Access to USB Devices
+USB printers can be used with VMs hosted by KVM in Linux,
 but attempts to run the VM without root privileges may result in restricted
 functionality of the device, leading to mysterious errors and loss of device
 function in the VM.
@@ -24,7 +35,7 @@ libusb: error [_get_usbfs_fd] libusb couldn't open USB device /dev/bus/usb/001/0
 ```
 The message would be repeated ad nauseum.
 
-# Workaround: Enable Rootless Writes to USB Devices
+## Workaround: Enable Rootless Writes to USB Devices
 To enable rootless write access a USB devices, a *rule* has to be established 
 under `udev`. This is done by creating a plain text file in the 
 `/etc/udev/rules.d/` directory, and filling it with rules which are written in
