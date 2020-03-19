@@ -77,7 +77,7 @@ systems:
   Configuring on XFCE
 * Fedora Workstation 31: Building on Fedora, Installing on GNU/Linux,
   Configuring on GNOME
-* Ubuntu Desktop 19.10: Building on Ubuntu, Installing on GNU/Linux,
+* Ubuntu Desktop 19.10: Building on Debian, Installing on GNU/Linux,
   Configuring on GNOME
 
 Guides for building and installation are kept on separate pages
