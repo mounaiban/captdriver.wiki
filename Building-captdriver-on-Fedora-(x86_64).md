@@ -3,21 +3,25 @@ This guide describes the procedure currently followed to
 compile captdriver on Fedora. This procedure has been
 tested on the following systems:
 
-* Fedora 32 Workstation Beta
+* CentOS Linux 8.1.1911
 
 * Fedora 31 LXDE
+
+* Fedora 32 Workstation Beta
 
 # Prerequisites
 The following packages were installed using `dnf` to enable
 successful compilation of captdriver:
 
-* All members of `@development-tools`
+* All members of `@"Development Tools"`
 * `automake`
 * `autoconf`
 * `cups-devel`
 
-As usual, `git` is optional but highly recommended for those
-who wish to contribute.
+`git` is part of the `@"Development Tools"` group and will be installed.
+
+## Alternate Package Names
+* On Fedora, `@"Developent Tools"` is also known as `@development-tools`
 
 # Procedure
 
