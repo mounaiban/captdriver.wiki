@@ -7,9 +7,8 @@ lineup with an LBP- model number. [Some other Canon lasers
 from the D- or imageRUNNER series have been reported to use 
 CAPT as well][ibm].
 
-Captdriver acts as both a CUPS *driver* to enable data exchange
-with printers, and a *filter* to convert data to be printed
-into the CAPT format.
+In CUPS terminology, [captdriver is a *filter*][cups-raster-driver]
+which converts data to be printed into the CAPT format. 
 
 This project aims to only support printers which only accept
 CAPT data streams. Support for Canon printers that accept
@@ -117,3 +116,6 @@ corrections is greatly appreciated.
 [ibm]: https://www-01.ibm.com/support/docview.wss?uid=nas8N1019527
 "IBM. IBM Information on Printers by Canon. IBM Support. 
 Reference #N1019527. Updated 2017-03-28."
+
+[cups-raster-driver]: https://www.cups.org/doc/raster-driver.html
+"Apple. Developing Raster Printer Drivers. CUPS.org Documentation."
