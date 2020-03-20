@@ -19,7 +19,7 @@ driver:
 sudo cp -p /usr/local/bin/rastertocapt $(cups-config --serverbin)/filter/
 ```
 
-The above example places a copy of `rastertocapt` in the `driver/`
+The above example places a copy of `rastertocapt` in the `filter/`
 subdirectory inside the CUPS directory.
 
 # Notes
