@@ -17,7 +17,7 @@ driver:
 
 ```
 sudo cp -p /usr/local/bin/rastertocapt $(cups-config --serverbin)/driver/
-sudo ln -sf $(cups-config --serverbin)/driver/rastertocapt $(cups-config --serverbin)/filter/rastertocapt
+sudo ln -s $(cups-config --serverbin)/driver/rastertocapt $(cups-config --serverbin)/filter/rastertocapt
 ```
 
 The above example places a copy of `rastertocapt` in the `driver/`
