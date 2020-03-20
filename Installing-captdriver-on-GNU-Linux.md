@@ -16,13 +16,11 @@ Copy the `rastertocapt` to the CUPS directories to install the
 driver:
 
 ```
-sudo cp -p /usr/local/bin/rastertocapt $(cups-config --serverbin)/driver/
-sudo ln -s $(cups-config --serverbin)/driver/rastertocapt $(cups-config --serverbin)/filter/rastertocapt
+sudo cp -p /usr/local/bin/rastertocapt $(cups-config --serverbin)/filter/
 ```
 
 The above example places a copy of `rastertocapt` in the `driver/`
-subdirectory inside the CUPS directory, then creates a link with the
-same name to the driver from the `filter/` directory.
+subdirectory inside the CUPS directory.
 
 # Notes
 i. The `$(cups-config --serverbin)` command expands to the full 
