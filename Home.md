@@ -39,14 +39,16 @@ reliability is wanted, and would be greatly appreciated
 End users willing to build and manually install the drivers are
 also welcome to try these drivers, but _only at their own risk_.
 
-### Successful Cases
-The driver has been recently tested at time of writing to work with
-a Canon Laser Shot LBP 3000 from Xubuntu 18.04.1 (with CUPS 2.2.7),
-see [[this page|Success Case: LBP3000, Xubuntu 18.04 with CUPS 2.2.7]] for more
-details.
+### Device Support
+The following printers are currently recognised by the driver:
+* LBP 2900
+* [[LBP 3000|Success Case: LBP3000, Xubuntu 18.04 with CUPS 2.2.7]]
+* LBP 3010
+* LBP 3018
+* LBP 3050
 
-Success with the LBP 2900 has also been reported. Reports on more 
-devices are wanted and welcome.
+Of the above printers, only the LBP 2900 has been reported to work
+consistently.
 
 ## A Note About This Fork
 This repository is merely a curated version of [Alexey Galakhov's 
