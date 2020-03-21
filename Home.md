@@ -44,8 +44,6 @@ The following printers are currently recognised by the driver:
 * LBP 2900
 * [[LBP 3000|Success Case: LBP3000, Xubuntu 18.04 with CUPS 2.2.7]]
 * LBP 3010
-* LBP 3018
-* LBP 3050
 
 Of the above printers, only the LBP 2900 has been reported to work
 consistently.
