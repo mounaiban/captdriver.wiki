@@ -42,7 +42,7 @@ also welcome to try these drivers, but _only at their own risk_.
 ### Device Support
 The following printers are currently recognised by the driver:
 * LBP 2900
-* [[LBP 3000|Success Case: LBP3000, Xubuntu 18.04 with CUPS 2.2.7]]
+* [[LBP 3000|LBP3000 Support]]
 * LBP 3010
 
 Of the above printers, only the LBP 2900 has been reported to work
