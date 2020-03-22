@@ -7,8 +7,8 @@ printer functionality:
 https://commons.wikimedia.org/wiki/File:Farmhouse_Drawing_Set_V-001.pdf
 
 ## Mixed vector text and graphics
-Pretty much any high-quality article from Wikipedia, or your favourite
-wiki would do.
+Pretty much any high-quality article from [Wikipedia](https://en.wikipedia.org/wiki/Felidae),
+or your favourite wiki would do.
 
 ## Multi-page text file
 Use the following shell command line to generate a long text
