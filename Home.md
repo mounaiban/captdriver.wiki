@@ -23,30 +23,34 @@ of Rildo Pragana, Nicholas Boichat, Alexey Galakhov, Benoit Bolsee
 as well as Vitaliy Tomin.
 
 ## Status
-[Alexey Galakhov](https://github.com/agalakhov) has pretty much nailed it with the CAPT data stream 
-format and control routines, but more work is needed before 
-captdriver can match the experience in macOS and Windows. At 
-this stage contributions from the wider community is pretty
-much necessary to make any further progress with captdriver's
-compatibility.
+[Alexey Galakhov](https://github.com/agalakhov) has pretty 
+much nailed it with the CAPT data stream format and control 
+routines, and the driver performs well in essential printing
+tasks on supported printers. Extra features such as toner
+saving modes and ink monitors are yet to be implemented.
 
-Captdriver is currently pre-alpha quality and is largely
-untested. The driver has only been confirmed to work with a fraction
-of the [[targeted printers|CAPT only Canon Printers]]. Help with
-expanding the list of supported printers, and with improving 
+At this stage contributions from the wider community is pretty
+much necessary to make any further progress with captdriver's
+compatibility, particularly with expanding the range of
+supported devices.
+
+The driver currently only recognises three 
+[[targeted printers|CAPT only Canon Printers]]. Help with
+widening support, adding missing features and improving 
 reliability is wanted, and would be greatly appreciated
 
-End users willing to build and manually install the drivers are
-also welcome to try these drivers, but _only at their own risk_.
+End users who use any supported printer are also welcome 
+to try the driver, under the condition that users will
+be using this software _at their own risk_.
 
 ### Device Support
 The following printers are currently recognised by the driver:
-* LBP 2900
-* [[LBP 3000|LBP3000 Support]]
-* LBP 3010
+* LBP2900
+* [[LBP3000|LBP3000 Support]]
+* LBP3010
 
-Of the above printers, only the LBP 2900 has been reported to work
-consistently.
+Of the above printers, the LBP2900 and LBP3000 have been reported 
+to work consistently.
 
 ## A Note About This Fork
 This repository is merely a curated version of [Alexey Galakhov's 
