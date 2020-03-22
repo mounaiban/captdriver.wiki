@@ -1,7 +1,8 @@
-Based on information obtained from [Canon Europe's product support site][canon-eu], it is believed that the following Canon laser printers support CAPT only. This makes them impossible to use with stock CUPS backends. Device support will be limited to printers on this list. 
+# List of CAPT-only Printers
+The following Canon laser printers are believed to support CAPT only, and are not supported by the drivers included with CUPS. Captdriver aims to enable CUPS to support these printers. 
 
-* LBP2900
-* LBP2900B
+* LBP1120
+* LBP2900/LBP2900B
 * LBP3000
 * LBP3010
 * LBP3100
@@ -14,10 +15,8 @@ Based on information obtained from [Canon Europe's product support site][canon-e
 * LBP5100
 * LBP5200
 * LBP5300
-* LBP6000
-* LBP6000B
-* LBP6020
-* LBP6020B
+* LBP6000/LBP6000B
+* LBP6020/LBP6020B
 * LBP6200D
 * LBP6300DN
 * LBP6310DN
@@ -26,4 +25,12 @@ Based on information obtained from [Canon Europe's product support site][canon-e
 * LBP7200CDN
 * LBP7210CDN
 
-[canon-eu]: https://www.canon-europe.com/support/consumer_products/product_ranges/printers/i_sensys/ "Canon. i-SENSYS Printers Support"
+# Notes
+The 'B' printers appear to be exactly the same as their non-B counterparts besides their black exterior.
+
+# References
+i-SENSYS Printers Support. https://www.canon-europe.com/support/consumer_products/product_ranges/printers/i_sensys/. Accessed 2020-03-22
+
+Laser Shot LBP1120 - Support. https://www.canon-europe.com/support/consumer_products/products/printers/laser/laser_shot_lbp1120.html?type=drivers&language=en&os=windows%207%20(32-bit). Accessed 2020-03-22
+
+LBP-1120 not supported. https://github.com/agalakhov/captdriver/issues/20. Accessed 2020-03-22
