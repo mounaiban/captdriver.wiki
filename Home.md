@@ -52,13 +52,24 @@ Of the above printers, the LBP2900 and LBP3000 have been reported
 to work consistently.
 
 ## A Note About This Fork
-This repository is largely a curated version of [Alexey Galakhov's 
-repository](https://github.com/agalakhov/captdriver). However,
-differences in the codebases may be encountered, usually as a
-result of programming studies and experiments. Only changes verified
-to be beneficial will be submitted to Galakhov's repository via
-pull requests. For the cleanest code, cloning from Galakhov's 
-repository is recommended. 
+The [original captdriver codebase](https://github.com/agalakhov/captdriver)
+is maintained by Galakhov, and has a cleaner codebase and commit
+history.
+
+This fork is concerned mainly with three issues:
+
+1. Maintaining support for the LBP3000
+
+2. Maintaining build and test suites to allow captdriver to be
+   easily updated to be run on new versions of CUPS and
+   operating systems.
+
+3. Maintaining reliability with the goal of making captdriver
+   meet quality standards for inclusion in official repositories
+   of various package distribution systems.
+
+This fork may contain features and bugs which may not be present
+in Galakhov's original repository or [the other forks](https://github.com/agalakhov/captdriver/network/members).
 
 # Building and Installing Captdriver
 Guides for building, installation and configuration are kept on
