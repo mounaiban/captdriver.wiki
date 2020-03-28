@@ -3,9 +3,9 @@ This guide describes the procedure currently recommended for
 downloading and compiling captdriver 0.1.x on a GNU/Linux system.
 
 # Prerequisites
-**This guide assumes that you have successfully built set up a
-build environment on your system.** If you haven't done so, please
-set up the build system or you will not be able to proceed to
+**This guide assumes that you have successfully completed Stage 1,
+which sets up a  build environment on your system.** If you haven't 
+done so, please do it now or you will not be able to proceed to
 the build stage. You should be able to find the right guide for
 setting up the build system in the [unified guide](https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide).
 
