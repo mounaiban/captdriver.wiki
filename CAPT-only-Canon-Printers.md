@@ -6,6 +6,7 @@ The following Canon laser printers are believed to support CAPT only, and are no
 * LBP3000
 * LBP3010
 * LBP3100
+* LBP3200 (SCoA)
 * LBP3250
 * LBP3300
 * LBP3310
@@ -31,6 +32,9 @@ The 'B' printers appear to be exactly the same as their non-B counterparts besid
 # References
 i-SENSYS Printers Support. https://www.canon-europe.com/support/consumer_products/product_ranges/printers/i_sensys/. Accessed 2020-03-22
 
+
 Laser Shot LBP1120 - Support. https://www.canon-europe.com/support/consumer_products/products/printers/laser/laser_shot_lbp1120.html?type=drivers&language=en&os=windows%207%20(32-bit). Accessed 2020-03-22
+
+Laser Shot LBP3200 - Support. https://www.canon-europe.com/support/consumer_products/products/printers/laser/laser_shot_lbp3200.html?type=specifications. Accessed 2020-03-28
 
 LBP-1120 not supported. https://github.com/agalakhov/captdriver/issues/20. Accessed 2020-03-22
