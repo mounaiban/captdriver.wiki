@@ -33,5 +33,8 @@ packages or package groups:
 
 * `cups-devel`
 
+Once you have completed this stage, return to the [unified guide](https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide#building-and-installation),
+and pick the right Stage 2 guide to compile the driver.
+
 # References
 About DNF. Fedora Wiki. https://fedoraproject.org/wiki/DNF
