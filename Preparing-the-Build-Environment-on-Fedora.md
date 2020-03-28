@@ -33,6 +33,11 @@ packages or package groups:
 
 * `cups-devel`
 
+As the superuser, install all of the above packages:
+```
+dnf install @"Development Tools" automake autoconf cups-devel
+```
+
 Once you have completed this stage, return to the [unified guide](https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide#building-and-installation),
 and pick the right Stage 2 guide to compile the driver.
 
