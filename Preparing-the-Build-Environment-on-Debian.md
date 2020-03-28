@@ -24,5 +24,13 @@ packages or package groups:
 
 Git is found in the `git` package, and is optional.
 
+As the superuser, install the important packages:
+```
+apt install build-essential automake libcups2-devel
+```
+
+Once you have completed this stage, return to the [unified guide](https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide#building-and-installation),
+and pick the right Stage 2 guide to compile the driver.
+
 # References
 Advanced Package Tool. Debian Wiki. https://wiki.debian.org/Apt
