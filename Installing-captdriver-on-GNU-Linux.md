@@ -1,29 +1,48 @@
 # Prerequisites
-**This guide assumes that you have successfully built captdriver
-from source.** A successful build or compilation is indicated by 
-the absence of error messages in any stage of the build process,
-and the presence of a binary named `rastertocapt` in the `src/`
-subdirectory of the source code directory (source tree).
+If you have not completed **Stage 2, Downloading and compiling
+captdriver, which prepares ready-to-use driver binaries and printer
+description files**, please complete that stage before proceeding.
+You should be able to find a suitable guide to do this with the
+[unified guide](https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide#building-and-installation).
 
-If you have not built captdriver yet, please complete the build
-process before proceeding. You may find the build guides in this
-wiki helpful.
+A successful build or compilation is indicated by all of the following:
+* No error messages
 
-# Procedure
-After a successful build, you should have a copy of the binary
-named `rastertocapt` in the `/usr/local/bin` directory.
-Copy the `rastertocapt` to the CUPS directories to install the
-driver:
+* The presence of a binary named `rastertocapt` in the `src/`
+  subdirectory of the source code directory (source tree).
+
+* Several files with the `.ppd` extension in the source tree's
+  root directory.
+
+# Installation
+As the superuser, run this command:
+```
+make install
+```
+This process copies the `rastertocapt` binary into the
+`/usr/local/bin` directory. This binary will be owned by
+the superuser, and will have read-and-execute-only access
+to all other users (and applications masquerading as users).
+
+Copy the `rastertocapt` to the CUPS `filter/` directory to install
+the driver:
 
 ```
-sudo cp -p /usr/local/bin/rastertocapt $(cups-config --serverbin)/filter/
+cp -p /usr/local/bin/rastertocapt $(cups-config --serverbin)/filter/
 ```
 
-The above example places a copy of `rastertocapt` in the `filter/`
-subdirectory inside the CUPS directory.
+Leave the `.ppd` files for now, as they will only be used in Stage 4 of
+the installation, CUPS daemon configuration. Return to the 
+[unified guide](https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide#building-and-installation) and pick the right guide for your
+operating system.
 
-# Note
+# Notes
 The `$(cups-config --serverbin)` command expands to the full (absolute) 
 path to the CUPS directory. Although `/usr/lib/cups/` seems to be a popular
 choice by a wide margin, this command is used, just in case the location of
 the CUPS directory is different from expected.
+
+For security reasons, CUPS will only run filters that are owned by the root
+user with read-and-execute-only permissions to all other users. See this
+message on [Issue #7](https://github.com/agalakhov/captdriver/issues/7#issuecomment-604221791)
+for details.
