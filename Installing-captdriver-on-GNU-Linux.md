@@ -15,7 +15,8 @@ A successful build or compilation is indicated by all of the following:
   root directory.
 
 # Installation
-As the superuser, run this command:
+As the superuser, run this command inside the source tree's
+root directory:
 ```
 make install
 ```
