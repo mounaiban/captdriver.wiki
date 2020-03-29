@@ -16,8 +16,6 @@
 
 * Standardised build environment
 
-* Toner-saving mode support
-
 # Long-Term Wishlist
 * CAPT protocol documentation
   
@@ -31,4 +29,5 @@
 
   * Dithering method selection
 
-  * Toner density control
+  * Toner density control (like Toner Save, but with more
+    levels of control)
