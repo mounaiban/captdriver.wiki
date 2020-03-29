@@ -1,10 +1,8 @@
 # About
-This is a list of devices assumed to be still supported by Canon
-at time of writing. All of these devices are sold under the
-i-SENSYS brand in Europe, they may be marketed with a different
-name in other regions. Assumptions are based on the availability of
-drivers for the latest major release of Windows, which was 
-Windows 10.
+This is a list of devices that were still supported by Canon
+as of mid-2018. All of these devices were sold under the
+i-SENSYS brand in Europe, they may be marketed as LASER-SHOT
+or other names in other regions.
 
 Not all devices on this list will be supported by captdriver.
 The scope of this project is limited to **supporting devices that only 
@@ -12,10 +10,9 @@ support CAPT streams**. It is believed that support for PCL-capable
 printers is a job best left to the mainline CUPS, as it already
 has stable and comprehensive support for PCL.
 
-Support for the other proprietary Canon formats are expected to require
-further extensive reverse engineering and may be best supported by 
-separate, dedicated projects. There are no plans to support these formats
-under this project in the foreseeable future.
+There are at least two [[other projects | Other Canon Printer Driver Projects]]
+with the aim of supporting printers that use other proprietary 
+data formats.
 
 ## Mini-glossary
 * CAPT: Canon Advanced Printing Technology, proprietary Canon format
