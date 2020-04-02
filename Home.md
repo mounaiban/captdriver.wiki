@@ -32,7 +32,7 @@ compatibility, particularly with expanding the range of
 supported devices.
 
 The driver currently only recognises three out of the many
-[[targeted printers|CAPT only Canon Printers]]. Help with
+[[targeted printers|List of CAPT only Canon Printers]]. Help with
 widening support, adding missing features and improving 
 reliability is wanted, and would be greatly appreciated
 
