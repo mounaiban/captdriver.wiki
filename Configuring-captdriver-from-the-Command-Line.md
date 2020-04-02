@@ -97,3 +97,8 @@ system:
     ```
     > _PROTIP_: Recycling the existing value of ``$PATH`` adds the ``/usr/sbin`` directory
     > to the paths, instead of setting it to the only path.
+
+# References
+Details of package cups-bsd in buster. Debian Packages https://packages.debian.org/buster/cups-bsd
+
+Package cups-client. Fedora Packages. https://apps.fedoraproject.org/packages/cups-client/
