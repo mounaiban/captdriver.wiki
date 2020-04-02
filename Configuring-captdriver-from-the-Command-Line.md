@@ -36,16 +36,34 @@ in which you ran ``make install`` in Stage 2, then enter the following commands 
 order with superuser privileges:
 
 ```
-lpadmin -p 'LBP3000' -P Canon-LBP3000.ppd -L 'Low Earth Orbit Kitchen 3' -E
+lpadmin -p 'LBP3000' -v usb://Canon/LBP3000?serial=00001337BEEF -P Canon-LBP3000.ppd -L 'Which room' -E
 # Optional: set the newly-installed printer as default
 lpadmin -d 'LBP3000'
 ```
-If the first command succeeded, you should be able to print right away from any
-application of your choice! Some apps may need to be restarted to recognise printers
+If the first command succeeded, you should be able to **print right away from any
+application of your choice!** Some apps may need to be restarted to recognise printers
 installed while they were running.
 
 If the second command succeeded, the printer will be selected by default when
 you request a print in most apps.
+
+## Notes
+The ``lpadmin`` command line structures in this example can be expressed as:
+```
+lpadmin -p $PRINTER_NAME -v $PRINTER_URI -P $PATH_TO_PPD_FILE -L $LOCATION_DESCRIPTION -E
+lpadmin -d $PRINTER_NAME
+```
+Where:
+* ``$PRINTER_NAME``: Name of the printer as it appears in most printer
+  selectors shown when a printout is requested from an app.
+
+* ``$PATH_TO_PPD_FILE``: Path to the PPD file compiled during the build
+  process, which ties the printer to the filter, and informs applications of
+  of the printer's features.
+
+* ``$LOCATION_DESCRIPTION``: Some applications show this, and so does the CUPS
+  web control panel (accessible from ``http://localhost:631`` by default with a
+  web browser).
 
 # Troubleshooting
 
