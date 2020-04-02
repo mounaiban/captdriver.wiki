@@ -1,0 +1,62 @@
+# Prerequisites
+If you have completed Stages 1 (build environment setup), 2 (building)
+and 3 (binary installation), you are almost there and could be printing
+in a minute if all goes well! If you have not completed all previous 
+stages, please do so now in order. Find out which stage you are at, then
+return to the [[unified guide|Building-and-Installing-captdriver:-A-Unified-Guide]]
+to choose the right guides for your operating system, and follow their
+instructions.
+
+# Process
+With captdriver and the **CUPS command-line programs already installed**,
+run the following command to identify the printer's URI:
+
+```
+lpinfo -v
+```
+A list of URIs should scroll in, with some short delays. You should see a response
+that looks like the following:
+```
+network socket
+network http
+network ipps
+network lpd
+network https
+network beh
+direct usb://Canon/LBP3000?serial=00001337BEEF
+network ipp
+```
+
+> _PROTIP_: Due to the asynchronous nature of the device detection process, the 
+> items are likely to appear in a different order.
+
+We can clearly identify our USB-attached Canon LBP3000 in this example session,
+which we are going to install. Ensure that you are in the repository root directory
+in which you ran ``make install`` in Stage 2, then enter the following commands in
+order with superuser privileges:
+
+```
+lpadmin -p 'LBP3000' -P Canon-LBP3000.ppd -L 'Low Earth Orbit Kitchen 3' -E
+# Optional: set the newly-installed printer as default
+lpadmin -d 'LBP3000'
+```
+If the first command succeeded, you should be able to print right away from any
+application of your choice! Some apps may need to be restarted to recognise printers
+installed while they were running.
+
+If the second command succeeded, the printer will be selected by default when
+you request a print in most apps.
+
+# Troubleshooting
+
+## Checking if the CUPS command line programs are installed
+On some systems, the CUPS command line programs are not installed by default.
+You can install them from the following packages, depending on your operating
+system:
+
+* Fedora: ``cups-client``
+  * The command line programs are usually pre-installed by default, due to their
+    bundling with ``cups-client``.
+
+* Debian: ``cups-bsd``
+
