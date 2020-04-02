@@ -59,4 +59,23 @@ system:
     bundling with ``cups-client``.
 
 * Debian: ``cups-bsd``
+  * On Debian 10.3, most of the programs are installed to ``/usr/sbin/``, making
+    them inaccessible without specifying their full path by default.
 
+  * The laziest workaround is to **add an alias** to the programs you use most, like:
+    ```
+    alias lpadmin='/usr/sbin/lpadmin'
+    # Repeat with other programs you want to use
+    alias lpc='/usr/sbin/lpc'
+    alias cupsenable='/usr/sbin/cupsenable'
+    alias cupsdisable='/usr/sbin/cupsdisable'
+    alias cupsctl='/usr/sbin/cupsctl'
+    ```
+
+  * **Adding ``/usr/sbin`` to the ``PATH`` environment variable** enables quick access
+    to all CUPS programs at once:
+    ```
+    PATH=$PATH:/usr/sbin
+    ```
+    > _PROTIP_: Recycling the existing value of ``$PATH`` adds the ``/usr/sbin`` directory
+    > to the paths, instead of setting it to the only path.
