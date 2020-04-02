@@ -25,11 +25,12 @@ captdriver. To use it, identify your operating system
 
 OS/Distro | 1: Build Env. Preparation | 2. Download & Compile | 3. Installation | 4. Configuration
 ----------|---------------------------|-----------------------|-----------------|-----------------
-CentOS (8.1.1911) | [Fedora BE][fed-be] | [Build guide][gnu-build] | [GNU/Linux install][gnulin-install] | |
-Debian | [Debian BE][deb-be] | [Build guide][gnu-build] | [GNU/Linux install][gnulin-install] | |
-Fedora (22+) | [Fedora BE][fed-be] | [Build guide][gnu-build] | [GNU/Linux install][gnulin-install] | |
-Xubuntu | [Debian BE][deb-be] | [Build guide][gnu-build] | [GNU/Linux install][gnulin-install] | | 
+CentOS (8.1.1911) | [Fedora BE][fed-be] | [Build guide][gnu-build] | [GNU/Linux install][gnulin-install] | [Command line][config-cmd] |
+Debian | [Debian BE][deb-be] | [Build guide][gnu-build] | [GNU/Linux install][gnulin-install] | [Command line][config-cmd] |
+Fedora (22+) | [Fedora BE][fed-be] | [Build guide][gnu-build] | [GNU/Linux install][gnulin-install] | [Command line][config-cmd] |
+Xubuntu | [Debian BE][deb-be] | [Build guide][gnu-build] | [GNU/Linux install][gnulin-install] | [Command line][config-cmd] | 
 
+[config-cmd]: https://github.com/mounaiban/captdriver/wiki/Configuring-captdriver-from-the-Command-Line "Configuring captdriver from the Command Line"
 [deb-be]: https://github.com/mounaiban/captdriver/wiki/Preparing-the-Build-Environment-on-Debian "Preparing the Build Environment on Debian"
 [fed-be]: https://github.com/mounaiban/captdriver/wiki/Preparing-the-Build-Environment-on-Fedora "Preparing the Build Environment on Fedora"
 [gnulin-install]: https://github.com/mounaiban/captdriver/wiki/Installing-captdriver-on-GNU-Linux
