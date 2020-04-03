@@ -77,26 +77,43 @@ system:
     bundling with ``cups-client``.
 
 * Debian: ``cups-bsd``
-  * On Debian 10.3, most of the programs are installed to ``/usr/sbin/``, making
-    them inaccessible without specifying their full path by default.
 
-  * The laziest workaround is to **add an alias** to the programs you use most, like:
-    ```
-    alias lpadmin='/usr/sbin/lpadmin'
-    # Repeat with other programs you want to use
-    alias lpc='/usr/sbin/lpc'
-    alias cupsenable='/usr/sbin/cupsenable'
-    alias cupsdisable='/usr/sbin/cupsdisable'
-    alias cupsctl='/usr/sbin/cupsctl'
-    ```
+## Checking where the CUPS command programs are installed
+The CUPS command line programs may be installed, but not in a directory mentioned
+by the ``$PATH`` environment variable. This means you will have to use the full
+path to the command to use it.
 
-  * **Adding ``/usr/sbin`` to the ``PATH`` environment variable** enables quick access
-    to all CUPS programs at once:
-    ```
-    PATH=$PATH:/usr/sbin
-    ```
-    > _PROTIP_: Recycling the existing value of ``$PATH`` adds the ``/usr/sbin`` directory
-    > to the paths, instead of setting it to the only path.
+For example, On Debian 10.3, most of the CUPS command line programs are installed
+to ``/usr/sbin/``, making them inaccessible without specifying their full path 
+by default.
+
+This can be verified with the ``whereis`` command,
+```
+whereis lpinfo
+whereis lpadmin
+```
+And checking the presence of the paths in the ``$PATH`` environment variable with
+```
+echo $PATH
+```
+
+The laziest workaround is to **add an alias** to the programs you use most, like:
+```
+alias lpadmin='/usr/sbin/lpadmin'
+# Repeat with other programs you want to use
+alias lpc='/usr/sbin/lpc'
+alias cupsenable='/usr/sbin/cupsenable'
+alias cupsdisable='/usr/sbin/cupsdisable'
+alias cupsctl='/usr/sbin/cupsctl'
+```
+
+**Adding ``/usr/sbin`` to the ``PATH`` environment variable** enables quick access
+to all CUPS programs at once:
+```
+PATH=$PATH:/usr/sbin
+```
+> _PROTIP_: Recycling the existing value of ``$PATH`` adds the ``/usr/sbin`` directory
+> to the paths, instead of setting it to the only path.
 
 # References
 Details of package cups-bsd in buster. Debian Packages https://packages.debian.org/buster/cups-bsd
