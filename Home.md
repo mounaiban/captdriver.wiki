@@ -18,38 +18,41 @@ as CUPS has comprehensive built-in support for these devices.
 This project is based on the works of Rildo Pragana, Nicholas Boichat, 
 Alexey Galakhov, Benoit Bolsee as well as Vitaliy Tomin.
 
-## Status
+# Building and Installing Captdriver
+This driver must be manually compiled and installed. Guides for
+building, installation and configuration are kept on
+separate pages due to the insurmountable number of possible
+configurations between different operating systems. These
+differences affect the way CUPS drivers are installed.
+
+To get started, go to the [unified guide](https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide),
+and identify your operating system to pick the right guides for
+installation. Also check out the [[Installation Examples]], just
+in case you may find it useful.
+
+# Status
 [Alexey Galakhov](https://github.com/agalakhov) has pretty 
 much nailed it with the data stream format and communications
 protocol, and the driver performs well in essential printing
 tasks on the admittedly small number of supported printers.
-Extra features such as toner saving modes and ink monitors are
-yet to be implemented.
-
-At this stage contributions from the wider community is pretty
-much necessary to make any further progress with captdriver's
-compatibility, particularly with expanding the range of
-supported devices.
+Extra features such as drum cleaning, ink monitors and image
+refinement are yet to be implemented.
 
 The driver currently only recognises three out of the many
 [[targeted printers|List of CAPT only Canon Printers]]. Help with
-widening support, adding missing features and improving 
-reliability is wanted, and would be greatly appreciated
+widening support, adding missing features, improving reliability 
+and testing is wanted, and would be greatly appreciated
 
-End users who use any supported printer are also welcome 
-to try the driver, under the condition that users will
-be using this software _at their own risk_. This software
-is licensed under the terms and conditions of the [GNU
-General Public License, Version 3](https://www.gnu.org/licenses/gpl-3.0.html).
+End users with supported printers are also welcome to try the driver,
+under the condition that users will be using this software 
+_at their own risk_. This software is licensed under the terms and 
+conditions of the [GNU General Public License, Version 3](https://www.gnu.org/licenses/gpl-3.0.html).
 
 ### Device Support
 The following printers are currently recognised by the driver:
 * LBP2900
 * [[LBP3000|LBP3000 Support]]
 * LBP3010
-
-Of the above printers, the LBP2900 and LBP3000 have been reported 
-to work consistently.
 
 ## A Note About This Fork
 The [original captdriver codebase](https://github.com/agalakhov/captdriver)
@@ -70,20 +73,6 @@ This fork is concerned mainly with three issues:
 
 This fork may contain features and bugs which may not be present
 in Galakhov's original repository or [the other forks](https://github.com/agalakhov/captdriver/network/members).
-
-# Building and Installing Captdriver
-Guides for building, installation and configuration are kept on
-separate pages due to the insurmountable number of possible
-configurations between:
-
-* Package managers used to download and install dependencies,
-* Package names used by repositories to identify the same 
-  dependencies
-* Desktop environments
-
-To get started, go to the [unified guide](https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide),
-and identify your operating system to pick the right guides for
-installation.
 
 # Motivations
 At time of writing, the only supported way to use CAPT-only
