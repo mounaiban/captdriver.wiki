@@ -9,25 +9,26 @@ On Microsoft Windows, the Page Size and Output Size settings is found on the Pag
   * Output sizes are ordered by their appearance on the Print Preferences dialog box.
 
 # Parameters
+All settings were reset to defaults except for Page Size.
 
 ## Canon LBP3000
 Page Size (input size) has been set to A4 for each output size for this printer.
 
 Output Size | Byte ``0x05`` |
 ------------|---------------| 
-Match Page Size | 0x02
-Letter | 0x0D
-Legal | 0x0C
-Executive | 0x0A
-A5 | 0x03
-B5 | 0x07
-A4 | 0x02
-Envelope Monarch | 
-Envelope COM10 | 
-Envelope DL | 
-Envelope C5 | 
-Index Card | 
-Custom
+Match Page Size | ``0x02``
+Letter | ``0x0D``
+Legal | ``0x0C``
+Executive | ``0x0A``
+A5 | ``0x03``
+B5 | ``0x07``
+A4 | ``0x02``
+Envelope Monarch | ``0x17``
+Envelope COM10 | ``0x16``
+Envelope DL | ``0x18``
+Envelope C5 | ``0x15``
+Index Card | ``0x40``
+Custom | ``0x13``
 
 # References
 `SPECS`. Captdriver source tree.
