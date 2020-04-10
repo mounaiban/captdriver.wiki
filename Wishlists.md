@@ -11,6 +11,13 @@
 * Instructions on building and installation on FreeBSD, 
   openSUSE Leap, Alpine Linux and  Arch Linux.
 
+* Job cancellation (by catching ``SIGTERM``)
+
+  * The driver currently does not correctly handle job cancellations
+    as specified by CUPS in the [Filter and Backend programming guidelines](https://www.cups.org/doc/api-filter.html). Incorrect handling of job cancellations may prevent the
+    next job after a cancellation from starting, requiring a tedious
+    double-cancellation to get the printer running again.
+
 * Process for readying captdriver for inclusion in GNU/Linux
   distribution repositories
 
