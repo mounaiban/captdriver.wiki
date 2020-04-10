@@ -2,11 +2,11 @@ This guide has been verified with QEMU 4.1.1 on Linux 5.5.8 on 2020-03-20.
 
 # Rationale
 There are benefits to using Virtual Machines (VMs) during the development
-cycle of captdriver, where time-critical debugging and analysis operations
+cycle of captdriver when time-critical debugging and analysis operations
 are not involved. For example, preliminary testing can be performed quickly
 over multiple operating systems or new releases of CUPS to verify that the
 drivers are likely to work on the host. VMs support quick and safe operation
-of snapshots to quickly and completely undo the effects of changes to a
+of snapshots to quickly and completely undo changes and their effects on a
 virtualised operating system.
 
 # Write Access to USB Devices
