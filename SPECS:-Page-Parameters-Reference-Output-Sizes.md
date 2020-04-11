@@ -1,5 +1,5 @@
 # Foreword
-The following tables contain parameters that are thought to be related to the page output size, gathered from the proprietary drivers. Page parameters are sent to the printer with the ``CAPT_SET_PARM_PAGE`` command (code ``0xA0D0``).
+The following tables contain parameters that are thought to be related to the page output size, gathered from the page prologue sent by the proprietary drivers to the printer during the page prologue. Page parameters are sent to the printer with the ``CAPT_SET_PARM_PAGE`` command (code ``0xA0D0``).
 
 On Microsoft Windows, the Page Size and Output Size settings is found on the Page Setup tab in the Printing Preferences dialog box.
 
