@@ -16,7 +16,7 @@ All settings were reset to defaults except for Page Size.
 Page Size (input size) has been set to A4 for each output size for this printer.
 > _PROTIP_: The LBP3000 is a little endian machine.
 
-Output Size | Size ID (Byte 5)| Margins (B.22-25)           |Bytes/Line (B.26-27)|Lines (B.28-29)|Paper Size (B.30-33)|
+Output Size | Size ID (Byte 5)| Bounds* A & B (B.22-25)     |Bytes/Line (B.26-27)|Lines (B.28-29)|Paper Size (B.30-33)|
 ------------|-----------------|-----------------------------|----------|----------|---------------------------|
 Match Page Size | ``0x02``    |``0x0078`` ``0x0060``(120 96)|``0x0250``(592)|``0x1A78``(6776)|``0x1360`` ``0x1B66``(4960 7014)|
 Letter      | ``0x0D``        |``0x0078`` ``0x0060``        |``0x0260``(608)|``0x18DA``(6362)|``0x13EC`` ``0x19C8`` (5100 6600)|
@@ -31,6 +31,8 @@ Envelope DL | ``0x18``
 Envelope C5 | ``0x15``
 Index Card  | ``0x40``
 Custom      | ``0x13``
+
+* Previously thought to have been document margins, but appears to be device imaging parameters. Changing the margins in the document does not seem to affect this value.
 
 # References
 `SPECS`. Captdriver source tree.
