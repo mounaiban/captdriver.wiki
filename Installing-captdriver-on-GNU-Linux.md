@@ -44,6 +44,9 @@ choice by a wide margin, this command is used, just in case the location of
 the CUPS directory is different from expected.
 
 For security reasons, CUPS will only run filters that are owned by the root
-user with read-and-execute-only permissions to all other users. See this
-message on [Issue #7](https://github.com/agalakhov/captdriver/issues/7#issuecomment-604221791)
-for details.
+user with read-and-execute-only permissions to all other users. 
+
+# References
+File Permissions. Filter and Backend Programming. CUPS Documentation. https://www.cups.org/doc/api-filter.html#PERMISSIONS Accessed 2020-04-15
+
+[Captdriver Issue #7](https://github.com/agalakhov/captdriver/issues/7#issuecomment-604221791)
