@@ -18,7 +18,7 @@ cd ~/src
 
 # Set up build environment and install Git as superuser
 su
-apt install automake build-essential cups-bsd libcups2-devel git
+apt install automake build-essential cups-bsd libcups2-dev git
 exit
 
 # Clone and build captdriver
