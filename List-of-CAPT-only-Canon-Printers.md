@@ -11,8 +11,8 @@ The following Canon laser printers are believed to support CAPT only, and are no
 * LBP3300
 * LBP3310
 * LBP5000
-* LBP5050
-* LBP5050N
+* LBP5050 (CMYK)
+* LBP5050N (CMYK)
 * LBP5100
 * LBP5200
 * LBP5300
@@ -28,6 +28,10 @@ The following Canon laser printers are believed to support CAPT only, and are no
 
 # Notes
 The 'B' printers appear to be exactly the same as their non-B counterparts besides their black exterior.
+
+SCoA: Printer uses a different compression algorithm. Currently, only the Hi-SCoA compression algorithm is supported
+
+CMYK: Colour printer that does not have a ``C`` in their model name.
 
 # References
 i-SENSYS Printers Support. https://www.canon-europe.com/support/consumer_products/product_ranges/printers/i_sensys/. Accessed 2020-03-22
