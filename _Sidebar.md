@@ -6,7 +6,7 @@
 
 [[Wishlists]]
 
-[[Other Canon Printer Driver Projects]]
+[[Other Canon Printer-Related Projects]]
 
 **Search for pages starting with**
 
