@@ -35,8 +35,8 @@ in case you may find it useful.
 much nailed it with the data stream format and communications
 protocol, and the driver performs well in essential printing
 tasks on the admittedly small number of supported printers.
-Extra features such as drum cleaning, ink monitors and image
-refinement are yet to be implemented.
+Extra features such as drum cleaning and Automatic Image Refinement
+are yet to be implemented.
 
 The driver currently only recognises three out of the many
 [[targeted printers|List of CAPT only Canon Printers]]. Help with
@@ -83,24 +83,23 @@ proprietary CUPS driver and getting it to work on other
 operating systems^, especially GNU/Linux, was found to be 
 frustrating.
 
-This project aims to produce a free and open-source 
-alternative to the proprietary drivers that can be maintained
-by the general public. It is hoped that through contributions
-from the greater community, a reliable and trouble-free experience
-can be finally achieved when using these printers with alternative 
-operating systems.
+This project aims to produce a free and open-source alternative
+driver that can be maintained by the general public. It is
+hoped that, through contributions from the greater community, a 
+reliable and trouble-free experience can be finally achieved with
+these printers on alternative operating systems.
 
-> ^ macOS (nee OS X, nee Mac OS X) uses CUPS to enable printing,
-> and is assumed to be the only operating system to date that has 
-> consistently provided reliable support for CAPT-only printers
-> via CUPS using the proprietary drivers.
+> ^ macOS (nee OS X, nee Mac OS X) is assumed to be the only 
+> operating system to date that has consistently provided reliable
+> support for CAPT-only printers via CUPS with the proprietary
+> drivers.
 
 # Further Reading
-Details of the CAPT format, including printer control
-protocols, status registers and compression algorithms are
-documented in the `SPECS` file. While incomplete and expected to
-contain errors and omissions, help with expanding it and making
-corrections is greatly appreciated.
+Details of the CAPT format, including printer control protocols,
+status registers and compression algorithms are documented in the 
+`SPECS` file. While incomplete and expected to contain errors and 
+omissions, help with expanding it and making corrections is greatly
+appreciated.
 
 [ibm]: https://www-01.ibm.com/support/docview.wss?uid=nas8N1019527
 "IBM. IBM Information on Printers by Canon. IBM Support. 
