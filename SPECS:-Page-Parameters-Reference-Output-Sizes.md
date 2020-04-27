@@ -41,6 +41,13 @@ Custom 123x321mm| ``0x13``    |``0x0076`` ``0x005E``          |``0x0150``(336)|`
 
 \^ Rounded to 6.28x6.28in
 
+### Observations for LBP3000
+Paper size is pixel size at 600dpi, width specified before height.
+
+Bytes per line is consistently ``next_div_by_4( WIDTH - (BOUNDS_A * 2) )``, where ``next_div_by_4`` is a function to get the next highest integer divisible by four.
+
+Line count is consistently ``HEIGHT - (BOUNDS_A * 2)`` for custom and envelope sizes, and ``HEIGHT - (BOUNDS_A * 2)+2`` for standard document sizes.
+
 # References
 `SPECS`. Captdriver source tree.
 
