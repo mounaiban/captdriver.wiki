@@ -1,18 +1,14 @@
-# Printer Driver Projects
+# Other Canon Printer Projects
 
-There are at least two other projects on GitHub with the aim of
-supporting Canon printers that do not have support for receiving
-print data in an open standard such as PCL.
-
-Both projects mentioned here work with the Common Unix Printing
-System, enabling support on operating systems where CUPS is
-available.
+This page lists projects with the aim of supporting Canon
+printers that only support receiving print data in proprietary
+formats in a free and open source way.
 
 ## [carps-cups](https://github.com/ondrej-zary/carps-cups)
 A driver that supports printers that accept the **CARPS** data format.
 
 ## [cndrvcups-lb](https://github.com/vicamo/cndrvcups-lb)
-A drive that supports printers that accept the **UFR II** data format.
+A driver that supports printers that accept the **UFR II** data format.
 
 ## Unofficial LBP3010 CAPT3 Solaris Driver
 [Benoit Bolsee's LBP3010 driver](https://sourceforge.net/projects/capt3/)
