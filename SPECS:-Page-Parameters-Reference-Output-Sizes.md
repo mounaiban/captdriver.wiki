@@ -29,9 +29,13 @@ Envelope Monarch | ``0x17``   |``0x00EC`` ``0x00EC`` (236 236)|``0x00E8``(232)|`
 Envelope COM10 | ``0x16``     |``0x00EC`` ``0x00EC``          |``0x00FC``(252)|``0x146C``(5228)|``0x09AE`` ``0x1644``(2478 5700)|
 Envelope DL | ``0x18``        |``0x00EC`` ``0x00EC``          |``0x010C``(268)|``0x1274``(4724)|``0x0A26`` ``0x144C`` (2598 5196)|
 Envelope C5 | ``0x15``        |``0x00EC`` ``0x00EC``          |``0x01A4``(420)|``0x1348``(4936)|``0x0EF2`` ``0x1520`` (3826 5408)|
-Index Card  | ``0x40``        |``0x00EC`` ``0x00EC``          |
-Custom      | ``0x13``
-
+Index Card  | ``0x40``        |``0x00EC`` ``0x00EC``          |``0x00A8``(168)|``0x09E0``(2528)|``0x0708`` ``0x0BB8`` (1800 3000)|
+Custom 5x5in | 
+Custom 6x6in | 
+Custom 7x7in | 
+Custom 8x8in | 
+Custom 2πx2π in|
+Custom 123x321mm| 
 \* Previously thought to have been document margins, but appears to be device imaging parameters. Changing the margins in the document does not seem to affect this value.
 
 # References
