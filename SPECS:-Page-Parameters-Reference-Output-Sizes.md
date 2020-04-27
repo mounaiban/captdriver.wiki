@@ -1,5 +1,5 @@
 # Foreword
-The following tables contain parameters that are thought to be related to the page output size, gathered from the page prologue sent by the proprietary drivers to the printer during the page prologue. Page parameters are sent to the printer with the ``CAPT_SET_PARM_PAGE`` command (code ``0xD0A0``).
+The following tables contain parameters that are thought to be related to the page output size, gathered from the page prologue sent by the proprietary drivers to the printer during the page prologue. Page parameters are sent to the printer with the ``CAPT_SET_PARM_PAGE`` command (code ``0xD0A0``). Given that a CAPT command header is four bytes and the parameters begin on the fifth byte, byte offsets shown are _counted from zero relative to the fifth byte of the whole command_.
 
 On Microsoft Windows, the Page Size and Output Size settings is found on the Page Setup tab in the Printing Preferences dialog box.
 
@@ -16,7 +16,7 @@ All settings were reset to defaults except for Page Size.
 Page Size (input size) has been set to A4 for each output size for this printer.
 > _PROTIP_: The LBP3000 is a little endian machine.
 
-Output Size | Size ID (Byte 5)| Bounds* A & B (B.22-25)     |Bytes/Line (B.26-27)|Lines (B.28-29)|Paper Size (B.30-33)|
+Output Size | Size ID (Byte 4)| Bounds\* A & B (B.21-24)     |Bytes/Line (B.25-26)|Lines (B.27-28)|Paper Size (B.29-32)|
 ------------|-----------------|-----------------------------|----------|----------|---------------------------|
 Match Page Size | ``0x02``    |``0x0078`` ``0x0060``(120 96)|``0x0250``(592)|``0x1A78``(6776)|``0x1360`` ``0x1B66``(4960 7014)|
 Letter      | ``0x0D``        |``0x0078`` ``0x0060``        |``0x0260``(608)|``0x18DA``(6362)|``0x13EC`` ``0x19C8`` (5100 6600)|
