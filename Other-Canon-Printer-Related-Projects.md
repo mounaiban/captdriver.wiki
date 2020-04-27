@@ -1,8 +1,8 @@
 # Other Canon Printer Projects
 
-This page lists projects with the aim of supporting Canon
-printers that only support receiving print data in proprietary
-formats in a free and open source way.
+This page lists projects with the aim of supporting, in a free and
+open-source way, Canon printers which can only process print data
+in proprietary formats.
 
 ## [carps-cups](https://github.com/ondrej-zary/carps-cups)
 A driver that supports printers that accept the **CARPS** data format.
