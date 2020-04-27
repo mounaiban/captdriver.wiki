@@ -25,14 +25,14 @@ Executive   | ``0x0A``        |``0x0078`` ``0x0060``        |``0x0204``(516)|``0
 A5          | ``0x03``        |``0x0078`` ``0x0060``        |``0x0198``(408)|``0x1272``(4722)|``0x0DA8`` ``0x1360``(3496 4960)|
 B5          | ``0x07``        |``0x0078`` ``0x0060``        |``0x01FC``(508)|``0x16C8``(5832)|``0x10CA`` ``0x17B6``(4298 6070)|
 A4          | ``0x02``        |``0x0078`` ``0x0060``        |``0x0250``(592)|``0x1A78``(6776)|``0x1360`` ``0x1B66``(4960 7014)|
-Envelope Monarch | ``0x17``   |``0xEC00`` ``0xEC00``
-Envelope COM10 | ``0x16``
-Envelope DL | ``0x18``
-Envelope C5 | ``0x15``
-Index Card  | ``0x40``
+Envelope Monarch | ``0x17``   |``0x00EC`` ``0x00EC`` (236 236)|``0x00E8``(232)|``0x0FBC``(4028)|``0x0918`` ``0x1194``(2328 4500)|
+Envelope COM10 | ``0x16``     |``0x00EC`` ``0x00EC``          |
+Envelope DL | ``0x18``        |``0x00EC`` ``0x00EC``          |
+Envelope C5 | ``0x15``        |``0x00EC`` ``0x00EC``          |
+Index Card  | ``0x40``        |``0x00EC`` ``0x00EC``          |
 Custom      | ``0x13``
 
-* Previously thought to have been document margins, but appears to be device imaging parameters. Changing the margins in the document does not seem to affect this value.
+\* Previously thought to have been document margins, but appears to be device imaging parameters. Changing the margins in the document does not seem to affect this value.
 
 # References
 `SPECS`. Captdriver source tree.
