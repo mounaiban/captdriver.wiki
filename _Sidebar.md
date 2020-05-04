@@ -4,6 +4,10 @@
 
 [[Targeted Printers|List-of-CAPT-only-Canon-Printers]]
 
+[[Essential Test Suite|Testing:-Essential-Tests]]
+
+[[Support Levels|Testing:-Printer-Support-Levels]]
+
 [[Wishlists]]
 
 [[Other Canon Printer-Related Projects]]
