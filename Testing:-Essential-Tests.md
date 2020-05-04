@@ -17,7 +17,14 @@ by user ballot.
 ### Document Test Kit
 
 Prepare a set of 7-page documents in the following sheet sizes:
-A4, A5, Folio/F4, JIS B5, Legal, Letter.
+| Name | Height x Width           | Comments |
+|------|--------------------------|----------|
+|A4    |210x297 mm, ~8.27x11.69 in |  |
+|A5    |148x210 mm, ~5.83x8.27 in  |  |
+|F4    |~215.9x330 mm, ~8.5x13 in   | South-East Asian F4/Folio/Foolscap/Long Bond, 'US-compatible' version|
+|JIS B5|182x257 mm, ~7.17x10.12 in | Japanese B5, distinct from ISO B5 |
+|Legal |~215.9x355.6 mm, 8.5x14 in   |  |
+|Letter|~215.9x279.4 mm, 8.5x11 in   |  |
 
 * All documents must have a 5mm border set from each side of the page.
 
