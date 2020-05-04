@@ -214,3 +214,8 @@ multiple trays and transparency media handling, will be covered by
 printer-specific tests instead. These should be documented separately in the
 wiki.
 
+# References
+Appendix B: Registered ``mediaOption`` Keywords. PostScript Printer Description File Format Specification. Version 4.3, 1996-04-09. Adobe Systems.
+
+Paper Size. Wikipedia. https://en.wikipedia.org/wiki/Paper_size. Accessed 2020-05-04.
+
