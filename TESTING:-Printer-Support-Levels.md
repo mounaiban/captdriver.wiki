@@ -20,8 +20,7 @@ The proposed criteria for support levels as of 0.1.4 are as follows:
   output is possible at the current level of completeness without precise
   manipulation of the printer using debugging tools.
   
-  This level is equivalent to OpenPrinting's *Paperweight* category, and
-  is the only level which Captdriver prevents printing via CUPS.
+  This is the only level which Captdriver prevents printing via CUPS.
 
 * ``BROKEN``: Special level to report a significant loss of functionality
   for a printer that has occurred since a previous commit.  It should
@@ -32,14 +31,10 @@ The proposed criteria for support levels as of 0.1.4 are as follows:
   re-assigned to an appropriate support level. This level should not be used
   for tagged releases.
 
-  There is no equivalent OpenPrinting category. 
-
 * ``EXPERIMENTAL``: Meaningful output is possible from conventional
   applications, but not to the level of performance and reliability that is
   deemed suitable for end-user daily use. This level is generally meant to be
   assigned to printers that pass a small majority of the Essential Tests.
-
-  This level is equivalent to OpenPrinting.org's *Partially* category. 
 
 * ``WORKING``: Accurate output, with a level of performance and reliability
   suitable for end-user daily use is possible, despite some missing features.
@@ -49,8 +44,6 @@ The proposed criteria for support levels as of 0.1.4 are as follows:
   Printers that fail any Essential Test may be assigned to this level by
   user ballot.
 
-  This level is equivalent to OpenPrinting.org's *Mostly* category.
-
 * ``FULLY``: Short for *fully working*. Captdriver can be a substitute for the 
   original drivers for the printer. All advertised features of the printer are
   supported, to a level of performance and reliability that matches or exceeds
@@ -59,7 +52,17 @@ The proposed criteria for support levels as of 0.1.4 are as follows:
   This level should only be assigned to printers that pass all components of the
   Essential and Device-Specific Extended Tests, or by user ballot.
 
-  This level is equivalent to OpenPrinting.org's *Perfectly* category.
+## OpenPrinting Categories
+The proposed mapping of Captdriver support levels to OpenPrinting categories
+is as follows:
+
+| Level | OpenPrinting Category |
+|-------|-----------------------|
+|``UNSUPPORTED``| *Paperweight* |
+|``EXPERIMENTAL`` | *Partially* |
+|``BROKEN`` | no equivalent category |
+|``WORKING``| *Mostly* |
+|``FULLY``| *Mostly* or *Perfectly*, depending on user experience |
 
 ## Buggy Original Drivers and Firmware
 
