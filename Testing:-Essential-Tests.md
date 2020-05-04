@@ -31,7 +31,11 @@ A4, A5, Folio/F4, JIS B5, Legal, Letter.
 ### Envelope Test Kit
 
 Prepare a set of single-page documents in the following sheet sizes:
-C5, DL, US #10/Env10
+| Name | Height x Width | Comments |
+|------|----------------|----------|
+|C5 | 162x229 mm, 6.375x9 in | |
+|DL | 110x220 mm, ~4.333x8.667 in| |
+|#10 | 105x241mm, 4.125x9.5 in| US Business Envelope |
 
 * All documents must have a 10mm border set from each side of the page.
  
@@ -51,16 +55,19 @@ Test Kit described above.
 * Swatches must be spaced apart at least 5mm apart on all sides.
 
 * Fill each squares with one of the following colours:
-  * Cyan (C 100%, M 0%, Y 0%, K 0%)
-  * Magenta (C 0%, M 100%, Y 0%, K 0%)
-  * Yellow (C 0%, M 0%, Y 100%, K 0%)
-  * Red (C 0%, M 100%, Y 100%, K 0%)
-  * Green (C 100%, M 0%, Y 100%, K 0%)
-  * Blue (C 100%, M 100%, Y 0%, K 0%)
-  * Black (C 0%, M 0%, Y 0%, K 100%)
-  * Grey, 50% (C 0%, M 0%, Y 0%, K 50%)
-  * Grey, 25% (C 0%, M 0%, Y 0%, K 25%)
-  * Grey, 12.5% (C 0%, M 0%, Y 0%, K 12.5%)
+
+|Name | Cyan % | Magenta % | Yellow % | Black % |
+|------|--------|-----------|----------|---------|
+|Cyan   | 100 | 0   | 0   | 0   |
+|Magenta| 0   | 100 | 0   | 0   |
+|Yellow | 0   | 0   | 100 | 0   |
+|Red    | 0   | 100 | 100 | 0   |
+|Green  | 100 | 0   | 100 | 0   |
+|Blue   | 100 | 100 | 0   | 0   |
+|Black  | 0   | 0   | 0   | 100 |
+|Grey 50% | 0   | 0   | 0   | 50 |
+|Grey 25% | 0   | 0   | 0   | 25 |
+|Grey 12.5% | 0   | 0   | 0   | 12.5 |
 
 All colours must be used exactly once. The exact arrangement of the test
 swatches on the page is up to the tester to decide.
