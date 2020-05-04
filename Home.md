@@ -15,7 +15,7 @@ Support for Canon printers that accept open standards such as Printer
 Control Language (PCL) and PostScript are beyond the scope of this project,
 as CUPS has comprehensive built-in support for these devices.
 
-This project is based on the works of Rildo Pragana, Nicholas Boichat, 
+This project is based on the works of Rildo Pragana, Nicolas Boichat, 
 Alexey Galakhov, Benoit Bolsee as well as Vitaliy Tomin.
 
 # Building and Installing Captdriver
