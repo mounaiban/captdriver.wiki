@@ -11,19 +11,13 @@
 * Instructions on building and installation on FreeBSD, 
   openSUSE Leap, Alpine Linux and  Arch Linux.
 
-* Job cancellation (by catching ``SIGTERM``)
-
-  * The driver currently does not correctly handle job cancellations
-    as specified by CUPS in the [Filter and Backend programming guidelines](https://www.cups.org/doc/api-filter.html). Incorrect handling of job cancellations may prevent the
-    next job after a cancellation from starting, requiring a tedious
-    double-cancellation to get the printer running again.
-
 * Process for readying captdriver for inclusion in GNU/Linux
   distribution repositories
 
 * Standardised build environment
 
 # Long-Term Wishlist
+
 * CAPT protocol documentation
   
   * The `SPECS` file looks like it's missing a lot of details
@@ -38,3 +32,15 @@
 
   * Toner density control (like Toner Save, but with more
     levels of control)
+
+* Decoding and Reporting of Service Errors
+
+  * Service Errors are thrown when a failure in the 
+    printer mechanism or circuitry is detected. The printer
+    becomes unusable until the problem is addressed.
+
+  * Although it's safe to assume that most CAPT printers are 
+    no longer supported by Canon at this point, it would be
+    useful to be able to report Service Errors, as it saves
+    users from having to spend time finding out why their printer
+    is not working.
