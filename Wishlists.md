@@ -38,9 +38,10 @@
   * Service Errors are thrown when a failure in the 
     printer mechanism or circuitry is detected. The printer
     becomes unusable until the problem is addressed.
+    Captdriver is currently unable to report them.
 
   * Although it's safe to assume that most CAPT printers are 
-    no longer supported by Canon at this point, it would be
+    no longer supported by Canon at this point, it would still be
     useful to be able to report Service Errors, as it saves
     users from having to spend time finding out why their printer
     is not working.
