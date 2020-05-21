@@ -141,7 +141,7 @@ test with different page sizes.
 
 |Test | Pass/Fail | Comments |
 |-----|-----------|----------|
-|All selected pages printed | | |
+|All selected pages printed only | | |
 |Pages printed in correct order | | |
 |No extra pages printed | | |
 |Printer does not stop indefinitely between pages | | |
@@ -159,7 +159,24 @@ For each size in the Document Test Kit, select and print one page.
 
 Please also report the document size used in the test.
 
-#### Cancel and Resume Test
+#### Multiple Job Test
+Choose one size from the Document Test kit, preferably the most commonly used
+in your region. Start a print job of one or more pages, then start another 
+after the first job finishes. Repeat seven (7) times.
+
+Successful completion of any other test, without having to restarting the printer
+or perform any other extra procedure before the test commenced, also counts as a 
+successful job, so this test is exempted if seven other tests have passed.
+
+|Test | Pass/Fail | Comments |
+|-----|-----------|----------|
+|Seven (7) jobs launched in a row without additional user intervention | | |
+|All selected pages printed only | | |
+|No extra pages printed | | |
+
+Please also report the document size used in the test.
+
+#### Cancel Test
 Begin printing one or more pages any of the Document Test Kit, but cancel the job at
 different stages. Start another single-page job shortly afterwards, without
 doing anything else to the printer besides reloading paper.
@@ -175,7 +192,7 @@ Please also report the document size used in the test.
 
 #### Out of Paper Resume Test
 Print two or more pages from the Document Test Kit. Trigger an out-of-paper
-event, and attempt to resume printing.
+event, and attempt to resume the print job.
 
 |Test | Pass/Fail | Comments |
 |-----|-----------|----------|
@@ -206,6 +223,8 @@ with the original driver, and repeat the print with Captdriver.
 |-----|-----------|----------|
 |Hues on colours are not too different| | |
 |No observable gain or loss in lightness of colours| | |
+
+### Repeated Tests
 
 ## Extended Tests
 
