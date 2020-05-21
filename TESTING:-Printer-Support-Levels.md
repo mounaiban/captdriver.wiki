@@ -1,24 +1,20 @@
 # Printer Support Levels in Captdriver
 
 Captdriver keeps track of the level of support in its code with a series
-of support levels, in ``printer.h``. These levels appear to be intended for
-informing users and developers reviewing and sharing error logs to aid in
-debugging and diagnostics. They also serve to lock out unsupported printers
-that are deemed insufficiently supported for end users.
+of support levels, in ``printer.h``. These levels appear to be intended to
+aid users and developers in troubleshooting problems. They also serve to
+lock out printers whose support has been deemed inadequate for end users.
 
 The levels specified are ``UNSUPPORTED``, ``BROKEN``, ``EXPERIMENTAL``,
-``WORKS`` and ``FULLY``. Their meanings are yet to be explicitly
-defined at time of writing; an attempt is being made here.
-To simplify reporting, the support levels are tied to OpenPrinting
-functionality categories.
+``WORKS`` and ``FULLY``. As their meanings are yet to be explicitly
+defined at time of writing, an attempt will be made here.
 
 ## Support Level Criteria
 
-The proposed criteria for support levels as of 0.1.4 are as follows:
+The proposed criteria for support levels as of Captdriver 0.1.4 are as follows:
 
-* ``UNSUPPORTED``: Driver recognises printer, but no meaningful
-  output is possible at the current level of completeness without precise
-  manipulation of the printer using debugging tools.
+* ``UNSUPPORTED``: Driver recognises printer, but meaningful output is
+  either impossible or only possible with effortful manipulation of the printer.
   
   This is the only level which Captdriver prevents printing via CUPS.
 
@@ -53,7 +49,9 @@ The proposed criteria for support levels as of 0.1.4 are as follows:
   Essential and Device-Specific Extended Tests, or by user ballot.
 
 ## OpenPrinting Categories
-The proposed mapping of Captdriver support levels to OpenPrinting categories
+To simplify sharing of test results between developers and with other
+projects, the support levels are tied to OpenPrinting functionality categories.
+The proposed mapping of Captdriver support levels to OpenPrinting categories 
 is as follows:
 
 | Level | OpenPrinting Category |
@@ -62,7 +60,7 @@ is as follows:
 |``EXPERIMENTAL`` | *Partially* |
 |``BROKEN`` | no equivalent category |
 |``WORKING``| *Mostly* |
-|``FULLY``| *Mostly* or *Perfectly*, depending on user experience |
+|``FULLY``| *Mostly* or *Perfectly*, depending on user consensus |
 
 ## Buggy Original Drivers and Firmware
 
@@ -72,7 +70,7 @@ driver to qualify for the ``WORKING`` and ``FULLY`` levels.
 
 Testing criteria for the ``FULLY`` level may be relaxed if a printer suffers a firmware
 bug that prevents an advertised feature from working properly and updates are no longer
-available. The issue is must be clearly documented and end users adequately informed.
+available. The issue must then be clearly documented and end users adequately informed.
 
 
 ## References
