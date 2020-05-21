@@ -225,8 +225,6 @@ with the original driver, and repeat the print with Captdriver.
 |Hues on colours are not too different| | |
 |No observable gain or loss in lightness of colours| | |
 
-### Repeated Tests
-
 ## Extended Tests
 
 Features not covered by the Essential Tests, such as high colour accuracy,
