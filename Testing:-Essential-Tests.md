@@ -21,10 +21,11 @@ Prepare a set of 7-page documents in the following sheet sizes:
 |------|--------------------------|----------|
 |A4    |210x297 mm, ~8.27x11.69 in |  |
 |A5    |148x210 mm, ~5.83x8.27 in  |  |
-|F4    |~215.9x330 mm, ~8.5x13 in   | South-East Asian F4/Folio/Foolscap/Long Bond, 'US-compatible' version|
+|F4    |~215.9x330 mm, ~8.5x13 in   | South-East Asian F4/Folio/Foolscap/Long Bond, 'US-compatible' version. Supported only as a custom size. |
 |JIS B5|182x257 mm, ~7.17x10.12 in | Japanese B5, distinct from ISO B5 |
 |Legal |~215.9x355.6 mm, 8.5x14 in   |  |
 |Letter|~215.9x279.4 mm, 8.5x11 in   |  |
+|SAC 16K |195x270 mm, ~7.68x10.63 in | Supported only as a custom size on printers made before the late 2000s |
 
 * All documents must have a 5mm border set from each side of the page.
 
