@@ -25,6 +25,7 @@ The following Canon laser printers are believed to support CAPT only, and are no
 * LBP7018C
 * LBP7200CDN
 * LBP7210CDN
+* LBP9100CDN
 
 # Notes
 The 'B' printers appear to be exactly the same as their non-B counterparts besides their black exterior.
