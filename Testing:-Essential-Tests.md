@@ -25,7 +25,7 @@ Prepare a set of 7-page documents in the following sheet sizes:
 |JIS B5|182x257 mm, ~7.17x10.12 in | Japanese B5, distinct from ISO B5 |
 |Legal |~215.9x355.6 mm, 8.5x14 in   |  |
 |Letter|~215.9x279.4 mm, 8.5x11 in   |  |
-|SAC 16K |195x270 mm, ~7.68x10.63 in | Supported only as a custom size on printers made before the late 2000s |
+|SAC 16K |195x270 mm, ~7.68x10.63 in | Supported on printers made in the late 2000s onwards, use custom sizes if support is missing |
 
 * All documents must have a 5mm border set from each side of the page.
 
@@ -62,7 +62,7 @@ Test Kit described above.
 
 * Swatches must be spaced apart at least 5mm apart on all sides.
 
-* Fill each squares with one of the following colours:
+* Fill each square with one of the following colours:
 
 |Name | Cyan % | Magenta % | Yellow % | Black % |
 |------|--------|-----------|----------|---------|
