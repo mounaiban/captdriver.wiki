@@ -18,6 +18,10 @@
 
 # Long-Term Wishlist
 
+* Proper support for Raspberry Pi and other non-x86 Single-board
+  computer GNU/Linux hosts. SBCs have been found to be a significantly
+  popular host for personal printers such as the LBP2900 and 3000.
+
 * CAPT protocol documentation
   
   * The `SPECS` file looks like it's missing a lot of details
