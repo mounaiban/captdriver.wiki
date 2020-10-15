@@ -1,4 +1,4 @@
-This guide has been verified with QEMU 4.1.1 on Linux 5.5.8 on 2020-03-20.
+This guide has been verified with QEMU 4.2.1 on Linux 5.8.13 on 2020-10-15
 
 # Rationale
 There are benefits to using Virtual Machines (VMs) during the development
@@ -44,7 +44,7 @@ a declarative language.
 Files *must* have a name that end with `.rules` to be considered by `udev`,
 and *should* be prefixed with a number followed by a single hyphen, to aid
 with sorting, which ultimately determines the precedence of the rules.
-A rules file named `10-hp-laserjet.rules` has precedence over `99-canon-lbp.rules`
+A rules file named `69-hp-laserjet.rules` has precedence over `99-canon-lbp.rules`
 
 ## Creating a udev rule
 In this example, a rule for a USB printer has been added to a file,
@@ -57,6 +57,10 @@ ACTION=="add",SUBSYSTEMS=="usb",ATTRS{idVendor}=="04a9",ATTRS{idProduct}=="1337"
 > _PROTIP_: Please pay attention to the single equal between `MODE` and `"0666"`.
 > Under the `udev` rule language, `MODE` is a variable-setting operation, while
 > the others are in fact lookup operations.
+
+> _PROTIP_: If the system seems to ignore the ``rules`` file, it may
+> be because the number at the beginning of its name is too low. Try
+> numbers from ``60`` and ``69`` inclusive.
 
 This effectively opens up a USB device with a vendor-product ID of 
 `04a9:1337` to write access by all users on the system. Replugging or 
@@ -106,3 +110,11 @@ device is reconnected...
 
 # References
 Greg Kroah-Hartman, Kay Sievers, Dan Stekloff, et. al. [udev: Linux Dynamic Device Management.](https://mirrors.edge.kernel.org/pub/linux/utils/kernel/hotplug/udev/udev.html) Accessed 2020-03-20.
+
+Linux Gazette. [udev rules ca't \[sic\] auto mount my pen drive](https://linuxgazette.net/162/misc/lg/udev_rules_ca_t_auto_mount_my_pen_drive.html). Accessed 2020-10-15.
+
+> This 2009 letter published on The Linux Gazette offers a good explanation on how the number prefixes on names of the
+> ``rules`` files should be used. The unfortunate typo in the title may prevent it from appearing in search engine results,
+> depending on the search terms used.
+
+Mike Szczys. [How To Write Udev Rules.](https://hackaday.com/2009/09/18/how-to-write-udev-rules/) Accessed 2020-10-15.
