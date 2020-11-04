@@ -53,17 +53,23 @@ conditions of the [GNU General Public License, Version 3](https://www.gnu.org/li
 ### Device Support
 The following printer-host-operating system combinations have been
 found to work:
-* LBP2900
+* **LBP2900**
   * ARMv7: Ubuntu 19.10
-* LBP3000
+* **LBP3000**
   * x86-64: Debian 10.6, Fedora 32
   * aarch64/ARMv8-A: Alpine Linux 3.12
 
-LBP3010 support has not been tested since commit 6938395.
+**LBP3010** support has not been tested since commit 6938395.
 
 All tests on ARM-based systems were run on Raspberry Pi computers.
 An ongoing issue prevents the driver from working with the LBP2900
 on some hosts running GNU/Linux with libusb 0.1.22 and earlier.
+This issue is discussed in greater detail in the following 
+conversations:
+
+* https://github.com/mounaiban/captdriver/commit/18797c4c8edf916add31c09a2c527cf284021e14#r38572647
+* https://github.com/mounaiban/captdriver/issues/3
+* https://github.com/agalakhov/captdriver/issues/7
 
 ## A Note About This Fork
 The [original captdriver codebase](https://github.com/agalakhov/captdriver)
