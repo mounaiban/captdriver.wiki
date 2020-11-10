@@ -12,6 +12,8 @@
 
 [[Other Canon Printer-Related Projects]]
 
+**[[Home Page|Home]]**
+
 **Search for pages starting with**
 
 * ``SPECS`` for notes on the operation of the CAPT data formats and communications protocol
