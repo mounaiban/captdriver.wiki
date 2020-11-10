@@ -32,5 +32,42 @@ apt install build-essential automake libcups2-dev
 Once you have completed this stage, return to the [unified guide](https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide#building-and-installation),
 and pick the right Stage 2 guide to compile the driver.
 
+# Troubleshooting
+
+## Missing packages and installation candidates
+If you are not able to install any of the required
+packages above, and apt throws an error like the
+one below, important settings may be missing from 
+the repository list, `/etc/apt/sources.list`:
+
+```
+E: unable to locate package build-essential
+E: Package 'automake' has no installation candidate
+...
+```
+Open `/etc/apt/sources.list` in an editor, and
+ensure lines like the following are present in the file
+exactly once, and not commented out with a leading hash
+sign `#`:
+
+```
+deb http://deb.debian.org/debian buster main contrib
+deb-src http://deb.debian.org/debian buster main contrib
+```
+
+> _PROTIP_: The format is like
+> ```
+> deb $MIRROR_URI $VERSION $AREAS
+> deb-src $MIRROR_URI $VERSION $AREAS
+> ```
+
+> Where `$MIRROR_URI` is the URI referencing a [[mirror|https://www.debian.org/mirror/list]]
+> of a Debian repository, `$VERSION` is the [[release codename|https://www.debian.org/releases/]]
+> and `$AREAS` is one or more [[areas|https://www.debian.org/distrib/packages]] within the repository.
+
+After adding the repositories to the list, run
+``apt update``. After the repository data update,
+continue the installation process.
+
 # References
 Advanced Package Tool. Debian Wiki. https://wiki.debian.org/Apt
