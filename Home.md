@@ -63,7 +63,7 @@ found to work:
 
 All tests on ARM-based systems were run on Raspberry Pi computers.
 An ongoing issue prevents the driver from working with the LBP2900
-on some hosts running GNU/Linux with libusb 0.1.22 and earlier.
+on some hosts running GNU/Linux with libusb 1.0.22 and earlier.
 This issue is discussed in greater detail in the following 
 conversations:
 
