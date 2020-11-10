@@ -71,7 +71,8 @@ deb-src http://deb.debian.org/debian buster main contrib
 
 > Where `$MIRROR_URI` is the URI referencing a [[mirror|https://www.debian.org/mirror/list]]
 > of a Debian repository, `$VERSION` is the [[release codename|https://www.debian.org/releases/]]
-> and `$AREAS` is one or more [[areas|https://www.debian.org/distrib/packages]] within the repository.
+> and `$AREAS` is one or more [[areas|https://www.debian.org/distrib/packages]] within the repository,
+> separated by spaces.
 
 After adding the repositories to the list, run
 ``apt update``. After the repository data update,
