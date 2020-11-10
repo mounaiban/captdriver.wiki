@@ -1,8 +1,8 @@
 # Other Canon Printer Projects
 
-This page lists projects with the aim of supporting, in a free and
-open-source way, Canon printers which can only process print data
-in proprietary formats.
+This page contains links to guides and other drivers for
+using Canon printers which only support proprietary formats,
+on free operating systems.
 
 ## [Canon CAPT Drivers on Ubuntu 16.04+ (64-bit)](https://github.com/nerk/canon-capt-installation)
 Guide for anyone still interested in attempting to use the original
