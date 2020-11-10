@@ -4,6 +4,12 @@ This page lists projects with the aim of supporting, in a free and
 open-source way, Canon printers which can only process print data
 in proprietary formats.
 
+## [Canon CAPT Drivers on Ubuntu 16.04+ (64-bit)](https://github.com/nerk/canon-capt-installation)
+Guide for anyone still interested in attempting to use the original
+Canon drivers. This guide contains instructions on how to install
+the original drivers on more recent versions of Ubuntu using
+Linux Containers (LXC) virtualisation. Written by Thomas Kern.
+
 ## [carps-cups](https://github.com/ondrej-zary/carps-cups)
 A driver that supports printers that accept the **CARPS** data format.
 
@@ -14,6 +20,10 @@ A driver that supports printers that accept the **UFR II** data format.
 A driver which supports LBP-800 printers connected via IEEE 1284 parallel
 ports in Linux. Adapted from the works of Nicolas Boichat and Rildo Pragana, 
 whose insights were also important in making Captdriver work.
+
+## [Unofficial LBP810 and LBP1120 Driver](https://github.com/caxapyk/capt_lbp810-1120)
+A fork of the original LBP810 and '1120 driver created by Nicolas Biochat,
+maintained by Alexander Sakharuk.
 
 ## Unofficial LBP3010 CAPT3 Solaris Driver
 [Benoit Bolsee's LBP3010 driver](https://sourceforge.net/projects/capt3/)
