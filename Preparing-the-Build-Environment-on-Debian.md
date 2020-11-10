@@ -29,6 +29,14 @@ As the superuser, install the important packages:
 apt install build-essential automake libcups2-dev
 ```
 
+Install Git if you are downloading Captdriver by 
+cloning source trees:
+
+```
+apt install git
+```
+
+
 Once you have completed this stage, return to the [unified guide](https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide#building-and-installation),
 and pick the right Stage 2 guide to compile the driver.
 
@@ -36,7 +44,7 @@ and pick the right Stage 2 guide to compile the driver.
 
 ## Missing packages and installation candidates
 If you are not able to install any of the required
-packages above, and apt throws an error like the
+packages above, and `apt` throws an error like the
 one below, important settings may be missing from 
 the repository list, `/etc/apt/sources.list`:
 
