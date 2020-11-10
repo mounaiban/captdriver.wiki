@@ -2,7 +2,7 @@
 
 This page contains links to guides and other drivers for
 using Canon printers which only support proprietary formats,
-on free operating systems.
+on free or open-source operating systems.
 
 ## [Canon CAPT Drivers on Ubuntu 16.04+ (64-bit)](https://github.com/nerk/canon-capt-installation)
 Guide for anyone still interested in attempting to use the original
