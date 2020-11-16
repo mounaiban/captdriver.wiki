@@ -1,5 +1,8 @@
 # LBP3000 Test Suite Results
-Last Run 2020-11-16
+
+Last Run: 2020-11-16
+
+Captdriver Version: [`mounaiban/0.1.4-pr/711d4a5`](https://github.com/mounaiban/captdriver/commit/711d4a56c57e2dde5cfbb166f036192a5913413c)
 
 ## Essential Tests
 
@@ -9,7 +12,7 @@ pages.
 
 |Test | Sizes Passed | Sizes Failed | Comments |
 |-----|--------------|--------------|----------|
-|Page contents are centered on the page with 1mm precision | A4 | US Letter | Content scaling is not correct for non-A4 sizes |
+|Page contents are centered on the page with 1mm precision | A4 | US Letter | Page borders on long sides too narrow on US Letter in LibreOffice 6.1.5.2 |
 |All contents are visible on page | A4, US Letter | | |
 |Only two pages printed | A4, US Letter | | |
 
