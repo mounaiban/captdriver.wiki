@@ -2,7 +2,7 @@
 The following Canon laser printers are believed to support CAPT only, and are not supported by the drivers included with CUPS. Captdriver aims to enable CUPS to support these printers. 
 
 * LBP810 (SCoA)
-* LBP1120
+* LBP1120 (SCoA)
 * LBP2900/LBP2900B
 * LBP3000
 * LBP3010
@@ -15,7 +15,7 @@ The following Canon laser printers are believed to support CAPT only, and are no
 * LBP5050 (CMYK)
 * LBP5050N (CMYK)
 * LBP5100
-* LBP5200
+* LBP5200 (CMYK)
 * LBP5300
 * LBP6000/LBP6000B
 * LBP6020/LBP6020B
