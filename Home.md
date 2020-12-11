@@ -37,13 +37,17 @@ protocol, and the driver performs well in essential printing
 tasks where it works. However, device compatibility is still
 pretty narrow.
 
+Work on early-stage support for SCoA printers has begun, in
+another [fork by Oleg Sazonov](https://github.com/ra1nst0rm3d/captdriver),
+starting with the LBP1120.
+
 Extra features such as drum cleaning, detection of service
 errors and Automatic Image Refinement are yet to be implemented.
 
-The driver currently only recognises three out of the many
+The driver currently only recognises a few out of the many
 [[targeted printers|List of CAPT only Canon Printers]]. Help with
 widening support, adding missing features, improving reliability 
-and testing is wanted, and would be greatly appreciated
+and testing is wanted, and would be greatly appreciated.
 
 End users with supported printers are also welcome to try the driver,
 under the condition that users will be using this software 
@@ -60,6 +64,8 @@ found to work:
   * aarch64/ARMv8-A: Alpine Linux 3.12
 
 **LBP3010** support has not been tested since commit 6938395.
+
+**LBP1120** support is being implemented, see [Oleg's fork](https://github.com/ra1nst0rm3d/captdriver).
 
 All tests on ARM-based systems were run on Raspberry Pi computers.
 An ongoing issue prevents the driver from working with the LBP2900
