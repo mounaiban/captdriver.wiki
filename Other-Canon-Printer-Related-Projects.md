@@ -22,7 +22,7 @@ ports in Linux. Adapted from the works of Nicolas Boichat and Rildo Pragana,
 whose insights were also important in making Captdriver work.
 
 ## [Unofficial LBP810 and LBP1120 Driver](https://github.com/caxapyk/capt_lbp810-1120)
-A fork of the original LBP810 and '1120 driver created by Nicolas Biochat,
+A fork of the original LBP810 and '1120 driver created by Nicolas Boichat,
 maintained by Alexander Sakharuk.
 
 ## Unofficial LBP3010 CAPT3 Solaris Driver
