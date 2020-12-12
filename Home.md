@@ -34,8 +34,11 @@ in case you may find it useful.
 [Alexey Galakhov](https://github.com/agalakhov) has pretty 
 much nailed it with the data stream format and communications
 protocol, and the driver performs well in essential printing
-tasks where it works. However, device compatibility is still
-pretty narrow.
+tasks with simple page layouts.
+
+However, device compatibility is still pretty narrow, and 
+preparation of pages with complex layouts can be slow, in the
+order of a minute or more in informal tests.
 
 Work on early-stage support for SCoA printers has begun, in
 another [fork by Oleg Sazonov](https://github.com/ra1nst0rm3d/captdriver),
@@ -58,14 +61,15 @@ conditions of the [GNU General Public License, Version 3](https://www.gnu.org/li
 The following printer-host-operating system combinations have been
 found to work:
 * **LBP2900**
+  * x86-64(?): [Manjaro](https://github.com/mounaiban/captdriver/commit/18797c4c8edf916add31c09a2c527cf284021e14#r38564278)
   * ARMv7: Ubuntu 19.10
 * **LBP3000**
-  * x86-64: Debian 10.6, Fedora 32
+  * x86-64: Debian 10.6, 10.7, Fedora 32
   * aarch64/ARMv8-A: Alpine Linux 3.12
 
 **LBP3010** support has not been tested since commit 6938395.
 
-**LBP1120** support is being implemented, see [Oleg's fork](https://github.com/ra1nst0rm3d/captdriver).
+**LBP1120** support is being implemented, see [Sazonov's fork](https://github.com/ra1nst0rm3d/captdriver).
 
 All tests on ARM-based systems were run on Raspberry Pi computers.
 An ongoing issue prevents the driver from working with the LBP2900
