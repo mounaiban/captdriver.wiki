@@ -1,7 +1,7 @@
 # CUPS Debug Logging
 Debug logging causes additional messages to be written to the CUPS error logs
-(usually in the ``/var/cups/error_log*`` directory). These messages are often
-important in diagnosing problems and bugs in Captdriver.
+(usually at ``/var/cups/error_log*``). These messages are often important in
+diagnosing problems and bugs in Captdriver.
 
 To switch on debug logging, run:
 ```
