@@ -8,14 +8,18 @@ to choose the right guides for your operating system, and follow their
 instructions.
 
 # Process
+Ensure that the printer device is **connected and switched on**.
+
 With captdriver and the **CUPS command-line programs already installed**,
 run the following command to identify the printer's URI:
 
 ```
 lpinfo -v
 ```
-A list of URIs should scroll in, with some short delays. You should see a response
-that looks like the following:
+A list of URIs should scroll in; there may be a pause before certain
+items on the list. You should eventually get a response like the
+following:
+
 ```
 network socket
 network http
@@ -30,10 +34,11 @@ network ipp
 > _PROTIP_: Due to the asynchronous nature of the device detection process, the 
 > items are likely to appear in a different order.
 
-We can clearly identify our USB-attached Canon LBP3000 in this example session,
-which we are going to install. Ensure that you are in the repository root directory
-in which you ran ``make install`` in Stage 2, then enter the following commands in
-order with superuser privileges:
+In our example, a USB-attached Canon LBP3000 has responded to ``lpinfo -v``
+with a URI, which we will use to complete the installation.
+
+Ensure that you are in the repository root directory in which you ran ``make install``
+in Stage 2, then enter the following commands in order with superuser privileges:
 
 ```
 lpadmin -p 'LBP3000' -v usb://Canon/LBP3000?serial=00001337BEEF -P Canon-LBP3000.ppd -L 'Which room' -E
