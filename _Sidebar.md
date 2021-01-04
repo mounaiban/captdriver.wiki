@@ -8,6 +8,8 @@
 
 [[Support Levels|Testing:-Printer-Support-Levels]]
 
+[[Miscellaneous Tips|TIPS:-Miscellaneous-Tips]]
+
 [[Wishlists]]
 
 [[Other Canon Printer-Related Projects]]
