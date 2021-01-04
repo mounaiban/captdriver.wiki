@@ -29,6 +29,8 @@ CentOS (8.1.1911) | [Fedora BE][fed-be] | [Build guide][gnu-build] | [GNU/Linux 
 Debian | [Debian BE][deb-be] | [Build guide][gnu-build] | [GNU/Linux install][gnulin-install] | [Command line][config-cmd] |
 Fedora (22+) | [Fedora BE][fed-be] | [Build guide][gnu-build] | [GNU/Linux install][gnulin-install] | [Command line][config-cmd] |
 Xubuntu | [Debian BE][deb-be] | [Build guide][gnu-build] | [GNU/Linux install][gnulin-install] | [Command line][config-cmd] | 
+Zorin OS | [Debian BE][deb-be] | [Build guide][gnu-build] | [GNU/Linux install][gnulin-install] | [Command line][config-cmd] | 
+
 
 [config-cmd]: https://github.com/mounaiban/captdriver/wiki/Configuring-captdriver-from-the-Command-Line "Configuring captdriver from the Command Line"
 [deb-be]: https://github.com/mounaiban/captdriver/wiki/Preparing-the-Build-Environment-on-Debian "Preparing the Build Environment on Debian"
