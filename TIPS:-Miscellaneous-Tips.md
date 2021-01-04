@@ -20,3 +20,13 @@ The ``cupsctl`` command should be available on systems where the CUPS
 development packages have been installed. The binary is usually found in
 ``/usr/sbin/``.
 
+# CUPS USB Backend Quirks
+The directory at ``/usr/share/cups/usb`` contains configuration files
+which selectively disables backend features for devices, or excludes
+them completely (by "blacklisting").
+
+Devices are targeted in these configuration files by their USB vendor
+and product IDs. Instructions on how to use these files should be
+included in the first lines of ``org.cups.usb-quirks``.
+
+> _PROTIP:_ list product and vendor IDs of attached USB devices with ``lsusb``. 
