@@ -5,7 +5,8 @@ for building captdriver 0.1.x.
 
 ## Tested Systems
 This guide has been verified to work on Debian 10 "buster"
-(10.3, 10.6), Ubuntu 19.10 and Xubuntu 18.04.1.
+(10.3, 10.6), Ubuntu 19.10, Xubuntu 18.04.1, and Zorin OS
+Education Lite 15.3.
 
 It is expected to work on most other Debian or Ubuntu-based
 operating systems that base their packages on Debian's, use
@@ -23,6 +24,10 @@ packages or package groups:
 * `libcups2-dev`
 
 Git is found in the `git` package, and is optional.
+
+> _PROTIP_: ``build-essential``, ``automake`` and ``git`` may be
+> installed by default on Developer, Education or Research-focused
+> OS distributions, such as Zorin OS Education.
 
 As the superuser, install the important packages:
 ```
