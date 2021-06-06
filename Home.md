@@ -69,6 +69,8 @@ found to work:
 
 **LBP3010** support has not been tested since commit 6938395.
 
+**LBP3100** support has been verified by at least one user (with an LBP3108) using [Galakhov's original version](https://github.com/agalakhov/captdriver/issues/13).
+
 **LBP1120** support is being implemented, see [Sazonov's fork](https://github.com/ra1nst0rm3d/captdriver).
 
 All tests on ARM-based systems were run on Raspberry Pi computers.
