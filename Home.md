@@ -123,7 +123,7 @@ these printers on alternative operating systems.
 > support for CAPT-only printers via CUPS with the proprietary
 > drivers.
 
-# Further Reading
+# Further Reading and Other Resources
 Details of the CAPT format, including printer control protocols,
 status registers and compression algorithms are documented in the 
 `SPECS` file. While incomplete and expected to contain errors and 
@@ -136,3 +136,15 @@ Reference #N1019527. Updated 2017-03-28."
 
 [cups-raster-driver]: https://www.cups.org/doc/raster-driver.html
 "Apple. Developing Raster Printer Drivers. CUPS.org Documentation."
+
+Please also check out the following repositories:
+
+* [anticapt][anticapt]: Galakhov's original experiments in
+  reverse-engineering Hi-SCOA compression
+
+* [Studycapt][studycapt]: a repository of diagnostic and miscellaneous
+  programs for *studying* the CAPT protocol.
+
+[anticapt]: https://github.com/agalakhov/anticapt
+
+[studycapt]: https://github.com/mounaiban/studycapt
