@@ -4,6 +4,10 @@ This page contains links to guides and other drivers for
 using Canon printers which only support proprietary formats,
 on free or open-source operating systems.
 
+## [anticapt](https://github.com/agalakhov/anticapt)
+Alexey Galakhov's "scratch repo" containing an early version of
+the Hi-SCoA compression and decompression code.
+
 ## [Canon CAPT Drivers on Ubuntu 16.04+ (64-bit)](https://github.com/nerk/canon-capt-installation)
 Guide for anyone still interested in attempting to use the original
 Canon drivers. This guide contains instructions on how to install
@@ -12,6 +16,7 @@ Linux Containers (LXC) virtualisation. Written by Thomas Kern.
 
 ## [carps-cups](https://github.com/ondrej-zary/carps-cups)
 A driver that supports printers that accept the **CARPS** data format.
+Created by Ondrej Zary.
 
 ## [cndrvcups-lb](https://github.com/vicamo/cndrvcups-lb)
 A driver that supports printers that accept the **UFR II** data format.
