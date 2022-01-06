@@ -12,6 +12,7 @@ The following Canon laser printers are believed to support CAPT only, and are no
 * LBP3250
 * LBP3300
 * LBP3310
+* LBP3500
 * LBP5000
 * LBP5050 (CMYK)
 * LBP5050N (CMYK)
