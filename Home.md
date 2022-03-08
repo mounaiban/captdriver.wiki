@@ -61,7 +61,8 @@ conditions of the [GNU General Public License, Version 3](https://www.gnu.org/li
 The following printer-host-operating system combinations have been
 found to work:
 * **LBP2900**
-  * x86-64(?): [Manjaro](https://github.com/mounaiban/captdriver/commit/18797c4c8edf916add31c09a2c527cf284021e14#r38564278)
+  * x86-64(?): [Manjaro](https://github.com/mounaiban/captdriver/commit/18797c4c8edf916add31c09a2c527cf284021e14#r38564278),
+[Void Linux](https://github.com/mounaiban/captdriver/discussions/12)
   * ARMv7: Ubuntu 19.10
 * **LBP3000**
   * x86-64: Debian 10.6, 10.7, Fedora 32
