@@ -1,63 +1,54 @@
 # About
-Captdriver is a free and open-source driver for Canon 
-printers that only accept the proprietary Canon Advanced
-Printing Technology (CAPT) data stream format and communications
-protocol. This includes many, but not all Canon laser printers
-with an LBP- model number. [Some Canon lasers 
-from the imageCLASS and imageRUNNER series have been reported to use 
-CAPT as well][ibm].
+Captdriver is a free and open-source driver for Canon printers that
+only accept the proprietary Canon Advanced Printing Technology (CAPT)
+protocol and the associated compression formats. This includes many,
+but not all Canon laser printers with an LBP- model number, and also
+[some products from the imageCLASS and imageRUNNER product lines][ibm].
 
-In CUPS terminology, [captdriver is a *filter*][cups-raster-driver]
-which converts data to be printed into the CAPT format. 
+In CUPS terminology, captdriver acts both as a [filter and a port monitor][cups-design].
+It converts print data to a device-compatible format, while also
+monitoring the printer and coordinating print jobs as required by CAPT's
+[full-time bi-directional operation](https://github.com/agalakhov/captdriver/issues/21). 
 
-Captdriver will only aim to support printers that only support CAPT.
-Support for Canon printers that accept open standards such as Printer
-Control Language (PCL) and PostScript are beyond the scope of this project,
-as CUPS has comprehensive built-in support for these devices.
+Support for printers with with PCL, PostScript and/or IPP support are
+beyond the scope of this project. CUPS has built-in support for
+such printers.
 
 This project is based on the works of Rildo Pragana, Nicolas Boichat, 
-Alexey Galakhov, Benoit Bolsee as well as Vitaliy Tomin.
+Alexey Galakhov, Benoit Bolsee and Vitaliy Tomin.
+
+[cups-design]: https://www.cups.org/doc/spec-design.html
 
 # Building and Installing Captdriver
-This driver must be manually compiled and installed. Guides for
-building, installation and configuration are kept on
-separate pages due to the insurmountable number of possible
-configurations between different operating systems. These
-differences affect the way CUPS drivers are installed.
+This driver must be manually compiled and installed. To get started, go
+to the [unified guide][uguide]. The guide is written in a modular style
+to account for differences between operating systems or distros.
 
-To get started, go to the [unified guide](https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide),
-and identify your operating system to pick the right guides for
-installation. Also check out the [[Installation Examples]], just
-in case you may find it useful.
+Also check out the [[Installation Examples]], if it helps.
+
+[uguide]: https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide
+
+# About This Fork
+This fork was originally created to focus on maintaining LBP3000 support,
+with some secondary goals to prepare the code for inclusion in mainstream
+package repositories.
+
+On 2021 December 1st, it was [(semi-)officially][ae80832] declared as a
+continuation of Alexey's original driver.
+
+It contains more features than the original, but also more bugs.
+
+[ae80832]:https://github.com/agalakhov/captdriver/commit/ae80832a1303b7722b924377e35f4007d0887372
 
 # Status
-[Alexey Galakhov](https://github.com/agalakhov) has pretty 
-much nailed it with the data stream format and communications
-protocol, and the driver performs well in essential printing
-tasks with simple page layouts.
+[Alexey Galakhov](https://github.com/agalakhov/captdriver) has pretty 
+much nailed the general technical details on how CAPT works, and his
+original driver performs well for documents with simple page layouts.
+This fork does pretty much the same in terms of performance and
+compatibility.
 
-However, device compatibility is still pretty narrow, and 
-preparation of pages with complex layouts can be slow, in the
-order of a minute or more in informal tests.
+## Supported Devices
 
-Work on early-stage support for SCoA printers has begun, in
-another [fork by Oleg Sazonov](https://github.com/ra1nst0rm3d/captdriver),
-starting with the LBP1120.
-
-Extra features such as drum cleaning, detection of service
-errors and Automatic Image Refinement are yet to be implemented.
-
-The driver currently only recognises a few out of the many
-[[targeted printers|List of CAPT only Canon Printers]]. Help with
-widening support, adding missing features, improving reliability 
-and testing is wanted, and would be greatly appreciated.
-
-End users with supported printers are also welcome to try the driver,
-under the condition that users will be using this software 
-_at their own risk_. This software is licensed under the terms and 
-conditions of the [GNU General Public License, Version 3](https://www.gnu.org/licenses/gpl-3.0.html).
-
-### Device Support
 The following printer-host-operating system combinations have been
 found to work:
 * **LBP2900**
@@ -68,61 +59,66 @@ found to work:
   * x86-64: Debian 10.6, 10.7, Fedora 32
   * aarch64/ARMv8-A: Alpine Linux 3.12
 
-**LBP3010** support has not been tested since commit 6938395.
-
-**LBP3100** support has been verified by at least one user (with an LBP3108) using [Galakhov's original version](https://github.com/agalakhov/captdriver/issues/13).
-
-**LBP1120** support is being implemented, see [Sazonov's fork](https://github.com/ra1nst0rm3d/captdriver).
-
 All tests on ARM-based systems were run on Raspberry Pi computers.
-An ongoing issue prevents the driver from working with the LBP2900
-on some hosts running GNU/Linux with libusb 1.0.22 and earlier.
-This issue is discussed in greater detail in the following 
-conversations:
+
+**LBP3010** support has been documented, but not tested since commit 6938395.
+
+**LBP3100** support has been verified by at least one user (with an LBP3108) using [Galakhov's original version](https://github.com/agalakhov/captdriver/issues/13). A small edit has to be made to the source code
+before use.
+
+End users with supported printers are welcome to try the driver,
+_at their own risk_. This software is licensed under the terms and 
+conditions of the [GNU General Public License, Version 3](https://www.gnu.org/licenses/gpl-3.0.html).
+
+## Wishlist
+
+### Better Reliability and Compatibility
+
+Issues with CUPS' USB backend has been limiting compatibility to a rather narrow
+list of architecture-OS combinations. This issue is discussed in greater detail
+in the following conversations:
 
 * https://github.com/mounaiban/captdriver/commit/18797c4c8edf916add31c09a2c527cf284021e14#r38572647
-* https://github.com/mounaiban/captdriver/issues/3
+* https://github.com/mounaiban/captdriver/issues/8
 * https://github.com/agalakhov/captdriver/issues/7
 
-## A Note About This Fork
-The [original captdriver codebase](https://github.com/agalakhov/captdriver)
-is maintained by Galakhov, and has a cleaner codebase and commit
-history.
+Finding a workaround for these compatibility problems is currently a top priority.
 
-This fork is concerned mainly with three issues:
+### SCoA Support
+Older CAPT printers made from the late 1990s to the early 2000s used
+a different compression algorithm that has not yet been implemented.
+There is an ongoing work in progress by [Oleg Sazonov](https://github.com/ra1nst0rm3d/captdriver)
+to implement SCoA support.
 
-1. Maintaining support for the LBP3000
+SCoA support is required by LBP810 and LBP1120.
 
-2. Maintaining build and test suites to allow captdriver to be
-   easily updated to be run on new versions of CUPS and
-   operating systems.
+### Miscellaneous Features
+Drum cleaning, detection of service errors and Automatic Image Refinement
+are yet to be implemented.
 
-3. Maintaining reliability with the goal of making captdriver
-   meet quality standards for inclusion in official repositories
-   of various package distribution systems.
+### Support for More Printers
+The driver currently only recognises a few out of the many
+[[targeted printers|List of CAPT only Canon Printers]]. Help with
+widening support, adding missing features, improving reliability 
+and testing is wanted, and would be greatly appreciated.
 
-This fork may contain features and bugs which may not be present
-in Galakhov's original repository or [the other forks](https://github.com/agalakhov/captdriver/network/members).
+If you have a colour printer, your help is especially appreciated.
+[Issue #10][issue-10] is dedicated to discussions for CMYK/colour support.
+
+[issue-10]: https://github.com/mounaiban/captdriver/issues/10
 
 # Motivations
-At time of writing, the only supported way to use CAPT-only
-printers is to install proprietary drivers from Canon.
-While support is reliable in Windows and macOS (with a
-few minor annoyances), the process of setting up the
-proprietary CUPS driver and getting it to work on other 
-operating systems^, especially GNU/Linux, was found to be 
-frustrating.
+This Captdriver fork was originally created to enable printing to
+an LBP3000 from GNU/Linux distros like Fedora and Ubuntu. Attempts
+to install the original Canon driver were met with frustration;
+it was discovered later that support for the original driver has
+been lost in newer distros ([Ubuntu 14.04 was the latest OS found
+to be compatible](https://github.com/nerk/canon-capt-installation)).
 
 This project aims to produce a free and open-source alternative
-driver that can be maintained by the general public. It is
-hoped that, through contributions from the greater community, a 
-reliable and trouble-free experience can be finally achieved with
-these printers on alternative operating systems.
-
-> ^ macOS (nee OS X, nee Mac OS X) is assumed to be the only 
-> operating system to date that has consistently provided reliable
-> support for CAPT-only printers via CUPS with the proprietary
-> drivers.
+driver that will extend support for CAPT printers to newer GNU/Linux
+distros, more processor architectures like Arm and Power, and more
+operating systems like BSD and other Unixes.
 
 # Further Reading and Other Resources
 Details of the CAPT format, including printer control protocols,
