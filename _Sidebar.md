@@ -8,6 +8,8 @@
 
 [[Support Levels|Testing:-Printer-Support-Levels]]
 
+[[Rootless Write Access To USB Devices|TIPS:-Rootless-Write-Access-to-USB-Devices-with-udev-rules]]
+
 [[Miscellaneous Tips|TIPS:-Miscellaneous-Tips]]
 
 [[Wishlists]]
