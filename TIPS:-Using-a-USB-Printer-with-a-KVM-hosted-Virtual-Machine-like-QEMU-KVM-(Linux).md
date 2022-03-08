@@ -1,3 +1,5 @@
+NOTE: This guide is being retained as a historical reference, but will no longer be updated. It has been superseded by the device and application-agnostic guide [[Rootless Write Access to USB Devices with udev Rules|TIPS:-Rootless-Write-Access-to-USB-Devices-with-udev-rules]].
+
 This guide has been verified with QEMU 4.2.1 on Linux 5.8.13 on 2020-10-15
 
 # Rationale
