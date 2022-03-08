@@ -63,8 +63,10 @@ All tests on ARM-based systems were run on Raspberry Pi computers.
 
 **LBP3010** support has been documented, but not tested since commit 6938395.
 
-**LBP3100** support has been verified by at least one user (with an LBP3108) using [Galakhov's original version](https://github.com/agalakhov/captdriver/issues/13). A small edit has to be made to the source code
-before use.
+**LBP3100** support has been verified by at least one user (with an LBP3108) using [Galakhov's original version](https://github.com/agalakhov/captdriver/issues/13). An [edit][3100-hack] has to be made to the
+source code before use.
+
+[3100-hack]: https://github.com/agalakhov/captdriver/issues/13#issuecomment-853980669
 
 End users with supported printers are welcome to try the driver,
 _at their own risk_. This software is licensed under the terms and 
