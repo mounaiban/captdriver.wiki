@@ -46,3 +46,6 @@ Laser Shot LBP1120 - Support. https://www.canon-europe.com/support/consumer_prod
 Laser Shot LBP3200 - Support. https://www.canon-europe.com/support/consumer_products/products/printers/laser/laser_shot_lbp3200.html?type=specifications. Accessed 2020-03-28
 
 LBP-1120 not supported. https://github.com/agalakhov/captdriver/issues/20. Accessed 2020-03-22
+
+# Resources / Further Reading
+Canon, Inc. The USB ID Repository. https://usb-ids.gowdy.us/read/UD/04a9
