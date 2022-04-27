@@ -1,4 +1,5 @@
-This page is about the codec used by CAPT printers made up to the early-2000s. For information on the distinct Hi-SCoA compression codec, please see part 1.4 and 3 of the [SPECS](https://github.com/agalakhov/captdriver/blob/master/SPECS) file in the tree.
+> This page is about the codec used by CAPT printers made up to the mid-2000s.
+> For information on the distinct Hi-SCoA compression codec, please see part 1.4 and 3 of the [SPECS](https://github.com/agalakhov/captdriver/blob/master/SPECS) file in the tree.
 
 # Overview
 SCoA (expanded to _Smart Compression Architecture_ in some ads) is a compression codec which makes use of Run-Length Encoding (RLE) and Delta Encoding. The codec is highly aimed at compressing images; input data is split up into lines. "Key" lines encode the entire line in RLE form, while "delta" lines encode changes from the previous line.
