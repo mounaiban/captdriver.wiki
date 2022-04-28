@@ -90,7 +90,8 @@ Finding a workaround for these compatibility problems is currently a top priorit
 Older CAPT printers made from the late 1990s to the early 2000s used
 a different compression algorithm that has not yet been implemented.
 There is an ongoing work in progress by [Oleg Sazonov](https://github.com/ra1nst0rm3d/captdriver)
-to implement SCoA support.
+to implement SCoA support. For a brief description of the algorithm
+and associated codec see the [[SCoA Specifications|SPECS:-SCoA-Specifications]]. 
 
 SCoA support is required by LBP810 and LBP1120.
 
