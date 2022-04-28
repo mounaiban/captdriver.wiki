@@ -29,16 +29,21 @@ Also check out the [[Installation Examples]], if it helps.
 [uguide]: https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide
 
 # About This Fork
-This fork was originally created to focus on maintaining LBP3000 support,
-with some secondary goals to prepare the code for inclusion in mainstream
-package repositories.
+This fork was originally created to focus on maintaining LBP3000 support.
+It currently has three main goals:
 
-On 2021 December 1st, it was [(semi-)officially][ae80832] declared as a
-continuation of Alexey's original driver.
+1. Improve compatibility: enable use on a wider range of Linux distros and
+   more operating systems and platforms.
 
-It contains more features than the original, but also more bugs.
+   * This depends on solving a <a href="#better-compatibility">long-standing problem with the CUPS-libusb interface</a>.
 
-[ae80832]:https://github.com/agalakhov/captdriver/commit/ae80832a1303b7722b924377e35f4007d0887372
+2. Enhance usability: implement missing features and make the driver
+   truly suitable for end-users.
+
+3. Enable automatic installation and get the driver included in mainstream
+   distro package repositories once goals 1 & 2 are achieved.
+
+Maintaining similarity with the original source tree is a priority.
 
 # Status
 [Alexey Galakhov](https://github.com/agalakhov/captdriver) has pretty 
@@ -74,6 +79,7 @@ conditions of the [GNU General Public License, Version 3](https://www.gnu.org/li
 
 ## Wishlist
 
+<a id="better-compatibility"></a>
 ### Better Reliability and Compatibility
 
 Issues with CUPS' USB backend has been limiting compatibility to a rather narrow
@@ -120,8 +126,8 @@ to be compatible](https://github.com/nerk/canon-capt-installation)).
 
 This project aims to produce a free and open-source alternative
 driver that will extend support for CAPT printers to newer GNU/Linux
-distros, more processor architectures like Arm and Power, and more
-operating systems like BSD and other Unixes.
+distros, more processor architectures like Arm, Power and RISC-V, 
+and more operating systems beyond Linux (e.g. FreeBSD, OpenBSD, NetBSD).
 
 # Further Reading and Other Resources
 Details of the CAPT format, including printer control protocols,
