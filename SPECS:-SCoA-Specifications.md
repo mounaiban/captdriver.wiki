@@ -2,9 +2,11 @@
 > For information on the distinct Hi-SCoA compression codec, please see part 1.4 and 3 of the [SPECS](https://github.com/agalakhov/captdriver/blob/master/SPECS) file in the tree.
 
 # Overview
-SCoA (expanded to _Smart Compression Architecture_ in some ads) is a compression codec which makes use of Run-Length Encoding (RLE) and Delta Encoding. The codec is highly aimed at compressing images; input data is split up into lines. "Key" lines encode the entire line in RLE form, while "delta" lines encode changes from the previous line.
+SCoA (expanded to _Smart Compression Architecture_ in some ads) is a compression codec which makes use of Run-Length Encoding (RLE) and Delta Encoding. The codec is highly aimed at compressing bi-level (1-bit) raster. Input data is split up into lines representing pixel rows of an image. Every line in a raster is of a fixed length measured in bytes.
 
-A line buffer keeps track of the changes between lines, and is flushed at the end of a line.
+Repeated bytes are encoded as a single byte and a repeat count. "Key" lines encode an entire line, while "delta" lines only encode changes from the previous line. One key line at the top of the raster is sufficient for most images.
+
+A line buffer keeps track of the changes between lines. The line buffer is copied to the output at the end of the line, and the contents of the line buffer are left intact.
 
 # Opcodes
 | Command | Opcode (bits) | Param A | Param B | Operand A | Operand B | Illustration |
@@ -20,15 +22,20 @@ A line buffer keeps track of the changes between lines, and is flushed at the en
 | Long Repeat and Short Copy | `0b00` (only as operand of 'Enter long command') | reps (lower 3 bits) | bytes to copy (uint3_t) | single repeated byte | uncompressed bytes to copy | `00aaabbb` :a: :b:\* |
 | Enter long Seek command | `0b100` | number of bytes in line buffer to skip (higher 5 bits) | -- | Long seek command | -- | `0b100aaaaa` :a: |
 | Long Seek and Copy | `0b00001` (only as operand of 'Enter long seek command') | bytes to copy (lower 3 bits) | -- | single uncompressed byte | -- | `0b00001aaa` :a: |
-| End of Line, copy line buffer to output\** | `0x41` | -- | -- | -- | -- | `01000001`
-
-Seek-and-Copy operations leaves skipped bytes unchanged.
-
-\* SPECS only mentions Long repeat with short copy where `bbb` is `001`. Other values have not been tested.
-
-\** An End-of-Line resets the line buffer pointer to zero (the leftmost byte)
+| End of Line, copy line buffer to output | `0x41` | -- | -- | -- | -- | `01000001`
 
 > Don't judge me, `uint3_t` and `uint5_t` is the best C-esque name I can think of! :sweat_smile: 
+
+## Notes
+Seek-and-Copy operations move the line buffer pointer and skipped bytes are left unchanged. Only the byte at the destination is overwritten. These are used to implement delta encoding.
+
+An End-of-Line resets the line buffer pointer to zero (the leftmost byte).
+
+The initial state of the buffer is currently unknown. For now, it is advisable to avoid using skip and copy opcodes for the first line.
+
+It is not known what happens if the line buffer overflows when an end-of-line opcode is not issued where it is due.
+
+\* The original SPECS file from Nicolas Boichat's driver only mentions Long repeat with short copy where `bbb` is `001`. Other values have not been tested.
 
 # Support
 Captdriver does not yet support SCoA compression, but there is [ongoing work to implement support](https://github.com/agalakhov/captdriver/issues/33).
