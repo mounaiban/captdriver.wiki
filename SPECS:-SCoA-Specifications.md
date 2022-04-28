@@ -30,6 +30,11 @@ Seek-and-Copy operations leaves skipped bytes unchanged.
 
 > Don't judge me, `uint3_t` and `uint5_t` is the best C-esque name I can think of! :sweat_smile: 
 
-
 # Support
 Captdriver does not yet support SCoA compression, but there is [ongoing work to implement support](https://github.com/agalakhov/captdriver/issues/33).
+
+# References
+Nicolas Boichat. LBP 810 and 1120 Driver [SPECS file](https://github.com/caxapyk/capt_lbp810-1120/blob/master/capt-0.1/SPECS). _Repository maintained by Alexander Sakharuk._
+
+# Acknowledgements
+This document is based on findings by Nicolas Boichat and documented in the source files of the [LBP810 and 1120 driver](https://www.boichat.ch/nicolas/capt/).
