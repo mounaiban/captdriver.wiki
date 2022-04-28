@@ -13,7 +13,7 @@ A line buffer keeps track of the changes between lines. The line buffer is copie
 | -- | -- | -- | -- | -- | -- | -- |
 | Copy | `0b00` |  bytes to copy (uint3_t) | `0` | uncompressed bytes | -- | `00aaa000` :a: |
 | Repeat | `0b01` | reps (uint3_t) | `0` | single repeated byte | -- | `01aaa000` :a: |
-| Extend Seek and Copy command (by 256 bytes) | `0x9f` | -- | -- | Any Seek command below | -- | `0b10011111` :a: |
+| Extend Seek and Copy command (by 256 bytes) | `0x9f` | -- | -- | Any Seek and Copy command below or another `0x9f` | -- | `0b10011111` :a: |
 | Seek and Copy | `0b00001` | number of bytes in line buffer to skip (uint3_t) | `0` | single uncompressed byte | -- | `0b00001aaa` :a: |
 | Repeat and Copy | `0b11` | reps (uint3_t) | bytes to copy (uint3_t) | single repeated byte | uncompressed bytes to copy | `11aaabbb` :a: :b: |
 | Enter long Copy or Repeat command | `0b101` | length/reps (higher 5 bits) | -- | Long command | -- | `101aaaaa` :a: |
@@ -28,6 +28,8 @@ A line buffer keeps track of the changes between lines. The line buffer is copie
 
 ## Notes
 Seek-and-Copy operations move the line buffer pointer and skipped bytes are left unchanged. Only the byte at the destination is overwritten. These are used to implement delta encoding.
+
+Multiple `0x9f` Extend commands can be stacked to seek further down the line buffer. For example, `0x9f 0b00001001` skips 257 bytes and `0x9f 0x9f 0b00001001` skips 513 bytes. On a device with a maximum sheet size of 8.5 inches (such devices are sold as "A4" printers in many countries), only two `0x9f`'s are necessary to reach the end of the line at 600 dpi, at 8 pixels per byte.
 
 An End-of-Line resets the line buffer pointer to zero (the leftmost byte).
 
