@@ -2,11 +2,11 @@
 > For information on the distinct Hi-SCoA compression codec, please see part 1.4 and 3 of the [SPECS](https://github.com/agalakhov/captdriver/blob/master/SPECS) file in the tree.
 
 # Overview
-SCoA (expanded to _Smart Compression Architecture_ in some ads) is a compression codec which makes use of Run-Length Encoding (RLE) and Delta Encoding. The codec is highly aimed at compressing bi-level (1-bit) raster. Input data is split up into lines representing pixel rows of an image. Every line in a raster is of a fixed length measured in bytes.
+SCoA (expanded to _Smart Compression Architecture_ in some ads) is a compression codec which makes use of Run-Length Encoding (RLE) and Delta Encoding. The codec is highly aimed at compressing bi-level (1-bit) rasters. Input data is split up into lines representing pixel rows. Line widths are rounded to the nearest multiple of eight, thus line widths can be measured in bytes.
 
-Repeated bytes are encoded as a single byte and a repeat count. "Key" lines encode an entire line, while "delta" lines only encode changes from the previous line. One key line at the top of the raster is sufficient for most images.
+Repeated bytes are encoded as a single byte and a repeat count. "Key" lines encode an entire line, while "delta" lines only encode changes from the previous line.
 
-A line buffer keeps track of the changes between lines. The line buffer is copied to the output at the end of the line, and the contents of the line buffer are left intact.
+A line buffer holds a single decompressed line. The line buffer is copied to the output at the end of the line, and the contents of the line buffer are left intact. The line buffer need not be fully overwritten when decoding subsequent lines, partial overwrites of the buffer are used as a form of delta encoding.
 
 # Opcodes
 | Command | Opcode (bits) | Param A | Param B | Operand A | Operand B | Illustration |
@@ -27,6 +27,8 @@ A line buffer keeps track of the changes between lines. The line buffer is copie
 > Don't judge me, `uint3_t` and `uint5_t` is the best C-esque name I can think of! :sweat_smile: 
 
 ## Notes
+It is not completely known when line sizes are rounded up or down.
+
 Seek-and-Copy operations move the line buffer pointer and skipped bytes are left unchanged. Only the byte at the destination is overwritten. These are used to implement delta encoding.
 
 Multiple `0x9f` Extend commands can be stacked to seek further down the line buffer. For example, `0x9f 0b00001001` skips 257 bytes and `0x9f 0x9f 0b00001001` skips 513 bytes. On a device with a maximum sheet size of 8.5 inches (such devices are sold as "A4" printers in many countries), only two `0x9f`'s are necessary to reach the end of the line at 600 dpi, at 8 pixels per byte.
