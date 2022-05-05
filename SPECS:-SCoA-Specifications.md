@@ -36,7 +36,7 @@ It is not completely known when line buffer sizes are rounded up or down from th
 
 An End-of-Line resets the line buffer pointer to zero (the leftmost byte).
 
-It is not known what happens if the line buffer overflows when an end-of-line opcode is not issued where it is due.
+If the line buffer pointer reaches the end of the buffer, a `0x41` is implied, and the line buffer pointer returns to zero. It is not known what happens to data that run *past* the end; the Canon encoder in `captfilter` is careful to ensure that uncompressed lines are the same size as the line buffer or smaller.
 
 ### Seek and Copy
 Seek-and-Copy operations move the line buffer pointer and skipped bytes are left unchanged. Only the byte at the destination is overwritten. These are used to implement delta encoding.
