@@ -23,6 +23,7 @@ A line buffer holds a single decompressed line. The line buffer is copied to the
 | Enter long Seek command | `0b100` | number of bytes in line buffer to skip (higher 5 bits) | -- | Long seek command | -- | `0b100aaaaa` :a: |
 | Long Seek and Copy | `0b00001` (only as operand of 'Enter long seek command') | bytes to copy (lower 3 bits) | -- | single uncompressed byte | -- | `0b00001aaa` :a: |
 | End of Line, copy line buffer to output | `0x41` | -- | -- | -- | -- | `01000001`
+| End Operation/End of Page | `0x42` | -- | -- | -- | -- | `0b01000010`
 
 > Don't judge me, `uint3_t` and `uint5_t` is the best C-esque name I can think of! :sweat_smile: 
 
