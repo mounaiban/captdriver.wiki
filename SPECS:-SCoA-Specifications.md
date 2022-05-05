@@ -41,10 +41,14 @@ It is not known what happens if the line buffer overflows when an end-of-line op
 ### Seek and Copy
 Seek-and-Copy operations move the line buffer pointer and skipped bytes are left unchanged. Only the byte at the destination is overwritten. These are used to implement delta encoding.
 
+The line buffer pointer lands on the position immediately after the skipped bytes. For example, the opcode `0b00001011` moves the pointer to the fourth byte after the current position.
+
 Multiple `0x9f` Extend commands can be stacked to seek further down the line buffer. For example, `0x9f 0b00001001` skips 249 bytes and `0x9f 0x9f 0b00001001` skips 499 bytes. On a device with a maximum sheet size of 8.5 inches (such devices are sold as "A4" printers in many countries), only two `0x9f`'s are necessary to reach the end of the line at 600 dpi, at 8 pixels per byte.
 
 ### Miscellaneous
 \* The original SPECS file from Nicolas Boichat's driver only mentions Long repeat with short copy where `bbb` is `001`. Other values have not been tested.
+
+The opcode for "Copy one byte" and "Skip zero bytes" are coincidentally `0b00001000`. Both opcodes have the same effect. This is speculated to be a deliberate decision to minimise redundant or ambiguous opcodes.
 
 # Support
 Captdriver does not yet support SCoA compression, but there is [ongoing work to implement support](https://github.com/agalakhov/captdriver/issues/33).
