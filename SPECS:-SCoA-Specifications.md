@@ -28,18 +28,22 @@ A line buffer holds a single decompressed line. The line buffer is copied to the
 > Don't judge me, `uint3_t` and `uint5_t` is the best C-esque name I can think of! :sweat_smile: 
 
 ## Notes
-It is not completely known when line sizes are rounded up or down.
 
+### Line Buffer
+The initial state of the buffer is currently unknown. For now, it is advisable to avoid using skip and copy opcodes for the first line.
+
+It is not completely known when line buffer sizes are rounded up or down from the original uncompressed raster.
+
+An End-of-Line resets the line buffer pointer to zero (the leftmost byte).
+
+It is not known what happens if the line buffer overflows when an end-of-line opcode is not issued where it is due.
+
+### Seek and Copy
 Seek-and-Copy operations move the line buffer pointer and skipped bytes are left unchanged. Only the byte at the destination is overwritten. These are used to implement delta encoding.
 
 Multiple `0x9f` Extend commands can be stacked to seek further down the line buffer. For example, `0x9f 0b00001001` skips 249 bytes and `0x9f 0x9f 0b00001001` skips 499 bytes. On a device with a maximum sheet size of 8.5 inches (such devices are sold as "A4" printers in many countries), only two `0x9f`'s are necessary to reach the end of the line at 600 dpi, at 8 pixels per byte.
 
-An End-of-Line resets the line buffer pointer to zero (the leftmost byte).
-
-The initial state of the buffer is currently unknown. For now, it is advisable to avoid using skip and copy opcodes for the first line.
-
-It is not known what happens if the line buffer overflows when an end-of-line opcode is not issued where it is due.
-
+### Miscellaneous
 \* The original SPECS file from Nicolas Boichat's driver only mentions Long repeat with short copy where `bbb` is `001`. Other values have not been tested.
 
 # Support
