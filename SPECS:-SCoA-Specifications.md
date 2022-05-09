@@ -76,8 +76,6 @@ Multiple `0x9f` Extend commands can be stacked to seek further down the line buf
 ### Miscellaneous
 \* The original SPECS file from Nicolas Boichat's driver only mentions repeat_Long+new where `BBB` is `001`. Other values have not been tested.
 
-The opcode for "Copy one byte" and "Skip zero bytes" are coincidentally `0b00001000`. Both opcodes have the same effect. This is speculated to be a deliberate decision to minimise redundant or ambiguous opcodes.
-
 # Support
 Captdriver does not yet support SCoA compression, but there is [ongoing work to implement support](https://github.com/agalakhov/captdriver/issues/33).
 
