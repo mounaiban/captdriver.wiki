@@ -2,11 +2,15 @@
 > For information on the distinct Hi-SCoA compression codec, please see part 1.4 and 3 of the [SPECS](https://github.com/agalakhov/captdriver/blob/master/SPECS) file in the tree.
 
 # Overview
-SCoA (expanded to _Smart Compression Architecture_ in some ads) is a compression codec which makes use of Run-Length Encoding (RLE) and Delta Encoding. The codec is highly aimed at compressing bi-level (1-bit) rasters. Input data is split up into lines representing pixel rows. Line widths are rounded to the nearest multiple of eight, thus line widths can be measured in bytes.
+SCoA (expanded to _Smart Compression Architecture_ in some marketing materials) is a compression codec which makes use of [Run-Length Encoding](https://en.wiktionary.org/wiki/run-length_encoding#English) (RLE) and [Delta Encoding](https://en.wikipedia.org/wiki/Delta_encoding). Input and output data are split up into lines of a predetermined length, the Line Size, in bytes.
 
-Repeated bytes are encoded as a single byte and a repeat count. "Key" lines encode an entire line, while "delta" lines only encode changes from the previous line.
+During encoding, "key" or "seed" lines that encode a whole line are created. RLE is applied, compressing contiguous repeated bytes to a single byte with a repeat count.
 
-A line buffer holds a single decompressed line. The line buffer is copied to the output at the end of the line, and the contents of the line buffer are left intact. The line buffer need not be fully overwritten when decoding subsequent lines, partial overwrites of the buffer are used as a form of delta encoding.
+Delta encoding is applied on subsequent "delta" lines. Parts that have not changed from the previous line *when uncompressed* are skipped over, while parts that have changed are encoded with RLE. Delta lines can be ended early with an End-of-Line (EOL) opcode that leaves the rest of the line unchanged from the previous one. Lines identical to the previous can be encoded with a single EOL opcode.
+
+It is theoretically possible to have multiple key lines, but only one is necessary and the compressor in the original Canon driver has been observed to use only one key line per page.
+
+The compressed stream is terminated with an End-of-Page opcode. Unlike lines, pages cannot not end early. All lines on a page must be encoded; if a page is empty past a certain line, the first empty line after the content ends is encoded (delta or not) and the rest of the page is padded with EOL opcodes.
 
 # Opcodes
 
@@ -31,7 +35,7 @@ The first argument A is an 8-bit value `0bAAAAAAAA` where the highest 5 bits are
 Operands are shown as `X` and `Y`. There are no commands with more than two operands. Operands of arbitrary length are shown like `X0..Xn`.
 
 ### Control Opcodes
-Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0x`). These commands have no arguments.
+Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0x`). These commands have no arguments. Control opcodes cannot be compressed (although having a compressible EOL would have further increased efficiency).
 
 ## Opcode Table
 > Please note that the opcodes have not yet been thoroughly verified, and may be subject to frequent changes.
