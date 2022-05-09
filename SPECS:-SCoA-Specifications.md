@@ -10,7 +10,7 @@ Delta encoding is applied on subsequent "delta" lines. Parts that have not chang
 
 It is theoretically possible to have multiple key lines, but only one is necessary and the compressor in the original Canon driver has been observed to use only one key line per page.
 
-The compressed stream is terminated with an End-of-Page opcode. Unlike lines, pages cannot not end early. All lines on a page must be encoded; if a page is empty past a certain line, the first empty line after the content ends is encoded (delta or not) and the rest of the page is padded with EOL opcodes.
+The compressed stream is terminated with an End-of-Page opcode. Unlike lines, pages cannot end early. All lines on a page must be encoded; if a page is empty past a certain line, the first empty line after the content ends is encoded (delta or not) and the rest of the page is padded with EOL opcodes.
 
 # Opcodes
 
