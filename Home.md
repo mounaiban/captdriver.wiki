@@ -1,19 +1,22 @@
 # About
-Captdriver is a free and open-source driver for Canon printers that
+Captdriver is a libre, open-source driver for Canon printers that
 only accept the proprietary Canon Advanced Printing Technology (CAPT)
 protocol and the associated compression formats. This includes many,
-but not all Canon laser printers with an LBP- model number, and also
-[some products from the imageCLASS and imageRUNNER product lines][ibm].
+but not all LBP Canon laser printers sold until the late 2000s.
+
+Such printers were part of the Laser Shot product range, and in
+some regions, the i-SENSYS range. [CAPT-only devices from the imageCLASS
+and imageRUNNER product lines][ibm] have also been documented.
 
 In CUPS terminology, captdriver acts both as a [filter and a port monitor][cups-design].
 It converts print data to a device-compatible format, while also
 monitoring the printer and coordinating print jobs as required by CAPT's
 [full-time bi-directional operation](https://github.com/agalakhov/captdriver/issues/21). 
 
-Support for printers with with PCL, PostScript and/or IPP support are
-beyond the scope of this project. CUPS has built-in support for
-such printers.
+Support for non-CAPT printers are beyond the scope of this project.
+CUPS has built-in support for PCL and IPP. Please check [[this list of other Canon printer-related projects|Other Canon Printer Related Projects]] if you have a device that uses CARPS or UFR.
 
+## Acknowledgements
 This project is based on the works of Rildo Pragana, Nicolas Boichat, 
 Alexey Galakhov, Benoit Bolsee and Vitaliy Tomin.
 
