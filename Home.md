@@ -50,32 +50,33 @@ It currently has three main goals:
 Maintaining similarity with the original source tree is a priority.
 
 # Status
-[Alexey Galakhov](https://github.com/agalakhov/captdriver) has pretty 
-much nailed the general technical details on how CAPT works, and his
-original driver performs well for documents with simple page layouts.
-This fork does pretty much the same in terms of performance and
-compatibility.
+This fork has largely the same level of device support as Galakhov's
+[original version](https://github.com/agalakhov/captdriver).
+The driver is currently capable of handling most printing tasks
+but with two significant issues: the <a href="#better-compatibility">compatibility issues with the CUPS-libusb interface</a>
+and [pauses between pages](https://github.com/mounaiban/captdriver/issues/7).
 
 ## Supported Devices
 
 The following printer-host-operating system combinations have been
 found to work:
 * **LBP2900**
-  * x86-64(?): [Manjaro](https://github.com/mounaiban/captdriver/commit/18797c4c8edf916add31c09a2c527cf284021e14#r38564278),
+  * x86-64: [Manjaro](https://github.com/mounaiban/captdriver/commit/18797c4c8edf916add31c09a2c527cf284021e14#r38564278),
 [Void Linux](https://github.com/mounaiban/captdriver/discussions/12)
   * ARMv7: Ubuntu 19.10
 * **LBP3000**
   * x86-64: Debian 10.6, 10.7, Fedora 32
   * aarch64/ARMv8-A: Alpine Linux 3.12
+* **LBP3010**
+  * x86-64: undisclosed GNU/Linux system, probably Ubuntu, Arch Linux or Manjaro
+* **LBP3100/3108/3150** 
+  * x86-64: Ubuntu Kylin (inferred). [Source hack required][3100-hack], see issue #13 of the [the original version](https://github.com/agalakhov/captdriver/issues/13).
+
+[3100-hack]: https://github.com/agalakhov/captdriver/issues/13#issuecomment-853980669
 
 All tests on ARM-based systems were run on Raspberry Pi computers.
 
-**LBP3010** support has been documented, but not tested since commit 6938395.
 
-**LBP3100** support has been verified by at least one user (with an LBP3108) using [Galakhov's original version](https://github.com/agalakhov/captdriver/issues/13). An [edit][3100-hack] has to be made to the
-source code before use.
-
-[3100-hack]: https://github.com/agalakhov/captdriver/issues/13#issuecomment-853980669
 
 End users with supported printers are welcome to try the driver,
 _at their own risk_. This software is licensed under the terms and 
