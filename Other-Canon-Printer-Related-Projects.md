@@ -1,8 +1,7 @@
 # Other Canon Printer Projects
 
-This page contains links to guides and other drivers for
-using Canon printers which only support proprietary formats,
-on free or open-source operating systems.
+This page contains links to projects related to Canon printers
+devices that do not support PCL, IPP or Wi-Fi printing.
 
 ## [anticapt](https://github.com/agalakhov/anticapt)
 Alexey Galakhov's "scratch repo" containing an early version of
