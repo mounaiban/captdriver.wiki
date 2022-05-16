@@ -20,6 +20,7 @@ Created by Ondrej Zary.
 
 ## [cndrvcups-lb](https://github.com/vicamo/cndrvcups-lb)
 A driver that supports printers that accept the **UFR II** data format.
+Repository maintained by You-Sheng Yang.
 
 ## [LBP-800 Linux](https://github.com/aleksejleonov/lbp800_linux)
 A driver which supports LBP-800 printers connected via IEEE 1284 parallel
