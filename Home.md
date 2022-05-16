@@ -98,13 +98,24 @@ in the following conversations:
 Finding a workaround for these compatibility problems is currently a top priority.
 
 ### SCoA Support
-Older CAPT printers made from the late 1990s to the early 2000s used
-a different compression algorithm that has not yet been implemented.
-There is an ongoing work in progress by [Oleg Sazonov](https://github.com/ra1nst0rm3d/captdriver)
-to implement SCoA support. For a brief description of the algorithm
-and associated codec see the [[SCoA Specifications|SPECS:-SCoA-Specifications]]. 
+Older devices made from the late 1990s to the early 2000s used a
+different compression algorithm, SCoA, which is distinct from the
+newer Hi-SCoA algorithm.
 
 SCoA support is required by LBP810 and LBP1120.
+
+While still unsupported in the original and this fork, there is an
+ongoing work to implement SCoA support:
+
+* [Oleg Sazonov's Fork](https://github.com/ra1nst0rm3d/captdriver) hosts
+  an ongoing WIP for SCoA support
+
+* See [Issue 33](https://github.com/agalakhov/captdriver/issues/33) and
+  [Issue 20](https://github.com/agalakhov/captdriver/issues/20) in the
+  original repo for details 
+
+Please see the [[SCoA Specifications Page|SPECS:-SCOA-Specifications]]
+for technical information.
 
 ### Miscellaneous Features
 Drum cleaning, detection of service errors and Automatic Image Refinement
