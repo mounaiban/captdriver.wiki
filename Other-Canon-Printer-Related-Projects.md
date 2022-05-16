@@ -25,7 +25,7 @@ Repository maintained by You-Sheng Yang.
 ## [LBP-800 Linux](https://github.com/aleksejleonov/lbp800_linux)
 A driver which supports LBP-800 printers connected via IEEE 1284 parallel
 ports in Linux. Adapted from the works of Nicolas Boichat and Rildo Pragana, 
-whose insights were also important in making Captdriver work.
+Created by Oleksii Leonov.
 
 ## [Unofficial LBP810 and LBP1120 Driver](https://github.com/caxapyk/capt_lbp810-1120)
 A fork of the original LBP810 and '1120 driver created by Nicolas Boichat,
