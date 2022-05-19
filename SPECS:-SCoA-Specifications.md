@@ -14,6 +14,8 @@ The compressed stream is terminated with an End-of-Page opcode. Unlike lines, pa
 
 # Opcodes
 
+> Note: This table may contain technical inaccuracies and will be subject to change as more becomes known about the algorithms
+
 ## Syntax
 All opcodes are bit-length, but aligned to end on bytes. **Multi-byte opcodes are read in big-endian order**.
 
