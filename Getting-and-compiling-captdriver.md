@@ -74,4 +74,4 @@ You will then be ready to go on to the next step. [Return to the
 unified guide](https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide#building-and-installation), then go to the correct Stage 3/Installation guide.
 
 # References
-[LBP2900 Printer on Linux](https://brain.cdauth.eu/). Candid's Brain. 2014-01-16.
+[LBP2900 Printer on Linux](https://brain.cdauth.eu/2014/01/16/canon-lbp2900-printer-on-linux/). Candid's Brain. 2014-01-16.
