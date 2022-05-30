@@ -65,20 +65,18 @@ Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0
 Canonical names were taken from a [disassembly of the `captfilter` command](https://github.com/agalakhov/captdriver/issues/33#issuecomment-1098299951) from the original Canon driver. `Copy` is generally defined as "copy from the previous line", except for `CopyLong`, which seems to mean "copy from input uncompressed". 
 
 ### Line Buffer
-The initial state of the buffer is currently unknown. For now, it is advisable to avoid using skip and copy opcodes for the first line.
+The printer device keeps track of the last line printed with a Line Buffer. The initial state of the buffer is currently unknown. For now, it is advisable to avoid using old byte opcodes for the first line.
 
-It is not completely known when line buffer sizes are rounded up or down from the original uncompressed raster.
+It is not completely known when `captfilter` rounds page raster widths up or down from the original uncompressed raster.
 
 An End-of-Line resets the line buffer pointer to zero (the leftmost byte).
 
 If the line buffer pointer reaches the end of the buffer, a `0x41` is implied, and the line buffer pointer returns to zero. It is not known what happens to data that run *past* the end; the Canon encoder in `captfilter` is careful to ensure that uncompressed lines are the same size as the line buffer or smaller.
 
 ### Old Bytes
-Old Byte operations move the line buffer pointer and skipped bytes are left unchanged. Only the byte at the destination is overwritten. These are used to implement delta encoding.
+Old Bytes refer to bytes unchanged from the previous uncompressed line, keeping track of these are an integral part of delta encoding.
 
-The line buffer pointer lands on the position immediately after the skipped bytes. For example, the opcode `0b00001011` moves the pointer to the fourth byte after the current position.
-
-Multiple `0x9f` Extend commands can be stacked to seek further down the line buffer. For example, `0x9f 0b00001001` skips 249 bytes and `0x9f 0x9f 0b00001001` skips 499 bytes. On a device with a maximum sheet size of 8.5 inches (such devices are sold as "A4" printers in many countries), only two `0x9f`'s are necessary to reach the end of the line at 600 dpi, at 8 pixels per byte.
+Multiple `0x9f` Extend commands can be stacked to increase the number of bytes to be taken off the previous line. For example, `0x9f 0b00001001` carries over 249 bytes from the previous line, while `0x9f 0x9f 0b00001001` carries over 499 bytes. On a device with a maximum sheet size of 8.5 inches (such devices are sold as "A4" printers in many countries), only two `0x9f`'s are necessary to reach the end of the line at 600 dpi, at 8 pixels per byte.
 
 ### Miscellaneous
 \* The original SPECS file from Nicolas Boichat's driver only mentions repeat_Long+new where `BBB` is `001`. Other values have not been tested.
