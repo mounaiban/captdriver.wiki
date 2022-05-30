@@ -72,3 +72,6 @@ files:
 
 You will then be ready to go on to the next step. [Return to the
 unified guide](https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide#building-and-installation), then go to the correct Stage 3/Installation guide.
+
+# References
+[LBP2900 Printer on Linux](https://brain.cdauth.eu/). Candid's Brain. 2014-01-16.
