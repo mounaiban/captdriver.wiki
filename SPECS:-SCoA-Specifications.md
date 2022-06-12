@@ -75,9 +75,9 @@ An End-of-Line resets the line buffer pointer to zero (the leftmost byte).
 If the line buffer pointer reaches the end of the buffer, a `0x41` is implied, and the line buffer pointer returns to zero. It is not known what happens to data that run *past* the end; the Canon encoder in `captfilter` is careful to ensure that uncompressed lines are the same size as the line buffer or smaller.
 
 ### Old Bytes
-Old Bytes refer to bytes unchanged from the previous uncompressed line, keeping track of these are an integral part of delta encoding.
+Old Bytes refer to bytes unchanged from the previous uncompressed line.
 
-Multiple `0x9f` Extend commands can be stacked to increase the number of bytes to be taken off the previous line. For example, `0x9f 0b00001001` carries over 249 bytes from the previous line, while `0x9f 0x9f 0b00001001` carries over 499 bytes. On a device with a maximum sheet size of 8.5 inches (such devices are sold as "A4" printers in many countries), only two `0x9f`'s are necessary to reach the end of the line at 600 dpi, at 8 pixels per byte.
+Multiple `0x9f` Extend commands can be stacked to increase the number of bytes to be taken from the previous line. For example, `0x9f 0b00001001` takes 249 bytes from the previous line, while `0x9f 0x9f 0b00001001` takes 499 bytes. On a device with a maximum sheet size of 8.5 inches (often sold as "A4" printers in some markets), only two `0x9f`'s are necessary to reach the end of the line at 600 dpi, at 8 pixels per byte.
 
 ### Miscellaneous
 \* The original SPECS file from Nicolas Boichat's driver only mentions repeat_Long+new where `BBB` is `001`. Other values have not been tested.
