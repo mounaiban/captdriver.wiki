@@ -48,6 +48,7 @@ Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0
 | `0b00BBBAAA` `X0..Xn` | old + new | `CopyThenRaw` | A (1-7) bytes from previous line then B (1-7) uncompressed bytes. |
 | `0x9f` | extend_old_Long | `Extend` | Add 248 to the old byte count for old_Long+new and old_Long+repeat commands |
 | `0b100AAAAA` `0b00BBBAAA` `X0..Xn` | old_Long + new | `CopyThenRawLong` | A (8-255) bytes from previous line then B (1-7) uncompressed bytes. |
+| `0b100AAAAA` `0b101BBBBB` `0b11BBBAAA` `Y0..Yn` | old_Long + new_Long | `CopyThenRawLong` | A (8-255) bytes from previous line then B (8-255) uncompressed bytes  |
 | `0b100AAAAA` `0b01BBBAAA` `X` | old_Long + repeat | `CopyThenRepeatLong` | A (8-255) bytes from previous line then B (1-7) repeated bytes |
 | `0b100AAAAA` `0b101BBBBB` `0b10BBBAAA` `X` | old_Long + repeat_Long | `CopyThenRepeatLong` | A (8-255) bytes from previous line then B (8-255) repeated bytes |
 | `0b01AAA000` `X` | repeat | `RepeatX` | A (1-7) repeated bytes. Could be "zero old + repeat" bytes. |
