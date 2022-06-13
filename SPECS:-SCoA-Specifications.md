@@ -50,10 +50,10 @@ Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0
 | `0b100AAAAA` `0b01BBBAAA` `X` | old_Long + repeat | `CopyThenRepeatLong` | A (8-255) bytes from previous line then B (1-7) repeated bytes |
 | `0b100AAAAA` `0b101BBBBB` `0b10BBBAAA` `X` | old_Long + repeat_Long | `CopyThenRepeatLong` | A (8-255) bytes from previous line then B (8-255) repeated bytes |
 | `0b01AAA000` `X` | repeat | `RepeatX` | A (1-7) repeated bytes. Could be "zero old + repeat" bytes. |
-| `0b11AAABBB` `X` `Y0..Yn` | repeat + new | `RepeatThenRaw` | A (1-7) repeated bytes, then B (1-7) uncompressed bytes |
+| `0b11AAABBB` `X` `Y0..Yn` | repeat + new | `RepeatThenRaw` | A (1-7) repeated bytes, then B (1-7) uncompressed bytes\* |
 | `0b101AAAAA` `0b01BBBAAA` `X0..Xn` | repeat + new_Long | `RepeatThenRaw` | B (1-7) repeated bytes, then A (8-255) uncompressed bytes. |
 | `0b101AAAAA` `0b10AAA000` `X`| repeat_Long | `RepeatXLong` | A (8-255) repeated bytes only
-| `0b101AAAAA` `0b00AAABBB` `X` `Y0..Yn` | repeat_Long + new | `RepeatThenRawLong` | A (8-255) repeated bytes, then B (1-7) uncompressed bytes\* |
+| `0b101AAAAA` `0b00AAABBB` `X` `Y0..Yn` | repeat_Long + new | `RepeatThenRawLong` | A (8-255) repeated bytes, then B (1-7) uncompressed bytes |
 | `0b101AAAAA` `0b11AAA000` `X0..Xn`  | new_Long | `CopyLong` | A (8-255) uncompressed bytes only. |
 | `0x40` | NOP | `NOP` | Dummy non-op. |
 | `0x41` | EOL | `EOL` | End of line. Dump line buffer to output, return line buffer pointer to zero. |
@@ -79,7 +79,7 @@ Old Bytes refer to bytes unchanged from the uncompressed form of the previous li
 Multiple `0x9f` Extend commands can be stacked to increase the number of bytes to be taken from the previous line. For example, `0x9f 0b00001001` takes 249 bytes from the previous line, while `0x9f 0x9f 0b00001001` takes 499 bytes. On a device with a maximum sheet size of 8.5 inches (often sold as "A4" printers in some markets), only two `0x9f`'s are necessary to reach the end of the line at 600 dpi, at 8 pixels per byte.
 
 ### Miscellaneous
-\* The original SPECS file from Nicolas Boichat's driver only mentions repeat_Long+new where `BBB` is `001`. Other values have not been tested.
+\* The original SPECS file from Nicolas Boichat's driver only mentions repeat+new where `BBB` is `001`. Other values have not been tested.
 
 # Support
 Captdriver does not yet support SCoA compression, but there is [ongoing work to implement support](https://github.com/agalakhov/captdriver/issues/33).
