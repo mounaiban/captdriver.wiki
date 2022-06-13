@@ -8,8 +8,6 @@ During encoding, "key" or "seed" lines that encode a whole line are created. RLE
 
 Delta encoding is applied on subsequent "delta" lines. Parts that have not changed from the previous line *when uncompressed* are skipped over, while parts that have changed are encoded with RLE. Delta lines can be ended early with an End-of-Line (EOL) opcode that leaves the rest of the line unchanged from the previous one. Lines identical to the previous can be encoded with a single EOL opcode.
 
-It is theoretically possible to have multiple key lines, but only one is necessary and the compressor in the original Canon driver has been observed to use only one key line per page.
-
 The compressed stream is terminated with an End-of-Page opcode. Unlike lines, pages cannot end early. All lines on a page must be encoded; if a page is empty past a certain line, the first empty line after the content ends is encoded (delta or not) and the rest of the page is padded with EOL opcodes.
 
 # Opcodes
