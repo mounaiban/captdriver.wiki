@@ -10,6 +10,8 @@ Delta encoding is applied on subsequent "delta" lines. Parts that have not chang
 
 The compressed stream is terminated with an End-of-Page opcode. Unlike lines, pages cannot end early. All lines on a page must be encoded; if a page is empty past a certain line, the first empty line after the content ends is encoded (delta or not) and the rest of the page is padded with EOL opcodes.
 
+On monochrome (black-and-white) printer devices, the decompressed image is a 1bpp (bi-level) bitmap. The pixel format is the same as PBM P4; eight pixels in a row are packed into a single byte. The format used by SCoA colour (CMYK) printers is not yet known.
+
 # Opcodes
 
 > Note: The SCoA format is not yet completely charted, and the following information may be subject to frequent changes.
@@ -89,6 +91,8 @@ Nicolas Boichat. LBP 810 and 1120 Driver [SPECS file](https://github.com/caxapyk
 
 # See Also
 **PackBits Compression**, described in detail in Section 9 of the [TIFF 6.0 Specification](https://www.itu.int/itudoc/itu-t/com16/tiff-fx/docs/tiff6.html) (1992-06-03). SCoA appears to have been influenced by PackBits, which similarly divides the data into uncompressed and compressed regions.
+
+**pbm - Netpbm bi-level image format**. See [The Layout](http://netpbm.sourceforge.net/doc/pbm.html).
 
 **Mode 9 Compression** as specified in Chapter 4 Section 6.3.8 of the [Brother Printer Technical Reference Guide](https://download.brother.com/welcome/doc002907/Tech_Manual_AD.pdf) implements similar delta coding techniques on Brother printers.
 * Alternate download link: [Brother HL-2132 Manuals](https://support.brother.com/g/b/manualtop.aspx?c=au&lang=en&prod=hl2132_eu_as) (click on the Download link to the Command Reference Guide for Software Developers. The manual is also linked from information pages for most other laser printer products on the Brother website.
