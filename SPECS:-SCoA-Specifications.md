@@ -62,7 +62,7 @@ Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0
 ## Notes
 
 ### Opcode Names
-Canonical names were taken from a [disassembly of the `captfilter` command](https://github.com/agalakhov/captdriver/issues/33#issuecomment-1098299951) from the original Canon driver. `Copy` is generally defined as "copy from the previous line", except for `CopyLong`, which seems to mean "copy from input uncompressed". 
+Canonical names were taken from a [disassembly of the `captfilter` command](https://github.com/agalakhov/captdriver/issues/33#issuecomment-1098299951) from the original Canon driver. `Copy` is currently understood as "copy from previous line", and `Raw` is currently understood as "uncompressed".
 
 ### Line Buffer
 The printer device keeps track of the last line printed with a Line Buffer. The initial state of the buffer is currently unknown. For now, it is advisable to avoid using old byte opcodes for the first line.
