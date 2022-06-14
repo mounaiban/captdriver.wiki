@@ -12,7 +12,7 @@ The compressed stream is terminated with an End-of-Page opcode. Unlike lines, pa
 
 # Opcodes
 
-> Note: This table may contain technical inaccuracies and will be subject to change as more becomes known about the algorithms
+> Note: The SCoA format is not yet completely charted, and the following information may be subject to frequent changes.
 
 ## Syntax
 All opcodes are bit-length, but aligned to end on bytes. **Multi-byte opcodes are read in big-endian order**.
@@ -38,7 +38,7 @@ Operands are shown as `X` and `Y`. There are no commands with more than two oper
 Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0x`). These commands have no arguments. Control opcodes cannot be compressed (although having a compressible EOL would have further increased efficiency).
 
 ## Opcode Table
-> Please note that the opcodes have not yet been thoroughly verified, and may be subject to frequent changes.
+> Please note that the opcodes have not yet been thoroughly verified.
 
 | Opcode | Name (suggested) | Canonical Name (TBC) | Comment |
 |--|--|--|--|
