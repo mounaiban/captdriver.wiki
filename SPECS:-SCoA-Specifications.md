@@ -43,7 +43,9 @@ Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0
 | Opcode | Name (suggested) | Canonical Name (TBC) | Comment |
 |--|--|--|--|
 | `0b01BBBAAA` `X` | old + repeat | `CopyThenRepeat` | A (1-7) bytes from previous line then B (1-7) repeated bytes. |
+| `0b101AAAAA` `0b10AAABBB` `X`| old + repeat_Long | `CopyThenRepeatLong` | B (1-7) bytes from the previous line, then A (8-255) repeated bytes |
 | `0b00BBBAAA` `X0..Xn` | old + new | `CopyThenRaw` | A (1-7) bytes from previous line then B (1-7) uncompressed bytes. |
+| `0b101AAAAA` `0b11AAABBB` `X0..Xn` | old + new_Long | `CopyThenRawLong` | B (1-7) bytes from the previous line, then A (8-255) uncompressed bytes. |
 | `0x9f` | extend_old_Long | `Extend` | Add 248 to the old byte count for old_Long+new and old_Long+repeat commands |
 | `0b100AAAAA` `0b00BBBAAA` `X0..Xn` | old_Long + new | `CopyThenRawLong` | A (8-255) bytes from previous line then B (1-7) uncompressed bytes. |
 | `0b100AAAAA` `0b101BBBBB` `0b11BBBAAA` `Y0..Yn` | old_Long + new_Long | `CopyThenRawLong` | A (8-255) bytes from previous line then B (8-255) uncompressed bytes  |
@@ -52,9 +54,7 @@ Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0
 | `0b01AAA000` `X` | repeat | `RepeatX` | A (1-7) repeated bytes. Could be "zero old + repeat" bytes. |
 | `0b11AAABBB` `X` `Y0..Yn` | repeat + new | `RepeatThenRaw` | A (1-7) repeated bytes, then B (1-7) uncompressed bytes\* |
 | `0b101AAAAA` `0b01BBBAAA` `X0..Xn` | repeat + new_Long | `RepeatThenRaw` | B (1-7) repeated bytes, then A (8-255) uncompressed bytes. |
-| `0b101AAAAA` `0b10AAA000` `X`| repeat_Long | `RepeatXLong` | A (8-255) repeated bytes only
 | `0b101AAAAA` `0b00AAABBB` `X` `Y0..Yn` | repeat_Long + new | `RepeatThenRawLong` | A (8-255) repeated bytes, then B (1-7) uncompressed bytes |
-| `0b101AAAAA` `0b11AAA000` `X0..Xn`  | new_Long | `CopyLong` | A (8-255) uncompressed bytes only. |
 | `0x40` | NOP | `NOP` | Dummy non-op. |
 | `0x41` | EOL | `EOL` | End of line. Dump line buffer to output, return line buffer pointer to zero. |
 | `0x42` | EOP | `EOP` | End of page/picture. Don't decompress anything past this point. |
