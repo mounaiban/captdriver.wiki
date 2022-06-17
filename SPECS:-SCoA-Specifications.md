@@ -44,10 +44,10 @@ Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0
 
 | Opcode | Name (suggested) | Canonical Name (TBC) | Comment |
 |--|--|--|--|
-| `0b01BBBAAA` `X` | old + repeat | `CopyThenRepeat` | A (1-7) bytes from previous line then B (1-7) repeated bytes. |
-| `0b101AAAAA` `0b10AAABBB` `X`| old + repeat_Long | `CopyThenRepeatLong` | B (1-7) bytes from the previous line, then A (8-255) repeated bytes |
-| `0b00BBBAAA` `X0..Xn` | old + new | `CopyThenRaw` | A (1-7) bytes from previous line then B (1-7) uncompressed bytes. |
-| `0b101AAAAA` `0b11AAABBB` `X0..Xn` | old + new_Long | `CopyThenRawLong` | B (1-7) bytes from the previous line, then A (8-255) uncompressed bytes. |
+| `0b01YYYXXX` `R` | old + repeat | `CopyThenRepeat` | `0bXXX` (0-7) bytes from previous line then `0bYYY` (1-7) repeats of `R` |
+| `0b101YYYYY` `0b10YYYXXX` `R`| old + repeat_Long | `CopyThenRepeatLong` | `0bXXX` (0-7) bytes from the previous line, then `0bYYYYYYYY` (8-255) repeats of `R` |
+| `0b00YYYXXX` `Z0..Zn` | old + new | `CopyThenRaw` | `0bXXX` (0-7) bytes from previous line then `0bYYY` (1-7) uncompressed bytes `Z0` to `Zn` |
+| `0b101YYYYY` `0b11YYYXXX` `Z0..Zn` | old + new_Long | `CopyThenRawLong` | `0bXXX` (0-7) bytes from the previous line, then `0bYYYYYYYY` (8-255) uncompressed bytes `Z0` to `Zn` |
 | `0x9f` | extend_old_Long | `Extend` | Add 248 to the old byte count for old_Long+new and old_Long+repeat commands |
 | `0b100AAAAA` `0b00BBBAAA` `X0..Xn` | old_Long + new | `CopyThenRawLong` | A (8-255) bytes from previous line then B (1-7) uncompressed bytes. |
 | `0b100AAAAA` `0b101BBBBB` `0b11BBBAAA` `Y0..Yn` | old_Long + new_Long | `CopyThenRawLong` | A (8-255) bytes from previous line then B (8-255) uncompressed bytes  |
