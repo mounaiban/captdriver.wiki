@@ -19,22 +19,20 @@ On monochrome (black-and-white) printer devices, the decompressed image is a 1bp
 ## Syntax
 All opcodes are bit-length, but aligned to end on bytes. **Multi-byte opcodes are read in big-endian order**.
 
-### Compression Opcodes
-Compression opcodes describe the data in encoded form, and are shown in base-2 (`0b`). The symbols `A` and `B` represent the layout of the byte and the position of the command's arguments. **All arguments are unsigned integers**.
+### Data Opcodes
+These opcodes encode data in a compressed form, and are shown in base-2 (`0b`). There are three parts to data opcodes: the *operation*, *arguments* and *operands*. The first three are packed into bytecodes from one to three bytes. **All arguments are unsigned integers**.
 
-In the following example:
+The bit layout of a one-byte opcode is shown like:
 
-`0b00BBBAAA`
+`0b00XXXYYY` `Z0..Zn`
 
-The opcode in this case is `0b00`. The first argument is B, a 3-bit value `0bBBB` and the second argument is A, a 3-bit value `0bAAA`.
+The operation in this case is `0b00`. The first argument is the 3-bit value `0bXXX` and the second argument is the 3-bit value `0bYYY`. The operand is the multi-byte sequence `Z0` to `Zn`.
 
-Some opcodes span two bytes and have argument values like:
+Two- and three-byte opcodes look like this:
 
-`0b101AAAAA 0b00BBBAAA`
+`0b101WWWWW 0b00YYYXXX R`: operation `0b10100`, 8-bit argument `0bWWWWWXXX` and 3-bit argument `0bYYY`, one-byte operand `R`
 
-The first argument A is an 8-bit value `0bAAAAAAAA` where the highest 5 bits are on the first byte and the lowest 3 bits are on the second. The second argument B is a 3-bit value `0bBBB` sandwiched between the bits for the first argument.
-
-Operands are shown as `X` and `Y`. There are no commands with more than two operands. Operands of arbitrary length are shown like `X0..Xn`.
+`0b100UUUUU 0b101WWWWW 0b11XXXYYY R`: operation `0b10010111`, 8-bit argument `0bUUUUUYYY` and 8-bit argument `0bWWWWWXXX`, one-byte operand `R`
 
 ### Control Opcodes
 Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0x`). These commands have no arguments. Control opcodes cannot be compressed (although having a compressible EOL would have further increased efficiency).
