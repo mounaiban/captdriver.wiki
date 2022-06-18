@@ -17,7 +17,7 @@ On monochrome (black-and-white) printer devices, the decompressed image is a 1bp
 > Note: The SCoA format is not yet completely charted, and the following information may be subject to frequent changes.
 
 ## Syntax
-All opcodes are bit-length, but aligned to end on bytes. **Multi-byte opcodes are read in big-endian order**.
+All opcodes are bit-length, but aligned to start and end on byte boundaries. This allows the bit stream to be processed as a byte stream. **Multi-byte opcodes are read in big-endian order**.
 
 ### Data Opcodes
 These opcodes encode data in a compressed form, and are shown in base-2 (`0b`). There are three parts to data opcodes: the *operation*, *arguments* and *operands*. The first three are packed into bytecodes from one to three bytes. **All arguments are unsigned integers**.
