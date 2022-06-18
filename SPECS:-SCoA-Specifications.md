@@ -45,7 +45,7 @@ Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0
 |--|--|--|--|
 | `0b00YYYXXX` `Z0..Zn` | old + new | `CopyThenRaw` | `0bXXX` (0-7) bytes from previous line then `0bYYY` (1-7) uncompressed bytes `Z0` to `Zn` |
 | `0b01YYYXXX` `R` | old + repeat | `CopyThenRepeat` | `0bXXX` (0-7) bytes from previous line then `0bYYY` (1-7) repeats of `R` |
-| `0b11XXXYYY` `R` `Z0..Zn` | repeat + new | `RepeatThenRaw` | `0bXXX` (1-7) repeats or `R`, then `0bYYY` (1-7) uncompressed bytes\* `Z0` to `Zn`. |
+| `0b11XXXYYY` `R` `Z0..Zn` | repeat + new | `RepeatThenRaw` | `0bXXX` (1-7) repeats or `R`, then `0bYYY` (1-7) uncompressed bytes `Z0` to `Zn`. |
 | `0b100WWWWW` `0b00YYYXXX` `Z0..Zn` | old_Long + new | `CopyThenRawLong` | `0bWWWWWXXX` (8-255) bytes from previous line, then `0bYYY` (1-7) uncompressed bytes `Z0` to `Zn`. |
 | `0b100WWWWW` `0b01YYYXXX` `R` | old_Long + repeat | `CopyThenRepeatLong` | `0bWWWWWXXX` (8-255) bytes from previous line, then `0bYYY` (1-7) repeats of `R`. |
 | `0b101WWWWW` `0b00XXXYYY` `R` `Z0..Zn` | repeat_Long + new | `RepeatThenRawLong` | `0bWWWWWXXX` (8-255) repeats of `R`, then `0bYYY` (1-7) uncompressed bytes `Z0` to `Zn` |
@@ -77,9 +77,6 @@ If the line buffer pointer reaches the end of the buffer, a `0x41` is implied, a
 Old Bytes refer to bytes unchanged from the uncompressed form of the previous line.
 
 Multiple `0x9f` Extend commands can be stacked to increase the number of bytes to be taken from the previous line. For example, `0x9f 0b00001001` takes 249 bytes from the previous line, while `0x9f 0x9f 0b00001001` takes 499 bytes. On a device with a maximum sheet size of 8.5 inches (often sold as "A4" printers in some markets), only two `0x9f`'s are necessary to reach the end of the line at 600 dpi, at 8 pixels per byte.
-
-### Miscellaneous
-\* The original SPECS file from Nicolas Boichat's driver only mentions repeat+new where `BBB` is `001`. Other values have not been tested.
 
 # Support
 Captdriver does not yet support SCoA compression, but there is [ongoing work to implement support](https://github.com/agalakhov/captdriver/issues/33).
