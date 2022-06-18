@@ -56,7 +56,7 @@ Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0
 | `0x40` | NOP | `NOP` | Dummy non-op. |
 | `0x41` | EOL | `EOL` | End of line. Dump line buffer to output, return line buffer pointer to zero. |
 | `0x42` | EOP | `EOP` | End of page/picture. Don't decompress anything past this point. |
-| `0x9f`/`0b10011111` | extend_old_Long | `Extend` | Add 248 to the old byte count for old_Long+new and old_Long+repeat commands. Can be used N times in a row for 248 * N bytes. Identical to the first byte of old_Long + new from 248 to 255 bytes. |
+| `0x9f`/`0b10011111` | extend_old_Long | `Extend` | Add 248 to the old byte count for old_Long+new and old_Long+repeat commands.<br>Can be used N times in a row for 248 * N bytes.<br>Identical to the first byte of old_Long+new and old_Long+repeat from 248 to 255 old bytes. |
 
 ## Notes
 
