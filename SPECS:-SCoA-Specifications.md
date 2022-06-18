@@ -21,6 +21,7 @@ All opcodes are bit-length, but aligned to end on bytes. **Multi-byte opcodes ar
 
 ### Data Opcodes
 These opcodes encode data in a compressed form, and are shown in base-2 (`0b`). There are three parts to data opcodes: the *operation*, *arguments* and *operands*. The first three are packed into bytecodes from one to three bytes. **All arguments are unsigned integers**.
+Arguments are byte counts, while operands are the data.
 
 The bit layout of a one-byte opcode is shown like:
 
