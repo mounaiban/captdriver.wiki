@@ -83,8 +83,8 @@ It is yet to be known how `captfilter` or printers handle the following:
 
 * The initial state of the buffer before the first line is decompressed. For now, it is advisable to avoid using old byte opcodes for the first line.
 
-### Stacking Multiple `0x9f` Commands
-Multiple `0x9f` Extend commands can be stacked to increase the number of bytes to be taken from the previous line. For example, `0x9f 0b00001001` takes 249 bytes from the previous line, while `0x9f 0x9f 0b00001001` takes 499 bytes. On a device with a maximum sheet size of 8.5 inches (often sold as "A4" printers in some markets), only two `0x9f`'s are necessary to reach the end of the line at 600 dpi, at 8 pixels per byte.
+### Extending Old Byte Count With the 0x9f Opcode
+The old byte count on old_Long+new and old_Long+repeat may be extended beyond 255 bytes by using one or more `0x9f` commands at the start of the opcode. For example, `0x9f` `0b10000001` `0b01010010` `R` dumps 258 bytes from the previous line followed by two repeats of `R`. Likewise, `0x9f` `0x9f` `0b10000001` `0b01010010` `R` does the same with 506 old bytes. On a device with a maximum sheet size of 8.5 inches, only two `0x9f`'s are necessary to reach the end of the line at 600 dpi, at 8 pixels per byte.
 
 # Support
 Captdriver does not yet support SCoA compression, but there is [ongoing work to implement support](https://github.com/agalakhov/captdriver/issues/33).
