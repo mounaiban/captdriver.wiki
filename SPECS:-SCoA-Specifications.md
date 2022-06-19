@@ -20,23 +20,22 @@ On monochrome (black-and-white) printer devices, the decompressed image is a 1bp
 All opcodes are bit-length, but aligned to start and end on byte boundaries. This allows the bit stream to be processed as a byte stream. **Multi-byte opcodes are read in big-endian order**.
 
 ### Data Opcodes
-These opcodes encode data in a compressed form, and are shown in base-2 (`0b`). There are three parts to data opcodes: the *operation*, *arguments* and *operands*. The first three are packed into bytecodes from one to three bytes. **All arguments are unsigned integers**.
-Arguments are byte counts, while operands are the data.
+These opcodes encode data in a compressed form, and are shown in base-2 (`0b`). There are three parts to data opcodes: the *operation*, *counts* and *data*. The first three are packed into bytecodes from one to three bytes. **All counts are unsigned integers**. The data follows immediately afterwards for the same number of bytes declared by the total count.
 
 The bit layout of a one-byte opcode is shown like:
 
 `0b00XXXYYY` `Z0..Zn`
 
-The operation in this case is `0b00`. The first argument is the 3-bit value `0bXXX` and the second argument is the 3-bit value `0bYYY`. The operand is the multi-byte sequence `Z0` to `Zn`.
+The operation in this case is `0b00`. The first count is the 3-bit value `0bXXX` and the second count is the 3-bit value `0bYYY`. The multi-byte string `Z0` to `Zn` is the data.
 
 Two- and three-byte opcodes look like this:
 
-`0b101WWWWW` `0b00YYYXXX` `R`: operation `0b10100`, 8-bit argument `0bWWWWWXXX` and 3-bit argument `0bYYY`, one-byte operand `R`
+`0b101WWWWW` `0b00YYYXXX` `R`: operation `0b10100`, 8-bit count `0bWWWWWXXX` and 3-bit count `0bYYY`, datum byte `R`
 
-`0b100UUUUU` `0b101WWWWW` `0b11XXXYYY` `R`: operation `0b10010111`, 8-bit argument `0bUUUUUYYY` and 8-bit argument `0bWWWWWXXX`, one-byte operand `R`
+`0b100UUUUU` `0b101WWWWW` `0b11XXXYYY` `R`: operation `0b10010111`, 8-bit count `0bUUUUUYYY`, 8-bit count `0bWWWWWXXX`, datum byte `R`
 
 ### Control Opcodes
-Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0x`). These commands have no arguments. Control opcodes cannot be compressed (although having a compressible EOL would have further increased efficiency).
+Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0x`). These commands have no counts. Control opcodes cannot be compressed (although having a compressible EOL would have further increased efficiency).
 
 ## Opcode Table
 > Please note that the opcodes have not yet been thoroughly verified.
