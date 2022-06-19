@@ -28,7 +28,9 @@ The bit layout of a one-byte opcode is shown like:
 
 The operation in this case is `0b00`. The first count is the 3-bit value `0bXXX` and the second count is the 3-bit value `0bYYY`. The multi-byte string `Z0` to `Zn` is the data.
 
-Two- and three-byte opcodes look like this:
+Here are some more examples, with two- and three-byte opcodes:
+
+`0b100WWWWW` `0b00YYYXXX` `Z0..Zn`: operation `0b10000`, 8-bit count `0bWWWWWXXX` and 3-bit count `0bYYY`, data bytes `Z0` to `Zn`
 
 `0b101WWWWW` `0b00YYYXXX` `R`: operation `0b10100`, 8-bit count `0bWWWWWXXX` and 3-bit count `0bYYY`, datum byte `R`
 
