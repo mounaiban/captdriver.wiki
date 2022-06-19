@@ -56,7 +56,7 @@ Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0
 | `0b100UUUUU` `0b101XXXXX` `0b10YYYWWW` `R` | old_Long + repeat_Long | `CopyThenRepeatLong` | `0bUUUUUWWW` (8-255) bytes from previous line, then `0bXXXXXYYY` (8-255) repeats of `R`. |
 | `0b100UUUUU` `0b101XXXXX` `0b11YYYWWW` `Z0..Zn` | old_Long + new_Long | `CopyThenRawLong` | `0bUUUUUWWWW` (8-255) bytes from previous line then `0bXXXXXYYY` (8-255) uncompressed bytes `Z0` to `Zn`.  |
 | `0x40` | NOP | `NOP` | Dummy non-op. |
-| `0x41` | EOL | `EOL` | End of line. Dump line buffer to output, return line buffer pointer to zero. |
+| `0x41` | EOL | `EOL` | End of line. Use bytes from the previous line for the rest of the current line. See *Line Buffer* in notes below for details. |
 | `0x42` | EOP | `EOP` | End of page/picture. Don't decompress anything past this point. |
 | `0x9f`/`0b10011111` | extend_old_Long | `Extend` | Add 248 to the old byte count for old_Long+new and old_Long+repeat commands.<br>Can be used N times in a row for 248 * N bytes.<br>Identical to the first byte of old_Long+new and old_Long+repeat from 248 to 255 old bytes. |
 
@@ -65,18 +65,25 @@ Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0
 ### Opcode Names
 Canonical names were taken from a [disassembly of the `captfilter` command](https://github.com/agalakhov/captdriver/issues/33#issuecomment-1098299951) from the original Canon driver. `Copy` is currently understood as "copy from previous line", and `Raw` is currently understood as "uncompressed".
 
-### Line Buffer
-The printer device keeps track of the last line printed with a Line Buffer. The initial state of the buffer is currently unknown. For now, it is advisable to avoid using old byte opcodes for the first line.
+### Line Buffer and Old Bytes
+To decode SCoA-encoded content, a buffer containing last decoded line must be kept. This buffer supplies data for "old" byte and EOL commands. 
 
-It is not completely known when `captfilter` rounds page raster widths up or down from the original uncompressed raster.
+The length of this buffer is the same as the line size. The buffer is assigned a pointer whose offset from the beginning of the buffer is kept in sync with the position on the line being decompressed. On CAPT printers, the beginning of the buffer corresponds with the left side of the printable area of the page.
 
-An End-of-Line resets the line buffer pointer to zero (the leftmost byte).
+Old byte commands copy a set number of bytes (determined by the counts of the command) to the current line from the same position in the line buffer.
 
-If the line buffer pointer reaches the end of the buffer, a `0x41` is implied, and the line buffer pointer returns to zero. It is not known what happens to data that run *past* the end; the Canon encoder in `captfilter` is careful to ensure that uncompressed lines are the same size as the line buffer or smaller.
+An EOL fills the remainder of the current line with bytes from the previous line from the current position onwards, then resets the line buffer pointer to zero (the leftmost byte). The newly-decoded line then becomes the line buffer. If the line buffer pointer reaches the end this also happens, but without the need for an EOL.
 
-### Old Bytes
-Old Bytes refer to bytes unchanged from the uncompressed form of the previous line.
+#### Unknown captfilter behaviours
+It is yet to be known how `captfilter` or printers handle the following:
 
+* Data that run *past* the end of line. `captfilter`'s encoder is careful to keep lines shorter than the line size. It is currently assumed that excess data is discarded.
+
+* Input images with a width that is not a multiple of eight.
+
+* The initial state of the buffer before the first line is decompressed. For now, it is advisable to avoid using old byte opcodes for the first line.
+
+### Stacking Multiple `0x9f` Commands
 Multiple `0x9f` Extend commands can be stacked to increase the number of bytes to be taken from the previous line. For example, `0x9f 0b00001001` takes 249 bytes from the previous line, while `0x9f 0x9f 0b00001001` takes 499 bytes. On a device with a maximum sheet size of 8.5 inches (often sold as "A4" printers in some markets), only two `0x9f`'s are necessary to reach the end of the line at 600 dpi, at 8 pixels per byte.
 
 # Support
