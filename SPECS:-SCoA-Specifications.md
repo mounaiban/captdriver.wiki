@@ -89,6 +89,9 @@ The old byte count on old_Long+new and old_Long+repeat may be extended beyond 25
 # Support
 Captdriver does not yet support SCoA compression, but there is [ongoing work to implement support](https://github.com/agalakhov/captdriver/issues/33).
 
+# Decoder
+An experimental working SCoA decoder is available from the [Studycapt](https://github.com/mounaiban/studycapt) repository. Instructions on its usage may be found in `README.md` of the source tree.
+
 # References
 Nicolas Boichat. LBP 810 and 1120 Driver [SPECS file](https://github.com/caxapyk/capt_lbp810-1120/blob/master/capt-0.1/SPECS). _Repository maintained by Alexander Sakharuk._
 
