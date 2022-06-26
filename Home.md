@@ -32,8 +32,8 @@ CUPS has built-in support for PCL and IPP. Please check [[this list of other Can
 
 ## Acknowledgements
 This project is based on the works of Rildo Pragana, Nicolas Boichat, 
-Benoit Bolsee, [Alexey Galakhov](https://github.com/agalakhov), and
-Vitaliy Tomin.
+Benoit Bolsee, [Alexey Galakhov](https://github.com/agalakhov/captdriver),
+and Vitaliy Tomin.
 
 [cups-design]: https://www.cups.org/doc/spec-design.html
 
