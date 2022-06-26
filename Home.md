@@ -1,3 +1,17 @@
+> :mega: **Welcome back!** This fork has recently re-synced with [the original](https://github.com/agalakhov/captdriver)
+> on 2022-06-26. Changes have been made to important parts of the codebase.
+> If you run into any problems, please check the Issues section or leave a
+> message there.
+>
+> An exclusive feature, pausing between pages, is no longer available,
+> but will be restored in a later release.
+>
+> In the meantime, you may revert to [5cefa27](https://github.com/mounaiban/captdriver/tree/5cefa27532d07125efa721214ca81ce4729d098d),
+> the last major commit before the re-sync.
+>
+> More details about the re-sync will be posted soon. Thanks for your
+> patience! :bowing_man: 
+
 # About
 Captdriver is a libre, open-source driver for Canon printers that
 only accept the proprietary Canon Advanced Printing Technology (CAPT)
