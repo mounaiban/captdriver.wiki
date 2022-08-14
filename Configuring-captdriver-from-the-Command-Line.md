@@ -41,7 +41,7 @@ Ensure that you are in the repository root directory in which you ran ``make ins
 in Stage 2, then enter the following commands in order with superuser privileges:
 
 ```
-lpadmin -p 'LBP3000' -v usb://Canon/LBP3000?serial=00001337BEEF -P Canon-LBP3000.ppd -L 'Which room' -E
+lpadmin -p 'LBP3000' -v usb://Canon/LBP3000?serial=00001337BEEF -P ppd/CanonLBP-2900-3000.ppd -L 'Which room' -E
 # Optional: set the newly-installed printer as default
 lpadmin -d 'LBP3000'
 ```
