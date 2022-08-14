@@ -67,8 +67,8 @@ files:
 
 * `rastertocapt` in the `src/` subdirectory
 
-* Several files with the `ppd` extension in the repository root
-  directory 
+* A new sub-directory, `ppd` which contains the PPD files that
+  will be used in the next stage of the installation.
 
 You will then be ready to go on to the next step. [Return to the
 unified guide](https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide#building-and-installation), then go to the correct Stage 3/Installation guide.
