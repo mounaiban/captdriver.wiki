@@ -6,7 +6,12 @@ You should be able to find a suitable guide to do this with the
 [unified guide](https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide#building-and-installation).
 
 A successful build or compilation is indicated by all of the following:
-* No error messages
+
+* No error messages.
+
+  * Getting `Nothing to be done` and `Leaving directory`
+    messages at the end of the build process may be taken as
+    indications of success.
 
 * The presence of a binary named `rastertocapt` in the `src/`
   subdirectory of the source code directory (source tree).
