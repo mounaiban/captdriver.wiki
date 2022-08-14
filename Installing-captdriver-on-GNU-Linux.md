@@ -11,8 +11,8 @@ A successful build or compilation is indicated by all of the following:
 * The presence of a binary named `rastertocapt` in the `src/`
   subdirectory of the source code directory (source tree).
 
-* Several files with the `.ppd` extension in the source tree's
-  root directory.
+* A `ppd/` subdirectory in the source tree's root directory
+  containing the PPD files.
 
 # Installation
 As the superuser, run this command inside the source tree's
