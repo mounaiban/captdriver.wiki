@@ -25,9 +25,10 @@ packages or package groups:
 
 Git is found in the `git` package, and is optional.
 
-> _PROTIP_: ``build-essential``, ``automake`` and ``git`` may be
-> installed by default on Developer, Education or Research-focused
-> OS distributions, such as Zorin OS Education.
+> _PROTIP_: some of these packages be already installed
+> out of the box on "Developer", "Education" or 
+> "Research"-focused OS distributions, such as Zorin
+> OS Education.
 
 As the superuser, install the important packages:
 ```
