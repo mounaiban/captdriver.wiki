@@ -60,7 +60,7 @@ autoconf
 automake --add-missing
 ./configure
 make
-ppdc -v -d . src/canon-lbp.drv
+make ppd
 ```
 When successful the build process will leave several important
 files:
