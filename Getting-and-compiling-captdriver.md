@@ -51,8 +51,8 @@ you extracted the files to.
 If you downloaded by cloning with git, switch to the source 
 tree directory created by the cloning process.
  
-To begin the build process to compile and link captdriver,
-run these commands in sequence in the same directory:
+To begin the build process, run these commands in order,
+inside the source tree's root (same directory as README):
 
 ```
 aclocal
