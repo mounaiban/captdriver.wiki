@@ -91,7 +91,10 @@ found to work:
 
 All tests on ARM-based systems were run on Raspberry Pi computers.
 
-
+Captdriver is not recommended for use with [Fedora Silverblue](https://silverblue.fedoraproject.org/about)
+or similar _immutable_ operating systems, due to the need for
+manual modifications to operating system directories. A
+containerised version for immutable OSes has been planned.
 
 End users with supported printers are welcome to try the driver,
 _at their own risk_. This software is licensed under the terms and 
