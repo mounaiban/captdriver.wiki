@@ -85,7 +85,7 @@ found to work:
 * **LBP3010**
   * x86-64: undisclosed GNU/Linux system, probably Ubuntu, Arch Linux or Manjaro
 * **LBP3100/3108/3150** 
-  * x86-64: Ubuntu Kylin (inferred). [Source hack required][3100-hack], see issue #13 of the [the original version](https://github.com/agalakhov/captdriver/issues/13).
+  * x86-64: Ubuntu Kylin ([inferred, see issue #13 of the the original version](https://github.com/agalakhov/captdriver/issues/13)).
 
 [3100-hack]: https://github.com/agalakhov/captdriver/issues/13#issuecomment-853980669
 
