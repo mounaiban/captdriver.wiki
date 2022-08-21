@@ -69,7 +69,7 @@ This fork has largely the same level of device support as Galakhov's
 [original version](https://github.com/agalakhov/captdriver).
 The driver is currently capable of handling most printing tasks
 but with two significant issues: the <a href="#better-compatibility">compatibility issues with the CUPS-libusb interface</a>
-and [pauses between pages](https://github.com/mounaiban/captdriver/issues/7).
+and [long delays between pages](https://github.com/mounaiban/captdriver/issues/7).
 
 ## Supported Devices and Hosts
 
