@@ -36,4 +36,7 @@ Zorin OS | [Debian BE][deb-be] | [Build guide][gnu-build] | [GNU/Linux install][
 [deb-be]: https://github.com/mounaiban/captdriver/wiki/Preparing-the-Build-Environment-on-Debian "Preparing the Build Environment on Debian"
 [fed-be]: https://github.com/mounaiban/captdriver/wiki/Preparing-the-Build-Environment-on-Fedora "Preparing the Build Environment on Fedora"
 [gnulin-install]: https://github.com/mounaiban/captdriver/wiki/Installing-captdriver-on-GNU-Linux
-[gnu-build]: https://github.com/mounaiban/captdriver/wiki/Getting-and-compiling-captdriver 
+[gnu-build]: https://github.com/mounaiban/captdriver/wiki/Getting-and-compiling-captdriver
+
+# Acknowledgement
+This guide contains information adapted from the Candid's Brain [LBP2900 Printer on Linux](https://brain.cdauth.eu/2014/01/16/canon-lbp2900-printer-on-linux/) tutorial, first published 2014 January 6th.
