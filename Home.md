@@ -71,7 +71,7 @@ The driver is currently capable of handling most printing tasks
 but with two significant issues: the <a href="#better-compatibility">compatibility issues with the CUPS-libusb interface</a>
 and [pauses between pages](https://github.com/mounaiban/captdriver/issues/7).
 
-## Supported Devices
+## Supported Devices and Hosts
 
 The following printer-host-operating system combinations have been
 found to work:
