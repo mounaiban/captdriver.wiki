@@ -3,15 +3,8 @@
 > If you run into any problems, please check the Issues section or leave a
 > message there.
 >
-> An exclusive feature, manual duplex, which unconditionally pauses the
-> printer between pages is no longer available, but will be restored in
-> a later release.
->
-> In the meantime, you may revert to [5cefa27](https://github.com/mounaiban/captdriver/tree/5cefa27532d07125efa721214ca81ce4729d098d),
-> the last major commit before the re-sync.
->
-> More details about the re-sync will be posted soon. Thanks for your
-> patience! :bowing_man: 
+> As of [a74b04b8](https://github.com/mounaiban/captdriver/commit/a7b04b8165c21a3a6830ed954614fdb5f82e58e2)
+> the manual duplex feature has been restored. Thanks for your patience!
 
 # About
 Captdriver is a libre, open-source driver for Canon printers that
