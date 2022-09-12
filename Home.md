@@ -78,7 +78,11 @@ found to work:
 * **LBP3010**
   * x86-64: undisclosed GNU/Linux system, probably Ubuntu, Arch Linux or Manjaro
 * **LBP3100/3108/3150** 
-  * x86-64: Ubuntu Kylin ([inferred, see issue #13 of the the original version](https://github.com/agalakhov/captdriver/issues/13)).
+  * x86-64: Ubuntu Kylin ([inferred, see issue #13 of the the original version](https://github.com/agalakhov/captdriver/issues/13))
+  * Use `Canon-LBP3010-3018-3050.ppd` as the CUPS driver
+* **LBP6000/6018**
+  * x86-64: [Kubuntu](https://github.com/mounaiban/captdriver/issues/11)
+  * Use the [`0.1.4.1-RE`](https://github.com/mounaiban/captdriver/tree/0.1.4.1-RE) branch, support will be merged into the master branch after more testing
 
 [3100-hack]: https://github.com/agalakhov/captdriver/issues/13#issuecomment-853980669
 
