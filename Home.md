@@ -72,7 +72,7 @@ found to work:
 * **LBP2900**
   * x86-64: [Manjaro](https://github.com/mounaiban/captdriver/commit/18797c4c8edf916add31c09a2c527cf284021e14#r38564278),
 [Void Linux](https://github.com/mounaiban/captdriver/discussions/12)
-  * ARMv7: Ubuntu 19.10, [20.04.2 LTS](https://github.com/agalakhov/captdriver/issues/7#issuecomment-860062940)
+  * ARMv7: Ubuntu 19.10, [20.04.2 LTS](https://github.com/agalakhov/captdriver/issues/7#issuecomment-860062940), [22.04](https://github.com/agalakhov/captdriver/issues/56#issue-1385086006)
 * **LBP3000**
   * x86-64: Debian 10.6, 10.7, Fedora 32
   * aarch64/ARMv8-A: Alpine Linux 3.12
