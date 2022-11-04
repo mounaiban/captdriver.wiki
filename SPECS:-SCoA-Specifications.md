@@ -10,7 +10,7 @@ Delta encoding is applied on subsequent "delta" lines. Parts that have not chang
 
 The compressed stream is terminated with an End-of-Page opcode. Unlike lines, pages cannot end early. All lines on a page must be encoded; if a page is empty past a certain line, the first empty line after the content ends is encoded (delta or not) and the rest of the page is padded with EOL opcodes.
 
-On monochrome (black-and-white) printer devices, the decompressed image is a 1bpp (bi-level) bitmap. The pixel format is the same as PBM P4; eight pixels in a row are packed into a single byte. The format used by SCoA colour (CMYK) printers is not yet known.
+All SCoA printer devices support monochrome (black-and-white) printing only. The decompressed image is a 1bpp (bi-level) bitmap. The pixel format is the same as PBM P4; eight pixels in a row are packed into a single byte. Colour printer support was only introduced along with the newer and distinct Hi-SCoA codec, according to a product brochure for the LBP2410 by Canon Australia.
 
 # Opcodes
 
@@ -95,7 +95,10 @@ An experimental working SCoA decoder is available from the [Studycapt](https://g
 # References
 Nicolas Boichat. LBP 810 and 1120 Driver [SPECS file](https://github.com/caxapyk/capt_lbp810-1120/blob/master/capt-0.1/SPECS). _Repository maintained by Alexander Sakharuk._
 
-# See Also
+Canon (2003-12-01). Laser Shot LBP-2410 Colour Laser Printer. ICAN0275. SHA256: `250b5113a5986daf90ad2a44df683fa7afafb468a9635d4a8f1e86733b5d608b`
+
+# Further Reading
+
 **PackBits Compression**, described in detail in Section 9 of the [TIFF 6.0 Specification](https://www.itu.int/itudoc/itu-t/com16/tiff-fx/docs/tiff6.html) (1992-06-03). SCoA appears to have been influenced by PackBits, which similarly divides the data into uncompressed and compressed regions.
 
 **pbm - Netpbm bi-level image format**. See [The Layout](http://netpbm.sourceforge.net/doc/pbm.html).
