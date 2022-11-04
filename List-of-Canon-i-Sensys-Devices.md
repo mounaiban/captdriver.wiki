@@ -8,9 +8,9 @@ Only a minority of the devices on this list will be supported by captdriver.
 The scope of this project is limited to **supporting devices that only 
 support CAPT streams**.
 
-However, there are at least two [[other projects | Other Canon Printer Driver Projects]]
-with the aim of supporting printers that use other proprietary 
-data formats.
+Please check the list of [[Other Canon Printer-Related Projects]] for
+support for non-CAPT devices. If your device supports PCL, it should
+work with CUPS out of the box.
 
 ## Mini-glossary
 * CAPT: Canon Advanced Printing Technology, proprietary Canon format
