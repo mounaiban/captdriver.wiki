@@ -3,7 +3,7 @@ The following Canon laser printers are believed to support CAPT only, and are no
 
 * LBP810 (SCoA)
 * LBP1120 (SCoA)
-* LBP2410 (CMYK, SCoA?)
+* LBP2410 (CMYK)
 * LBP2900/LBP2900B
 * LBP3000
 * LBP3010
