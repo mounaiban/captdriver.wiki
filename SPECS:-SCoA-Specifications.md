@@ -2,15 +2,15 @@
 > For information on the distinct Hi-SCoA compression codec, please see part 1.4 and 3 of the [SPECS](https://github.com/agalakhov/captdriver/blob/master/SPECS) file in the tree.
 
 # Overview
-SCoA (expanded to _Smart Compression Architecture_ in some marketing materials) is a compression codec which makes use of [Run-Length Encoding](https://en.wiktionary.org/wiki/run-length_encoding#English) (RLE) and [Delta Encoding](https://en.wikipedia.org/wiki/Delta_encoding). Input and output data are split up into lines of a predetermined length, the Line Size, in bytes.
+SCoA (expanded to _Smart Compression Architecture_ in some marketing materials) is compression codec for 1-bit or bi-level monochrome images which makes use of [Run-Length Encoding](https://en.wiktionary.org/wiki/run-length_encoding#English) (RLE) and [Delta Encoding](https://en.wikipedia.org/wiki/Delta_encoding).
 
-During encoding, "key" or "seed" lines that encode a whole line are created. RLE is applied, compressing contiguous repeated bytes to a single byte with a repeat count.
+Images begin from one or more "key" or "seed" lines that encode a whole line. Key lines are RLE-compressed; contiguous repeated bytes are replaced by a single byte with a repeat count. Lines are dealt with a byte at a time, with each byte representing eight 1-bit pixels (this format is identical to [Netpbm P4](https://netpbm.sourceforge.net/doc/pbm.html)).
 
-Delta encoding is applied on subsequent "delta" lines. Parts that have not changed from the previous line *when uncompressed* are skipped over, while parts that have changed are encoded with RLE. Delta lines can be ended early with an End-of-Line (EOL) opcode that leaves the rest of the line unchanged from the previous one. Lines identical to the previous can be encoded with a single EOL opcode.
+Delta encoding is applied on subsequent lines. Unchanged bytes from the previous line can be copied over. Changed bytes are encoded with RLE. Lines can be ended early with an End-of-Line (EOL) opcode that fills the rest of the line with bytes from the previous line. Lines can be repeated with a lone EOL opcode.
 
-The compressed stream is terminated with an End-of-Page opcode. Unlike lines, pages cannot end early. All lines on a page must be encoded; if a page is empty past a certain line, the first empty line after the content ends is encoded (delta or not) and the rest of the page is padded with EOL opcodes.
+The compressed stream is terminated with an End-of-Page opcode. Unlike lines, pages cannot end early. All lines on a page must be encoded. If the content on a page doesn't reach the bottom, or if the page is a blank page, the first blank line must be encoded as a key line, and each subsequent line must be encoded by EOL opcodes.
 
-All SCoA printer devices support monochrome (black-and-white) printing only. The decompressed image is a 1bpp (bi-level) bitmap. The pixel format is the same as PBM P4; eight pixels in a row are packed into a single byte. Colour printer support was only introduced along with the newer and distinct Hi-SCoA codec, according to a product brochure for the LBP2410 by Canon Australia.
+No SCoA colour devices are known to exist, Canon has claimed that full colour support was only introduced  with the newer and distinct Hi-SCoA codec in a product brochure for the LBP2410.
 
 # Opcodes
 
