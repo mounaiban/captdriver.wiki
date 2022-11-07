@@ -44,23 +44,30 @@ Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0
 ## Opcode Table
 > Please note that the opcodes have not yet been thoroughly verified.
 
-| Opcode | Name (suggested) | Canonical Name (TBC) | Operation Description |
+There are three data decoding operations:
+* `P(n)`: Copy `n` bytes from previous line
+* `R(n, C)`: Repeat `n` times the a single byte `C`
+* `N(n, S0...Sn)`: Write `n` new uncompressed bytes
+
+The `+` operator herein concatenates the results of the operations.
+
+| Opcode | Operation | Canonical Name (TBC) | Operation Description |
 |--|--|--|--|
-| `0b00YYYXXX` `Z0..Zn` | old + new | `CopyThenRaw` | `0bXXX` (0-7) bytes from previous line then `0bYYY` (1-7) uncompressed bytes `Z0` to `Zn` |
-| `0b01YYYXXX` `R` | old + repeat | `CopyThenRepeat` | `0bXXX` (0-7) bytes from previous line then `0bYYY` (1-7) repeats of `R` |
-| `0b11XXXYYY` `R` `Z0..Zn` | repeat + new | `RepeatThenRaw` | `0bXXX` (1-7) repeats or `R`, then `0bYYY` (1-7) uncompressed bytes `Z0` to `Zn`. |
-| `0b100WWWWW` `0b00YYYXXX` `Z0..Zn` | old_Long + new | `CopyThenRawLong` | `0bWWWWWXXX` (8-255) bytes from previous line, then `0bYYY` (1-7) uncompressed bytes `Z0` to `Zn`. |
-| `0b100WWWWW` `0b01YYYXXX` `R` | old_Long + repeat | `CopyThenRepeatLong` | `0bWWWWWXXX` (8-255) bytes from previous line, then `0bYYY` (1-7) repeats of `R`. |
-| `0b101WWWWW` `0b00XXXYYY` `R` `Z0..Zn` | repeat_Long + new | `RepeatThenRawLong` | `0bWWWWWXXX` (8-255) repeats of `R`, then `0bYYY` (1-7) uncompressed bytes `Z0` to `Zn` |
-| `0b101XXXXX` `0b01WWWYYY` `R` `Z0..Zn` | repeat + new_Long | `RepeatThenRaw` | `0bWWW` (1-7) repeats of `R`, then `0bXXXXXYYY` (8-255) uncompressed bytes `Z0` to `Zn`. |
-| `0b101XXXXX` `0b10YYYWWW` `R`| old + repeat_Long | `CopyThenRepeatLong` | `0bWWW` (0-7) bytes from the previous line, then `0bXXXXXYYY` (8-255) repeats of `R` |
-| `0b101XXXXX` `0b11YYYWWW` `Z0..Zn` | old + new_Long | `CopyThenRawLong` | `0bWWW` (0-7) bytes from the previous line, then `0bXXXXXYYY` (8-255) uncompressed bytes `Z0` to `Zn` |
-| `0b100UUUUU` `0b101XXXXX` `0b10YYYWWW` `R` | old_Long + repeat_Long | `CopyThenRepeatLong` | `0bUUUUUWWW` (8-255) bytes from previous line, then `0bXXXXXYYY` (8-255) repeats of `R`. |
-| `0b100UUUUU` `0b101XXXXX` `0b11YYYWWW` `Z0..Zn` | old_Long + new_Long | `CopyThenRawLong` | `0bUUUUUWWWW` (8-255) bytes from previous line then `0bXXXXXYYY` (8-255) uncompressed bytes `Z0` to `Zn`.  |
-| `0x40` | NOP | `NOP` | Dummy non-op. |
-| `0x41` | EOL | `EOL` | End of line. Use bytes from the previous line for the rest of the current line. See *Line Buffer* in notes below for details. |
-| `0x42` | EOP | `EOP` | End of page/picture. Don't decompress anything past this point. |
-| `0x9f`/`0b10011111` | extend_old_Long | `Extend` | Add 248 to the old byte count for old_Long+new and old_Long+repeat commands.<br>Can be used N times in a row for 248 * N bytes.<br>Identical to the first byte of old_Long+new and old_Long+repeat from 248 to 255 old bytes. |
+| `0b00YYYXXX` `S0..Sn` | `P(0bXXX) + N(0bYYY, S0..Sn)` | `CopyThenRaw` | `0bXXX` (0-7) bytes from previous line then `0bYYY` (1-7) uncompressed bytes `S0` to `Sn` |
+| `0b01YYYXXX` `C` | `P(0bXXX) + R(0bYYY, C)` | `CopyThenRepeat` | `0bXXX` (0-7) bytes from previous line then `0bYYY` (1-7) repeats of `C` |
+| `0b11XXXYYY` `C` `S0..Sn` | `R(0bXXX, C) + N(0bYYY, S0..Sn)` | `RepeatThenRaw` | `0bXXX` (1-7) repeats or `C`, then `0bYYY` (1-7) uncompressed bytes `S0` to `Sn`. |
+| `0b100WWWWW` `0b00YYYXXX` `S0..Sn` | `P(0bWWWWXXX) + N(0bYYY, S0..Sn)` | `CopyThenRawLong` | `0bWWWWWXXX` (8-255) bytes from previous line, then `0bYYY` (1-7) uncompressed bytes `S0` to `Sn`. |
+| `0b100WWWWW` `0b01YYYXXX` `C` | `P(0bWWWWXXX) + R(0bYYY, C)` | `CopyThenRepeatLong` | `0bWWWWWXXX` (8-255) bytes from previous line, then `0bYYY` (1-7) repeats of `C`. |
+| `0b101WWWWW` `0b00XXXYYY` `C` `S0..Sn` | `R(0bWWWWXXX, C) + N(0bYYY, S0..Sn)` | `RepeatThenRawLong` | `0bWWWWWXXX` (8-255) repeats of `C`, then `0bYYY` (1-7) uncompressed bytes `S0` to `Sn` |
+| `0b101XXXXX` `0b01WWWYYY` `C` `S0..Sn` | `R(0bWWW, C) + N(0bXXXXXYYY, S0..Sn)` | `RepeatThenRaw` | `0bWWW` (1-7) repeats of `C`, then `0bXXXXXYYY` (8-255) uncompressed bytes `S0` to `Sn`. |
+| `0b101XXXXX` `0b10YYYWWW` `C`| `P(0bWWW) + P(0bXXXXXYYY, C)` | `CopyThenRepeatLong` | `0bWWW` (0-7) bytes from the previous line, then `0bXXXXXYYY` (8-255) repeats of `C` |
+| `0b101XXXXX` `0b11YYYWWW` `S0..Sn` | `P(0bWWW) + N(0bXXXXXYYY, S0..Sn)` | `CopyThenRawLong` | `0bWWW` (0-7) bytes from the previous line, then `0bXXXXXYYY` (8-255) uncompressed bytes `S0` to `Sn` |
+| `0b100UUUUU` `0b101XXXXX` `0b10YYYWWW` `C` | `P(0bUUUUUWWW) + R(0bXXXXXYYY, C)` | `CopyThenRepeatLong` | `0bUUUUUWWW` (8-255) bytes from previous line, then `0bXXXXXYYY` (8-255) repeats of `C`. |
+| `0b100UUUUU` `0b101XXXXX` `0b11YYYWWW` `S0..Sn` | `P(0bUUUUUWWW) + R(0bXXXXXYYY, S0..Sn)` | `CopyThenRawLong` | `0bUUUUUWWW` (8-255) bytes from previous line then `0bXXXXXYYY` (8-255) uncompressed bytes `S0` to `Sn`.  |
+| `0x40` | `NOP` | `NOP` | Dummy non-op. |
+| `0x41` | `EOL` | `EOL` | End of line. Use bytes from the previous line for the rest of the current line. See *Line Buffer* in notes below for details. |
+| `0x42` | `EOP` | `EOP` | End of page/picture. Don't decompress anything past this point. |
+| `0x9f`/`0b10011111` | `n + 248` | `Extend` | Add 248 to the old byte count for old_Long+new and old_Long+repeat commands.<br>Can be used N times in a row for 248 * N bytes.<br>Identical to the first byte of old_Long+new and old_Long+repeat from 248 to 255 old bytes. |
 
 ## Notes
 
