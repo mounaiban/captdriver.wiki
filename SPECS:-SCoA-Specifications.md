@@ -45,7 +45,7 @@ Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0
 > Please note that the opcodes have not yet been thoroughly verified.
 
 There are three data decoding operations:
-* `P(n)`: Copy `n` bytes from previous line
+* `P(n)`: Copy `n` bytes from the previous line, at the same offset/position as the current line
 * `R(n, C)`: Repeat `n` times the a single byte `C`
 * `N(n, S0...Sn)`: Write `n` new uncompressed bytes
 
@@ -65,35 +65,30 @@ The `+` operator herein concatenates the results of the operations.
 | `0b100UUUUU` `0b101XXXXX` `0b10YYYWWW` `C` | `P(0bUUUUUWWW) + R(0bXXXXXYYY, C)` | `CopyThenRepeatLong` | `0bUUUUUWWW` (8-255) bytes from previous line, then `0bXXXXXYYY` (8-255) repeats of `C`. |
 | `0b100UUUUU` `0b101XXXXX` `0b11YYYWWW` `S0..Sn` | `P(0bUUUUUWWW) + R(0bXXXXXYYY, S0..Sn)` | `CopyThenRawLong` | `0bUUUUUWWW` (8-255) bytes from previous line then `0bXXXXXYYY` (8-255) uncompressed bytes `S0` to `Sn`.  |
 | `0x40` | `NOP` | `NOP` | Dummy non-op. |
-| `0x41` | `EOL` | `EOL` | End of line. Use bytes from the previous line for the rest of the current line. See *Line Buffer* in notes below for details. |
+| `0x41` | `EOL` | `EOL` | End of line. Fill the rest of the current line with bytes from the previous line from the same offset on the current line |
 | `0x42` | `EOP` | `EOP` | End of page/picture. Don't decompress anything past this point. |
-| `0x9f`/`0b10011111` | `n + 248` | `Extend` | Add 248 to the old byte count for old_Long+new and old_Long+repeat commands.<br>Can be used N times in a row for 248 * N bytes.<br>Identical to the first byte of old_Long+new and old_Long+repeat from 248 to 255 old bytes. |
+| `0x9f`/`0b10011111` | `n + 248` | `Extend` | Add 248 to the byte count for `P()+N()` and `P()+R()` commands.<br>Can be used N times in a row for 248 * N bytes.<br>Identical to the first byte `P(n)+N(m, S0..Sm)` and `P(n)+R(m, C)` where `n` is from 248 to 255. |
 
 ## Notes
 
 ### Opcode Names
 Canonical names were taken from a [disassembly of the `captfilter` command](https://github.com/agalakhov/captdriver/issues/33#issuecomment-1098299951) from the original Canon driver. `Copy` is currently understood as "copy from previous line", and `Raw` is currently understood as "uncompressed".
 
-### Line Buffer and Old Bytes
-To decode SCoA-encoded content, a buffer containing last decoded line must be kept. This buffer supplies data for "old" byte and EOL commands. 
+### Line Buffer and Operation of `P()`
+The decoder must remember the previous decoded line. This may be implemented as a buffer that supplies data for the `P()` op. The offset from which to copy the previous line is the same as the offset on the current line. For example, if the decoder is at byte 200 of the current line, `P(18)` fills bytes 200 to 217 on the current line with bytes 200-217 in the previous line.
 
-The length of this buffer is the same as the line size. The buffer is assigned a pointer whose offset from the beginning of the buffer is kept in sync with the position on the line being decompressed. On CAPT printers, the beginning of the buffer corresponds with the left side of the printable area of the page.
+### Extending `P()` Byte Count With the 0x9f Opcode
+The `P()` byte in `P()+N()` and `P()+R()` may be extended beyond 255 bytes by using one or more `0x9f` commands at the start of the opcode. For example, `0x9f` `0b10000001` `0b01010010` `C` dumps 258 bytes from the previous line followed by two repeats of `C`. Likewise, `0x9f` `0x9f` `0b10000001` `0b01010010` `C` does the same with 506 bytes. Only two `0x9f`'s are necessary to reach the end of the line on an 8.5 inch wide page at 600 dpi.
 
-Old byte commands copy a set number of bytes (determined by the counts of the command) to the current line from the same position in the line buffer.
-
-An EOL fills the remainder of the current line with bytes from the previous line from the current position onwards, then resets the line buffer pointer to zero (the leftmost byte). The newly-decoded line then becomes the line buffer. If the line buffer pointer reaches the end this also happens, but without the need for an EOL.
-
-#### Unknown captfilter behaviours
+### Unknown Cases
 It is yet to be known how `captfilter` or printers handle the following:
 
-* Data that run *past* the end of line. `captfilter`'s encoder is careful to keep lines shorter than the line size. It is currently assumed that excess data is discarded.
+* Data that run *past* the end of line. `captfilter`'s encoder is careful to keep lines shorter than the line size. Should excess bytes be discarded or carried over to the next line?
 
-* Input images with a width that is not a multiple of eight.
+* Input images with a width that is not a multiple of eight. Where should padding be added, or should the image be rejected outright?
 
-* The initial state of the buffer before the first line is decompressed. For now, it is advisable to avoid using old byte opcodes for the first line.
+* The initial state of the buffer before the first line is decompressed. For now, it is advisable to avoid using `P()` for the first line.
 
-### Extending Old Byte Count With the 0x9f Opcode
-The old byte count on old_Long+new and old_Long+repeat may be extended beyond 255 bytes by using one or more `0x9f` commands at the start of the opcode. For example, `0x9f` `0b10000001` `0b01010010` `R` dumps 258 bytes from the previous line followed by two repeats of `R`. Likewise, `0x9f` `0x9f` `0b10000001` `0b01010010` `R` does the same with 506 old bytes. On a device with a maximum sheet size of 8.5 inches, only two `0x9f`'s are necessary to reach the end of the line at 600 dpi, at 8 pixels per byte.
 
 # Support
 Captdriver does not yet support SCoA compression, but there is [ongoing work to implement support](https://github.com/agalakhov/captdriver/issues/33).
