@@ -16,10 +16,10 @@ CAPT streams are always binary (8 bits/byte) for efficiency. While commands are 
 
 * **[[SCoA|SPECS:-SCoA-Specifications]] (Smart Compression Architecture)**: a line-by-line format which encodes the image, line by line, with run-length compression. Similarities between lines are compressed with delta encoding.
 
-* **[[HiSCoA|https://github.com/mounaiban/captdriver/blob/master/SPECS#L294]]**: a band-by-band (compressing multiple lines at once) format using LZ77 and Elias coding. Introduced in the mid-2000s.
+* **[[HiSCoA|https://github.com/mounaiban/captdriver/blob/62719249ac34633338be54bc74beddd0e7003d38/SPECS#L294]]**: a band-by-band (compressing multiple lines at once) format using LZ77 and Elias coding. Introduced in the mid-2000s.
 
 #### Notes
-* The `SPECS` file currently [[claims that Elias gamma coding is used in HiSCoA compression|https://github.com/mounaiban/captdriver/blob/master/SPECS#L340]], but this is not completely accurate. While an Elias-style universal coding method is used, the codes are different from [[Peter Elias' original gamma code|https://en.wikipedia.org/wiki/Elias_gamma_coding#Encoding]].
+* The `SPECS` file currently [[claims that Elias gamma coding is used in HiSCoA compression|https://github.com/mounaiban/captdriver/blob/62719249ac34633338be54bc74beddd0e7003d38/SPECS#L337]], but this is not completely accurate. While an Elias-style universal coding method is used, the codes are different from [[Peter Elias' original gamma code|https://en.wikipedia.org/wiki/Elias_gamma_coding#Encoding]].
 
 * TODO: Does any device support both formats?
 
