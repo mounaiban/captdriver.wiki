@@ -6,6 +6,8 @@
 
 [[Essential Test Suite|Testing:-Essential-Tests]]
 
+[[Unofficial Introduction to CAPT (Executive Summary)|SPECS:-CAPT-Protocol-Executive-Summary]]
+
 [[Support Levels|Testing:-Printer-Support-Levels]]
 
 [[Rootless Write Access To USB Devices|TIPS:-Rootless-Write-Access-to-USB-Devices-with-udev-rules]]
