@@ -12,9 +12,10 @@ only accept the proprietary [[Canon Advanced Printing Technology (CAPT)|SPECS:-C
 protocol and the associated compression formats. This includes many,
 but not all LBP Canon laser printers sold until the late 2000s.
 
-Such printers were part of the Laser Shot product range, and in
-some regions, the i-SENSYS range. [CAPT-only devices from the imageCLASS
-and imageRUNNER product lines][ibm] have also been documented.
+Such printers were part of the Laser Shot or i-SENSYS range worldwide,
+depending on marketing region, and the Satera range in Japan.
+[CAPT-only devices from the imageCLASS and imageRUNNER product lines][ibm]
+have also been documented.
 
 In CUPS terminology, captdriver acts both as a [filter and a port monitor][cups-design].
 It converts print data to a device-compatible format, while also
