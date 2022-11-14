@@ -14,11 +14,14 @@ Canon appears to have deprecated CAPT since the early 2010s in favour of newer p
 ### Stream Format and Compression
 CAPT streams are always binary (8 bits/byte) for efficiency. While commands are not compressed, page data is encoded in one of two different proprietary compression formats:
 
-* **SCoA (Smart Compression Architecture)**: a line-by-line format which encodes the image, line by line, with run-length compression. Similarities between lines are compressed with delta encoding.
+* **[[SCoA|SPECS:-SCoA-Specifications]] (Smart Compression Architecture)**: a line-by-line format which encodes the image, line by line, with run-length compression. Similarities between lines are compressed with delta encoding.
 
-* **HiSCoA**: an end-to-end format using LZ77 and Elias coding. Introduced in the mid-2000s.
+* **[[HiSCoA|https://github.com/mounaiban/captdriver/blob/master/SPECS#L294]]**: a band-by-band (compressing multiple lines at once) format using LZ77 and Elias coding. Introduced in the mid-2000s.
 
-> TODO: Does any device support both formats?
+#### Notes
+* The `SPECS` file currently [[claims that Elias gamma coding is used in HiSCoA compression|https://github.com/mounaiban/captdriver/blob/master/SPECS#L340]], but this is not completely accurate. While an Elias-style universal coding method is used, the codes are different from [[Peter Elias' original gamma code|https://en.wikipedia.org/wiki/Elias_gamma_coding#Encoding]].
+
+* TODO: Does any device support both formats?
 
 ### Protocol
 A typical conversation with the printer device goes like this:
@@ -51,7 +54,7 @@ send job epilogue
 
 Ideally, the page data should be prepared ahead of time, at `#1`, or in the background. Studies suggest that CAPT devices are able to begin receiving the next page before a page has finished printing.
 
-However, captdriver currently prepares only the first page of the job at `#1`; subsequent pages are processed at `#2`. Page rendering and printing are not performed at the same time. This causes long pauses in the print job.  A remedy to this shortcoming is an ongoing long-term project goal.
+However, captdriver currently prepares only the first page of the job at `#1`; subsequent pages are processed at `#2`. Page rendering and printing are not performed at the same time. This causes long pauses in the print job.  A remedy to this shortcoming is an [[ongoing long-term project goal|https://github.com/mounaiban/captdriver/issues/7]].
 
 ### Commands
 Commands are multi-byte binary packets that begin with an opcode, followed the total size of the packet, in turn followed by the payload containing command parameters or page data.
