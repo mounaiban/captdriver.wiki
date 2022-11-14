@@ -8,7 +8,7 @@
 
 # About
 Captdriver is a libre, open-source driver for Canon printers that
-only accept the proprietary Canon Advanced Printing Technology (CAPT)
+only accept the proprietary [[Canon Advanced Printing Technology (CAPT)|SPECS:-CAPT-Protocol-Executive-Summary]]
 protocol and the associated compression formats. This includes many,
 but not all LBP Canon laser printers sold until the late 2000s.
 
