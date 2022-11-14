@@ -2,19 +2,19 @@
 > For information on the distinct Hi-SCoA compression codec, please see part 1.4 and 3 of the [SPECS](https://github.com/agalakhov/captdriver/blob/master/SPECS) file in the tree.
 
 # Overview
-SCoA (expanded to _Smart Compression Architecture_ in some marketing materials) is compression codec for 1-bit or bi-level monochrome images which makes use of [Run-Length Encoding](https://en.wiktionary.org/wiki/run-length_encoding#English) (RLE) and [Delta Encoding](https://en.wikipedia.org/wiki/Delta_encoding).
+SCoA (expanded to _Smart Compression Architecture_ in some marketing materials) is a compression codec for 1-bit (bi-level) monochrome images which makes use of [Run-Length Encoding](https://en.wiktionary.org/wiki/run-length_encoding#English) (RLE) and [Delta Encoding](https://en.wikipedia.org/wiki/Delta_encoding).
 
 Images begin from one or more "key" or "seed" lines that encode a whole line. Key lines are RLE-compressed; contiguous repeated bytes are replaced by a single byte with a repeat count. Lines are dealt with a byte at a time, with each byte representing eight 1-bit pixels (this format is identical to [Netpbm P4](https://netpbm.sourceforge.net/doc/pbm.html)).
 
-Delta encoding is applied on subsequent lines. Unchanged bytes from the previous line can be copied over. Changed bytes are encoded with RLE. Lines can be ended early with an End-of-Line (EOL) opcode that fills the rest of the line with bytes from the previous line. Lines can be repeated with a lone EOL opcode.
+Delta encoding is applied on subsequent lines. Segments of unchanged bytes from the previous line are reduced to a single reference. Changed bytes are encoded with RLE. Lines can be ended early with an End-of-Line (EOL) opcode that fills the rest of the line with bytes from the previous line. Lines can be repeated with a lone EOL opcode.
 
 The compressed stream is terminated with an End-of-Page opcode. Unlike lines, pages cannot end early. All lines on a page must be encoded. If the content on a page doesn't reach the bottom, or if the page is a blank page, the first blank line must be encoded as a key line, and each subsequent line must be encoded by EOL opcodes.
 
-No SCoA colour devices are known to exist, Canon has claimed that full colour support was only introduced  with the newer and distinct Hi-SCoA codec in a product brochure for the LBP2410.
+No SCoA colour devices are known to exist. Canon has claimed that full colour support was only introduced with the newer and distinct Hi-SCoA codec in a product brochure for the LBP2410.
 
 # Opcodes
 
-> Note: The SCoA format is not yet completely charted, and the following information may be subject to frequent changes.
+> Note: The SCoA format is not yet completely charted. Information in this section may be subject to change.
 
 ## Syntax
 All opcodes are bit-length, but aligned to start and end on byte boundaries. This allows the bit stream to be processed as a byte stream. **Multi-byte opcodes are read in big-endian order**.
@@ -24,19 +24,19 @@ These opcodes encode data in a compressed form, and are shown in base-2 (`0b`). 
 
 #### One-byte opcode example
 
-`0b00XXXYYY` `Z0..Zn`
+`0b00XXXYYY` `S0..Sn`
 
-The operation in this case is `0b00`. The first count is the 3-bit value `0bXXX` and the second count is the 3-bit value `0bYYY`. The multi-byte string `Z0` to `Zn` is the data.
+The operation in this case is `0b00`. The first count is the 3-bit value `0bXXX` and the second count is the 3-bit value `0bYYY`. The multi-byte string `S0` to `Sn` is the data.
 
 #### Two-byte opcode examples
 
-`0b100WWWWW` `0b00YYYXXX` `Z0..Zn`: operation `0b10000`, 8-bit count `0bWWWWWXXX` and 3-bit count `0bYYY`, data bytes `Z0` to `Zn`
+`0b100WWWWW` `0b00YYYXXX` `S0..Sn`: operation `0b10000`, 8-bit count `0bWWWWWXXX` and 3-bit count `0bYYY`, data bytes `S0` to `Sn`
 
-`0b101WWWWW` `0b00YYYXXX` `R`: operation `0b10100`, 8-bit count `0bWWWWWXXX` and 3-bit count `0bYYY`, datum byte `R`
+`0b101WWWWW` `0b00YYYXXX` `C`: operation `0b10100`, 8-bit count `0bWWWWWXXX` and 3-bit count `0bYYY`, datum byte `C`
 
 #### Three-byte opcode example
 
-`0b100UUUUU` `0b101WWWWW` `0b11XXXYYY` `R`: operation `0b10010111`, 8-bit count `0bUUUUUYYY`, 8-bit count `0bWWWWWXXX`, datum byte `R`
+`0b100UUUUU` `0b101WWWWW` `0b11XXXYYY` `C`: operation `0b10010111`, 8-bit count `0bUUUUUYYY`, 8-bit count `0bWWWWWXXX`, datum byte `C`
 
 ### Control Opcodes
 Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0x`). These commands have no counts and cannot be compressed (although having a compressible EOL would have further increased efficiency).
@@ -46,8 +46,8 @@ Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0
 
 There are three data decoding operations:
 * `P(n)`: Copy `n` bytes from the previous line, at the same offset/position as the current line
-* `R(n, C)`: Repeat `n` times the a single byte `C`
-* `N(n, S0...Sn)`: Write `n` new uncompressed bytes
+* `R(n, C)`: Repeat, `n` times, the single byte `C`
+* `N(n, S0...Sn)`: Write `n` new uncompressed bytes S0 to Sn.
 
 The `+` operator herein concatenates the results of the operations.
 
