@@ -47,7 +47,7 @@ Control opcodes affect the decompressor's behaviour and are shown in base-16 (`0
 There are three data decoding operations:
 * `P(n)`: Copy `n` bytes from the previous line, at the same offset/position as the current line
 * `R(n, C)`: Repeat, `n` times, the single byte `C`
-* `N(n, S0...Sn)`: Write `n` new uncompressed bytes S0 to Sn.
+* `N(n, S0...Sn)`: Write `n` new uncompressed bytes `S0` to `Sn`.
 
 The `+` operator herein concatenates the results of the operations.
 
