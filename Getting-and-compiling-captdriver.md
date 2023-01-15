@@ -78,5 +78,22 @@ files:
 You will then be ready to go on to the next step. [Return to the
 unified guide](https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide#building-and-installation), then go to the correct Stage 3/Installation guide.
 
+## Verifying the Compilation Process
+
+A successful build or compilation is indicated by all of the following:
+
+* A lack of error messages; `make` does not have an explicit
+  message indicating a successful build.
+
+  * It is normal to have `Nothing to be done` and
+    `Leaving directory` messages.
+
+* The presence of a binary named `rastertocapt` in the `src/`
+  subdirectory of the source code directory (source tree).
+
+* A `ppd/` subdirectory in the source tree's root directory
+  containing the PPD files, if the `make ppd` command has
+  been run.
+
 # References
 [LBP2900 Printer on Linux](https://brain.cdauth.eu/2014/01/16/canon-lbp2900-printer-on-linux/). Candid's Brain. 2014-01-16.
