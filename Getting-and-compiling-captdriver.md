@@ -40,12 +40,18 @@ have patches for specific issues from time to time.
 In a directory on your system set aside for source code, either
 run this command to clone the Mounaiban fork:
 ```
-git clone https://github.com/mounaiban/captdriver.git
+git clone https://github.com/mounaiban/captdriver.git captdriver
 ```
 OR this to clone the original version:
 ```
-git clone https://github.com/agalakhov/captdriver.git
+git clone https://github.com/agalakhov/captdriver.git captdriver
 ```
+
+> PROTIP: the `captdriver` name at the end of the command sets
+the directory you are cloning to. Omit this to use a default
+name (usually the same name as the repository on the remote),
+or change this to clone multiple forks into their own directory.
+
 # Compiling
 Switch to the directory where you extracted the ZIP file,
 or where you cloned the repository.
