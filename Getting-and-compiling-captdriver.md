@@ -2,57 +2,56 @@
 This guide describes the procedure currently recommended for 
 downloading and compiling captdriver 0.1.x on a GNU/Linux system.
 
-# Prerequisites
+# Building Captdriver on GNU/Linux
+
+## Prerequisites
 **This guide assumes that you have successfully completed Stage 1,
-which sets up a  build environment on your system.** If you haven't 
-done so, please do it now or you will not be able to proceed to
-the build stage. You should be able to find the right guide for
-setting up the build system in the [unified guide](https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide).
+which sets up a build environment on your system.** If you haven't 
+done so, please do it now or the build stage will not succeed.
+You should be able to find a guide for setting up a build 
+environment on your operating system in the [unified guide](https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide).
 
 # Downloading
 You can choose to get captdriver using two methods:
 
-* Downloading the ZIP file, if you are an end user who needs
-  to get captdriver up and running quick.
+* Downloading the ZIP file.
 
 * Cloning the repository with Git. You need Git installed
   to do this.
 
-There are also two ([out of many](https://github.com/agalakhov/captdriver/network/members)) sources you can
-get captdriver from:
+## Downloading captdriver in a ZIP file
 
-* Mounaiban's repository (this one!), which may have features
-  not found on other forks of captdriver.
+Simply click on the `<> Code` button in the repository's
+Code view (the one with the files and directories, and the
+README file at the bottom), then click on `Download ZIP`.
+Here are the links to the repositories:
+
+* [Mounaiban's repository (this one!)](https://github.com/mounaiban/captdriver)
 
 * [Alexey Galakhov's repository](https://github.com/agalakhov/captdriver),
-  the **original source** of captdriver, which has a cleaner 
-  codebase and commit history.
+  the **original source** with a cleaner codebase and
+  commit history.
 
-## Downloading captdriver in a ZIP file
-Simply click on the Clone or Download link in the repository's
-Code view (the one with the files and directories, and the
-README file at the bottom).
+There are also [more](https://github.com/agalakhov/captdriver/network/members)
+Captdriver forks available. Most are dormant, but some may
+have patches for specific issues from time to time.
 
 ## Downloading captdriver with Git
 In a directory on your system set aside for source code, either
+run this command to clone the Mounaiban fork:
 ```
 git clone https://github.com/mounaiban/captdriver.git
 ```
-OR to clone from the **original source**
+OR this to clone the original version:
 ```
 git clone https://github.com/agalakhov/captdriver.git
 ```
 # Compiling
-This is perhaps the most fun part of setting up captdriver.
-
-If you downloaded the ZIP file, switch to the directory where
-you extracted the files to.
-
-If you downloaded by cloning with git, switch to the source 
-tree directory created by the cloning process.
+Switch to the directory where you extracted the ZIP file,
+or where you cloned the repository.
  
-To begin the build process, run these commands in order,
-inside the source tree's root (same directory as README):
+Run these commands in order, inside the source tree's root
+to compile Captdriver (same directory as README):
 
 ```
 aclocal
