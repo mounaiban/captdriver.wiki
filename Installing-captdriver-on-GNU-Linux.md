@@ -6,22 +6,18 @@ You should be able to find a suitable guide to do this with the
 [unified guide](https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide#building-and-installation).
 
 # Installation
-As the superuser, run this command inside the source tree's
-root directory:
+As the superuser, run these commands in order from the source
+tree's root directory:
 ```
 make install
-```
-This process copies the `rastertocapt` binary into the
-`/usr/local/bin` directory. This binary will be owned by
-the superuser, and will have read-and-execute-only access
-to all other users (and applications masquerading as users).
-
-Copy the `rastertocapt` to the CUPS `filter/` directory to install
-the driver:
-
-```
 cp -p /usr/local/bin/rastertocapt $(cups-config --serverbin)/filter/
 ```
+
+The ``make install`` command above only copies the `rastertocapt`
+binary to the `/usr/local/bin` directory, while setting the
+necessary file ownerships and permissions.
+The `cp` command is still needed to place a copy of `rastertocapt`
+inside the CUPS filter directory.
 
 Leave the `.ppd` files for now, as they will only be used in Stage 4 of
 the installation, CUPS daemon configuration. Return to the 
