@@ -3,32 +3,7 @@ This guide describes the procedure currently recommended for
 preparing a Debian (or most Debain-based) GNU/Linux system
 for building captdriver 0.1.x.
 
-## Tested Systems
-This guide has been verified to work on Debian 10 "buster"
-(10.3, 10.6), Ubuntu 19.10, Xubuntu 18.04.1, and Zorin OS
-(Education Lite 15.3, Education 16.1).
-
-It is expected to work on most other Debian or Ubuntu-based
-operating systems that base their packages on Debian's, use
-the same names, and the Advanced Package Tool (`apt`) to 
-distribute and manage software packages.
-
-# Build Prerequisites
-The software needed to build captdriver is in the following
-packages or package groups:
-
-* `build-essential` (package group)
-
-* `automake`
-
-* `libcups2-dev`
-
-Git is found in the `git` package, and is optional.
-
-> _PROTIP_: some of these packages be already installed
-> out of the box on "Developer", "Education" or 
-> "Research"-focused OS distributions, such as Zorin
-> OS Education.
+# Setting up the Build Environment
 
 As the superuser, install the important packages:
 ```
@@ -42,9 +17,35 @@ cloning source trees:
 apt install git
 ```
 
-
 Once you have completed this stage, return to the [unified guide](https://github.com/mounaiban/captdriver/wiki/Building-and-Installing-captdriver:-A-Unified-Guide#building-and-installation),
 and pick the right Stage 2 guide to compile the driver.
+
+## Tested Systems
+The above commands have been verified to work on Debian 10
+"buster" (10.3, 10.6), Ubuntu 19.10, Xubuntu 18.04.1, and
+Zorin OS (Education Lite 15.3, Education 16.1).
+
+It is expected to work on most other Debian or Ubuntu-based
+operating systems that base their packages on Debian's, use
+the same names, and the Advanced Package Tool (`apt`) to 
+distribute and manage software packages.
+
+# Packages
+The following packages or package groups make up the Debian
+Build environment:
+
+* `build-essential` (package group)
+
+* `automake`
+
+* `libcups2-dev`
+
+> _PROTIP_: some of these packages be already installed
+> out of the box on "Developer", "Education" or 
+> "Research"-focused OS distributions, such as Zorin
+> OS Education.
+
+Git is found in the `git` package, and is optional.
 
 # Troubleshooting
 
