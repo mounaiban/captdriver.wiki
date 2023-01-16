@@ -82,4 +82,7 @@ Four major versions of the protocol are known at time of writing:
 
 * **3**: Enhancement of CAPT 2.1 further improving network support, while adding support for print quality features such as *Special Print Mode* intended to make barcode printing more reliable. Used by devices including the LBP3010, LBP3100, LBP6000 and LBP7200.
 
-The CAPT protocol version used by the printer is explicitly declared in the IEEE 1284 identification string communicated by the printer device when it is first attached to a host by USB. Devices have been found to have variations in the implemented protocol to cater for its capabilities and characteristics.
+The CAPT protocol version used by the printer is explicitly declared in the IEEE 1284 identification string communicated by the printer device when it is first attached to a host by USB.
+
+### Device-specific Commands
+Devices-specific commands have been found on some devices, presumably to cater for its capabilities and characteristics. This appears to be an implementation of the [Remote Procedure Call](https://en.wikipedia.org/wiki/Remote_procedure_call) pattern, where the host system executes programs on the printer device. CAPT is a very host-dependent protocol, and printer devices often rely on the host to decide when to execute programs on the device.
