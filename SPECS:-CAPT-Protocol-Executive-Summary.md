@@ -52,7 +52,9 @@ send job epilogue
 
 ```
 
-Ideally, the page data should be prepared ahead of time, at `#1`, or in the background. Studies suggest that CAPT devices are able to begin receiving the next page before a page has finished printing.
+Ideally, the page data should be prepared ahead of time, at `#1`, or in the background.
+
+Studies suggest that CAPT devices are able to begin receiving the next page before a page has finished printing. This capability is essential for full-speed printing.
 
 However, captdriver currently prepares only the first page of the job at `#1`; subsequent pages are processed at `#2`. Page rendering and printing are not performed at the same time. This causes long pauses in the print job.  A remedy to this shortcoming is an [[ongoing long-term project goal|https://github.com/mounaiban/captdriver/issues/7]].
 
