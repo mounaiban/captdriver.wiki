@@ -20,6 +20,8 @@
 
 **[[Home Page|Home]]**
 
+[SPECS: `0xA1A1` Command and Response Format](https://github.com/agalakhov/captdriver/issues/38)
+
 **Search for pages starting with**
 
 * ``SPECS`` for notes on the operation of the CAPT data formats and communications protocol
