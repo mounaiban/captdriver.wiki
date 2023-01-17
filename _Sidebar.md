@@ -18,9 +18,9 @@
 
 [[Other Canon Printer-Related Projects]]
 
-**[[Home Page|Home]]**
-
 [SPECS: `0xA1A1` Command and Response Format](https://github.com/agalakhov/captdriver/issues/38)
+
+**[[Home Page|Home]]**
 
 **Search for pages starting with**
 
