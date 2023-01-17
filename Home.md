@@ -78,7 +78,9 @@ found to work:
   * x86-64: Debian 10.6, 10.7, Fedora 32
   * aarch64/ARMv8-A: Alpine Linux 3.12
 * **LBP3010**
-  * x86-64: undisclosed GNU/Linux system, probably Ubuntu, Arch Linux or Manjaro
+  * x86-64
+    * undisclosed GNU/Linux system, probably Ubuntu, Arch Linux or Manjaro
+    * FreeBSD (use the GxB branch, [please see issue #20](https://github.com/mounaiban/captdriver/issues/20) for details)
 * **LBP3100/3108/3150** 
   * x86-64: Ubuntu Kylin ([inferred, see issue #13 of the the original version](https://github.com/agalakhov/captdriver/issues/13))
   * Use `Canon-LBP3010-3018-3050.ppd` as the CUPS driver
@@ -90,6 +92,10 @@ found to work:
 [3100-hack]: https://github.com/agalakhov/captdriver/issues/13#issuecomment-853980669
 
 All tests on ARM-based systems were run on Raspberry Pi computers.
+
+BSD Support is currently being worked on in the [GxB (GNU & BSD)](https://github.com/mounaiban/captdriver/tree/0.1.4.2-GxB)
+branch. Please use this branch (`git checkout 0.1.4.2-GxB`) if you are using a BSD operating
+system like FreeBSD or OpenBSD.
 
 Captdriver is not recommended for use with [Fedora Silverblue](https://silverblue.fedoraproject.org/about)
 or similar _immutable_ operating systems, due to the need for
