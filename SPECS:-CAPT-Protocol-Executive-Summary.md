@@ -40,7 +40,7 @@ foreach page in job:
     # 2
     wait_for_printer
     send page prologue
-    foreach packet in page_data:
+    foreach packet in page:
         wait_for_printer
         send packet
     print page
@@ -51,6 +51,8 @@ wait_for_printer
 send job epilogue
 
 ```
+
+Pages are often broken down into multiple packets, to be sent to the device over multiple transmissions.
 
 Ideally, the page data should be prepared ahead of time, at `#1`, or in the background.
 
