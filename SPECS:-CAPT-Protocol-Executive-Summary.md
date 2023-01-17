@@ -28,27 +28,27 @@ A typical conversation with the printer device goes like this:
 
 ```
 define wait_for_printer as:
-    while device not ready to receive:
-        check if printer is ready to receive
+    while not printer.ready_to_receive:
+        check if printer.ready_to_receive
 
 # 1
 setup printer
 wait_for_printer
-send job prologue
+send job.prologue
 
 foreach page in job:
     # 2
     wait_for_printer
-    send page prologue
+    send page.prologue
     foreach packet in page:
         wait_for_printer
         send packet
     print page
     wait_for_printer
-    send page epilogue
+    send page.epilogue
 
 wait_for_printer
-send job epilogue
+send job.epilogue
 
 ```
 
