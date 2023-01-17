@@ -89,4 +89,4 @@ Four major versions of the protocol are known at time of writing:
 The CAPT protocol version used by the printer is explicitly declared in the IEEE 1284 identification string communicated by the printer device when it is first attached to a host by USB.
 
 ### Device-specific Commands
-Devices-specific commands have been found on some devices, presumably to cater for its capabilities and characteristics. This appears to be an implementation of the [Remote Procedure Call](https://en.wikipedia.org/wiki/Remote_procedure_call) pattern, where the host system executes programs on the printer device. CAPT is a very host-dependent protocol, and printer devices often rely on the host to decide when to execute programs on the device.
+Device-specific commands have been found on some devices, presumably to cater for its capabilities and characteristics. This appears to be an implementation of the [Remote Procedure Call](https://en.wikipedia.org/wiki/Remote_procedure_call) pattern, where the host system executes programs on the printer device. CAPT is a very host-dependent protocol, and printer devices often rely on the host to decide when to execute programs on the device.
