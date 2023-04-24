@@ -17,6 +17,10 @@ Linux Containers (LXC) virtualisation. Written by Thomas Kern.
 A driver that supports printers that accept the **CARPS** data format.
 Created by Ondrej Zary.
 
+### [carps-cups redjoe fork](https://github.com/redjoe/carps-cups)
+This fork implements preliminary support for the MF3200 series devices
+that is missing from the original driver.
+
 ## [cndrvcups-lb](https://github.com/vicamo/cndrvcups-lb)
 A driver that supports printers that accept the **UFR II** data format.
 Repository maintained by You-Sheng Yang.
