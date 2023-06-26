@@ -13,6 +13,12 @@ Canon drivers. This guide contains instructions on how to install
 the original drivers on more recent versions of Ubuntu using
 Linux Containers (LXC) virtualisation. Written by Thomas Kern.
 
+## [Canon LBP printer driver installer for Ubuntu (ubuntu_canon_printer)](https://github.com/hieplpvip/ubuntu_canon_printer)
+This shell script automates installation of the official Canon CAPT
+drivers on newer versions of Ubuntu. It also installs supporting
+startup scripts and adds desktop shortcuts for the CAPT Status Monitor.
+Edited by Bao-Hiep Le.
+
 ## [carps-cups](https://github.com/ondrej-zary/carps-cups)
 A driver that supports printers that accept the **CARPS** data format.
 Created by Ondrej Zary.
