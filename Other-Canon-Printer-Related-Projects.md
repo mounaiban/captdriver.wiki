@@ -19,7 +19,7 @@ Created by Ondrej Zary.
 
 ### [carps-cups redjoe fork](https://github.com/redjoe/carps-cups)
 This fork implements preliminary support for the MF3200 series devices
-that is missing from the original driver.
+that is missing from the original carps-cups driver.
 
 ## [cndrvcups-lb](https://github.com/vicamo/cndrvcups-lb)
 A driver that supports printers that accept the **UFR II** data format.
