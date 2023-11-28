@@ -74,8 +74,22 @@ The `+` operator herein concatenates the results of the operations.
 ### Opcode Names
 Canonical names were taken from a [disassembly of the `captfilter` command](https://github.com/agalakhov/captdriver/issues/33#issuecomment-1098299951) from the original Canon driver. `Copy` is currently understood as "copy from previous line", and `Raw` is currently understood as "uncompressed".
 
-### Line Buffer and Operation of `P()`
-The decoder must remember the previous decoded line. This may be implemented as a buffer that supplies data for the `P()` op. The offset from which to copy the previous line is the same as the offset on the current line. For example, if the decoder is at byte 200 of the current line, `P(18)` fills bytes 200 to 217 on the current line with bytes 200-217 in the previous line.
+### Tracking the Previous Line
+The decoder should keep track of the position on the previous line. Every operation advances the position by its count, regardless of using the contents of the previous line or not. For example:
+
+`P(7) + N(2, [0xBA, 0xBE]) + P(7) + R(17, 0xCC) + P(7)`
+
+Copies 7 bytes from the previous line,
+
+Skips the next 2 bytes and inserts `[0xBA, 0xBE]` instead,
+
+Copies another 7 from the previous line,
+
+Skips the next 17 and inserts the same amount of `0xCC` bytes instead, and finally,
+
+Copies yet another 7 from the previous line.
+
+The behaviour of using `P()` on the first line is unknown. As such, it is advised to assume an imaginary "previous line" entirely of zero `(0x00)` bytes before the first line on the compressed image.
 
 ### Extending `P()` Byte Count With the 0x9f Opcode
 The `P()` byte in `P()+N()` and `P()+R()` may be extended beyond 255 bytes by using one or more `0x9f` commands at the start of the opcode. For example, `0x9f` `0b10000001` `0b01010010` `C` dumps 258 bytes from the previous line followed by two repeats of `C`. Likewise, `0x9f` `0x9f` `0b10000001` `0b01010010` `C` does the same with 506 bytes. Only two `0x9f`'s are necessary to reach the end of the line on an 8.5 inch wide page at 600 dpi.
@@ -87,8 +101,7 @@ It is yet to be known how `captfilter` or printers handle the following:
 
 * Input images with a width that is not a multiple of eight. Where should padding be added, or should the image be rejected outright?
 
-* The initial state of the buffer before the first line is decompressed. For now, it is advisable to avoid using `P()` for the first line.
-
+* Output of `P()` opcodes on the first line of the compressed image. What would printers output?
 
 # Support
 Captdriver does not yet support SCoA compression, but there is [ongoing work to implement support](https://github.com/agalakhov/captdriver/issues/33).
