@@ -23,8 +23,8 @@ CAPT streams are always binary (8 bits/byte) for efficiency. While commands are 
 
 * TODO: Does any device support both formats?
 
-### Protocol
-A typical conversation with the printer device goes like this:
+### Printing
+A typical conversation with the printer device during a print job goes like this:
 
 ```
 define wait_for_printer as:
@@ -58,7 +58,7 @@ Ideally, the page data should be prepared ahead of time, at `#1`, or in the back
 
 Studies suggest that CAPT devices are able to begin receiving the next page before a page has finished printing. This capability is essential for full-speed printing.
 
-However, captdriver currently prepares only the first page of the job at `#1`; subsequent pages are processed at `#2`. Page rendering and printing are not performed at the same time. This causes long pauses in the print job.  A remedy to this shortcoming is an [[ongoing long-term project goal|https://github.com/mounaiban/captdriver/issues/7]].
+> **Note:** captdriver currently prepares only the first page of the job at `#1`; subsequent pages are processed at `#2`. Page rendering and printing are not performed at the same time. This causes long pauses in the print job.  A remedy to this shortcoming is an [[ongoing long-term project goal|https://github.com/mounaiban/captdriver/issues/7]].
 
 ### Commands
 Commands are multi-byte binary packets that begin with an opcode, followed the total size of the packet, in turn followed by the payload containing command parameters or page data.
