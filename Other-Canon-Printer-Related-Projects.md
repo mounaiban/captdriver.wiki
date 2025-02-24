@@ -36,6 +36,16 @@ A driver which supports LBP-800 printers connected via IEEE 1284 parallel
 ports in Linux. Adapted from the works of Nicolas Boichat and Rildo Pragana, 
 Created by Oleksii Leonov.
 
+## [NokoPrint](https://www.nokoprint.com/)
+Application for Android and iOS devices for printing to various printers
+including those without WiFi printing (via a USB OTG connection).
+
+Advertised as having support for Canon LBP printers, and reported in this
+[comment in mounaiban#8 to work with an LBP2900](https://github.com/mounaiban/captdriver/issues/8#issuecomment-2600810173).
+
+*Note: NokoPrint is a closed-source, non-free product; its source code is
+expected to be unavailable for the foreseeable future.*
+
 ## [Unofficial LBP810 and LBP1120 Driver](https://github.com/caxapyk/capt_lbp810-1120)
 A fork of the original LBP810 and '1120 driver created by Nicolas Boichat,
 maintained by Alexander Sakharuk.
