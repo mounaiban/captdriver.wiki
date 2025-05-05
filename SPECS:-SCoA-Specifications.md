@@ -67,8 +67,7 @@ The `+` operator herein concatenates the results of the operations.
 | `0x40` | `NOP` | `NOP` | Dummy non-op. |
 | `0x41` | `EOL` | `EOL` | End of line. Fill the rest of the current line with bytes from the previous line from the same offset on the current line |
 | `0x42` | `EOP` | `EOP` | End of page/picture. Don't decompress anything past this point. |
-| `0x9f`/`0b10011111` | `n + 248` | `Extend` | Add 248 to the byte count for `P()+N()` and `P()+R()` commands.<br>Can be used N times in a row for 248 * N bytes.<br>Identical to the first byte `P(n)+N(m, S0..Sm)` and `P(n)+R(m, C)` where `n` is from 248 to 255. |
-
+| `0x9f`/`0b10011111` | `n + 248` | `Extend` | Add 248 to the byte count for `P()+N()` and `P()+R()` commands.<br>Can be used N times in a row for 248 * N bytes.<br>Identical to the first byte in `P(n)+N(m, S0..Sm)` and `P(n)+R(m, C)` where `n` is from 248 to 255. |
 ## Notes
 
 ### Opcode Names
