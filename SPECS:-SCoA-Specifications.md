@@ -4,9 +4,13 @@
 # Overview
 SCoA (expanded to _Smart Compression Architecture_ in some marketing materials) is a compression codec for 1-bit (bi-level) monochrome images which makes use of [Run-Length Encoding](https://en.wiktionary.org/wiki/run-length_encoding#English) (RLE) and [Delta Encoding](https://en.wikipedia.org/wiki/Delta_encoding).
 
-Images begin from one or more "key" or "seed" lines that encode a whole line. Key lines are RLE-compressed; contiguous repeated bytes are replaced by a single byte with a repeat count. Lines are dealt with a byte at a time, with each byte representing eight 1-bit pixels (this format is identical to [Netpbm P4](https://netpbm.sourceforge.net/doc/pbm.html)).
+Images begin with a "key" or "seed" line. Pixels on each line are processed at the byte level, each byte representing eight 1-bit pixels (like [Netpbm P4](https://netpbm.sourceforge.net/doc/pbm.html)). The first key line is taken from the first line of the image, and is run length encoded; contiguous repeated bytes are replaced by a single byte with a repeat count.
 
-Delta encoding is applied on subsequent lines. Segments of unchanged bytes from the previous line are reduced to a single reference. Changed bytes are encoded with RLE. Lines can be ended early with an End-of-Line (EOL) opcode that fills the rest of the line with bytes from the previous line. Lines can be repeated with a lone EOL opcode.
+Delta encoding is applied on lines following the key line. The delta encoding is applied to the uncompressed line, *not* its RLE form. Bytes that are repeated from previous line are reduced to a single reference with the number of bytes to copy. Bytes that are different from the previous line are run-length encoded.
+
+Lines can be ended early with an End-of-Line (EOL) opcode that fills the rest of the line with bytes copied from the previous line. Whole lines can be repeated with a lone EOL opcode.
+
+An image can contain multiple key lines if necessary, but a single key line is sufficient to encode images of the average document.
 
 The compressed stream is terminated with an End-of-Page opcode. Unlike lines, pages cannot end early. All lines on a page must be encoded. If the content on a page doesn't reach the bottom, or if the page is a blank page, the first blank line must be encoded as a key line, and each subsequent line must be encoded by EOL opcodes.
 
