@@ -19,6 +19,11 @@ drivers on newer versions of Ubuntu. It also installs supporting
 startup scripts and adds desktop shortcuts for the CAPT Status Monitor.
 Edited by Bao-Hiep Le.
 
+## [captppd](https://github.com/darkvision77/captppd)
+A driver that supports **CAPT 1.0/SCoA** printers. This includes the
+LBP800, LBP810, LBP1120, LBP1210 and LBP3200. Created by Andrey Antufyev
+and ValdikSS.
+
 ## [carps-cups](https://github.com/ondrej-zary/carps-cups)
 A driver that supports printers that accept the **CARPS** data format.
 Created by Ondrej Zary.
