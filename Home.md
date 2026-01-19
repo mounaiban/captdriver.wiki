@@ -126,20 +126,22 @@ Older devices made from the late 1990s to the early 2000s used a
 different compression algorithm, SCoA, which is distinct from the
 newer Hi-SCoA algorithm.
 
-SCoA support is required by LBP810 and LBP1120.
+SCoA support is required by LBP800, LBP810, LBP1120, LBP1210 and LBP3200.
 
-While still unsupported in the original and this fork, there is an
-ongoing work to implement SCoA support:
+SCoA is unsupported in Captdriver, but Andrey Antufyev and ValdikSS' [captppd](https://github.com/darkvision77/captppd)
+driver provides preliminary full support.
 
-* [Oleg Sazonov's Fork](https://github.com/ra1nst0rm3d/captdriver) hosts
-  an ongoing WIP for SCoA support
+The reverse engineering process has been documented in the following locations:
+
+* [Oleg Sazonov's Fork](https://github.com/ra1nst0rm3d/captdriver)
 
 * See [Issue 33](https://github.com/agalakhov/captdriver/issues/33) and
   [Issue 20](https://github.com/agalakhov/captdriver/issues/20) in the
   original repo for details 
 
 Please see the [[SCoA Specifications Page|SPECS:-SCOA-Specifications]]
-for technical information.
+for technical information, or Antufyev's [libcapt](https://github.com/darkvision77/libcapt/tree/master/libcapt/Compression)
+repository for example SCoA decoder and encoder implementations in C++.
 
 ### Miscellaneous Features
 Drum cleaning, detection of service errors and Automatic Image Refinement
