@@ -124,7 +124,7 @@ Finding a workaround for these compatibility problems is currently a top priorit
 ### SCoA Support
 Older devices made from the late 1990s to the early 2000s used a
 different compression algorithm, SCoA, which is distinct from the
-newer Hi-SCoA algorithm.
+newer Hi-SCoA algorithm supported by Captdriver.
 
 SCoA support is required by LBP800, LBP810, LBP1120, LBP1210 and LBP3200.
 
