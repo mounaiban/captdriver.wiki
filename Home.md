@@ -139,9 +139,9 @@ The reverse engineering process has been documented in the following locations:
   [Issue 20](https://github.com/agalakhov/captdriver/issues/20) in the
   original repo for details 
 
-Please see the [[SCoA Specifications Page|SPECS:-SCOA-Specifications]]
-for technical information, or Antufyev's [libcapt](https://github.com/darkvision77/libcapt/tree/master/libcapt/Compression)
-repository for example SCoA decoder and encoder implementations in C++.
+Please see the [SCoA Specifications Document](https://github.com/mounaiban/studycapt/blob/main/docs/specs-scoa.md)
+in the Studycapt repository for technical information, or Antufyev's [libcapt](https://github.com/darkvision77/libcapt/tree/master/libcapt/Compression)
+repository for an example of a SCoA decoder and encoder implementation in C++.
 
 ### Miscellaneous Features
 Drum cleaning, detection of service errors and Automatic Image Refinement
