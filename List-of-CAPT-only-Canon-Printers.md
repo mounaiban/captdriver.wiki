@@ -21,6 +21,7 @@ Model|USB Product ID|Features
 [LBP5000](https://en.canon-cna.com/support/consumer/products/printers/i-sensys/lbp-series/i-sensys-lbp5000.html?type=specifications)|2679|🔵🟣🟡⚡📤
 [LBP5050](https://www.canon-europe.com/support/consumer/products/printers/i-sensys/lbp-series/i-sensys-lbp5050.html?type=specifications)|26ba|🔵🟣🟡📤
 [LBP5100](https://www.canon-europe.com/support/consumer/products/printers/i-sensys/lbp-series/i-sensys-lbp5100.html?type=specifications)|26a4|🔵🟣🟡🔃⚡📤
+[LBP5200](https://asia.canon/en/support/6200138900?model=LBP5200)|266e|🔵🟣🟡⚡📤
 [LBP5300](https://www.canon-europe.com/support/consumer/products/printers/i-sensys/lbp-series/i-sensys-lbp5300.html?type=specifications)|26a1|🔵🟣🟡🔃⚡📤
 [LBP6000](https://www.canon-europe.com/support/consumer/products/printers/i-sensys/lbp-series/i-sensys-lbp6000.html?type=drivers&language=EN&os=all)|271a|
 [LBP6020](https://en.canon-cna.com/support/consumer/products/printers/i-sensys/lbp-series/i-sensys-lbp6020.html?type=specifications)|2771|
